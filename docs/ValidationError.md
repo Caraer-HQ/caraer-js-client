@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **message** | **string** | The error message providing details about the failure. | [default to undefined]
 **correctionSuggestion** | **string** | A suggestion on how to correct the error. | [default to undefined]
 **_class** | **string** |  | [optional] [default to undefined]
+**conflictingRecord** | [**ConflictingRecord**](ConflictingRecord.md) |  | [optional] [default to undefined]
 
 ## Example
 
@@ -30,6 +31,7 @@ const instance: ValidationError = {
     message,
     correctionSuggestion,
     _class,
+    conflictingRecord,
 };
 ```
 

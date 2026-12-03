@@ -9,10 +9,12 @@ Name | Type | Description | Notes
 **name** | **string** |  | [optional] [default to undefined]
 **label** | **string** |  | [optional] [default to undefined]
 **ref** | **string** |  | [optional] [default to undefined]
+**inputs** | [**Array&lt;CmsFormInput&gt;**](CmsFormInput.md) |  | [optional] [default to undefined]
 **kind** | **string** |  | [optional] [default to undefined]
 **description** | **string** |  | [optional] [default to undefined]
 **category** | **string** |  | [optional] [default to undefined]
 **icon** | **string** |  | [optional] [default to undefined]
+**tabs** | **Array&lt;string&gt;** |  | [optional] [default to undefined]
 **preview** | **string** |  | [optional] [default to undefined]
 **recordPreview** | [**CmsRecordPreviewPresentation**](CmsRecordPreviewPresentation.md) |  | [optional] [default to undefined]
 **appUuid** | **string** |  | [optional] [default to undefined]
@@ -34,10 +36,12 @@ const instance: CmsModuleDTO = {
     name,
     label,
     ref,
+    inputs,
     kind,
     description,
     category,
     icon,
+    tabs,
     preview,
     recordPreview,
     appUuid,

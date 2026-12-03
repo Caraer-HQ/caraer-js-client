@@ -21,8 +21,10 @@ Name | Type | Description | Notes
 **hidden** | **boolean** |  | [optional] [default to undefined]
 **advanced** | **boolean** |  | [optional] [default to undefined]
 **group** | **string** |  | [optional] [default to undefined]
+**tab** | **string** |  | [optional] [default to undefined]
 **fields** | [**Array&lt;AppSettingFieldSchema&gt;**](AppSettingFieldSchema.md) |  | [optional] [default to undefined]
 **filterTraits** | **Array&lt;string&gt;** |  | [optional] [default to undefined]
+**filterObject** | **string** |  | [optional] [default to undefined]
 **visibleWhen** | [**Array&lt;AppSettingCondition&gt;**](AppSettingCondition.md) |  | [optional] [default to undefined]
 **itemFields** | [**Array&lt;AppSettingFieldSchema&gt;**](AppSettingFieldSchema.md) |  | [optional] [default to undefined]
 **min** | **number** |  | [optional] [default to undefined]
@@ -33,8 +35,8 @@ Name | Type | Description | Notes
 **clearValue** | **boolean** |  | [optional] [default to undefined]
 **mappingValue** | [**AppSettingFieldMappingStructure**](AppSettingFieldMappingStructure.md) |  | [optional] [default to undefined]
 **valueScope** | **string** |  | [optional] [default to undefined]
-**settingsGroup** | **boolean** |  | [optional] [default to undefined]
 **action** | **boolean** |  | [optional] [default to undefined]
+**settingsGroup** | **boolean** |  | [optional] [default to undefined]
 **filterPropertyTypes** | **Array&lt;string&gt;** |  | [optional] [default to undefined]
 **filterPropertyFormats** | **Array&lt;string&gt;** |  | [optional] [default to undefined]
 
@@ -60,8 +62,10 @@ const instance: AppSettingFieldSchema = {
     hidden,
     advanced,
     group,
+    tab,
     fields,
     filterTraits,
+    filterObject,
     visibleWhen,
     itemFields,
     min,
@@ -72,8 +76,8 @@ const instance: AppSettingFieldSchema = {
     clearValue,
     mappingValue,
     valueScope,
-    settingsGroup,
     action,
+    settingsGroup,
     filterPropertyTypes,
     filterPropertyFormats,
 };

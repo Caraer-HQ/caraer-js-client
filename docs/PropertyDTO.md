@@ -6,6 +6,7 @@ Data transfer object representing a property with its configuration and metadata
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**propertyHistoryAvailable** | **boolean** | The viewer can open committed property history from the record | [optional] [default to undefined]
 **uuid** | **string** | Unique identifier for the entity | [default to undefined]
 **name** | **string** | The name identifier of the property | [optional] [default to undefined]
 **label** | **string** | Display label for the property | [optional] [default to undefined]
@@ -44,6 +45,7 @@ Name | Type | Description | Notes
 import { PropertyDTO } from '@caraer/client';
 
 const instance: PropertyDTO = {
+    propertyHistoryAvailable,
     uuid,
     name,
     label,

@@ -12,6 +12,7 @@ All URIs are relative to *https://v2.api.caraer.com*
 |[**getProperties**](#getproperties) | **POST** /api/v2/objects/{objectUuid}/properties/index | Fetch paginated properties|
 |[**getProperty**](#getproperty) | **GET** /api/v2/objects/{objectUuid}/properties/{propertyUuid} | Fetch a specific property|
 |[**getPropertyCalculationTypes**](#getpropertycalculationtypes) | **GET** /api/v2/objects/{objectUuid}/properties/{propertyUuid}/calculation-types | Retrieve allowed calculation types for a property|
+|[**patchTagOption**](#patchtagoption) | **PATCH** /api/v2/objects/{objectUuid}/properties/{propertyUuid}/options/{optionName} | Update a single tag option’s icon or colour|
 |[**permanentlyDeleteArchivedProperty**](#permanentlydeletearchivedproperty) | **DELETE** /api/v2/objects/{objectUuid}/properties/{propertyUuid}/permanent | Permanently remove archived property|
 |[**pinProperty**](#pinproperty) | **PUT** /api/v2/objects/{objectUuid}/properties/{propertyUuid}/pin | Pin a property|
 |[**restoreProperty**](#restoreproperty) | **POST** /api/v2/objects/{objectUuid}/properties/{propertyUuid}/restore | Restore a soft-deleted property|
@@ -479,6 +480,69 @@ const { status, data } = await apiInstance.getPropertyCalculationTypes(
 |**404** | The requested resource was not found. |  -  |
 |**401** | Authentication is required or the token is invalid. |  -  |
 |**403** | The caller is missing a required role or scope. |  -  |
+|**500** | An internal server error occurred. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **patchTagOption**
+> UpdateResponsePropertyOption patchTagOption(requestBody)
+
+
+### Example
+
+```typescript
+import {
+    PropertyApi,
+    Configuration
+} from '@caraer/client';
+
+const configuration = new Configuration();
+const apiInstance = new PropertyApi(configuration);
+
+let objectUuid: string; // (default to undefined)
+let propertyUuid: string; // (default to undefined)
+let optionName: string; // (default to undefined)
+let requestBody: { [key: string]: any | null; }; //
+
+const { status, data } = await apiInstance.patchTagOption(
+    objectUuid,
+    propertyUuid,
+    optionName,
+    requestBody
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **requestBody** | **{ [key: string]: any | null; }**|  | |
+| **objectUuid** | [**string**] |  | defaults to undefined|
+| **propertyUuid** | [**string**] |  | defaults to undefined|
+| **optionName** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**UpdateResponsePropertyOption**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: */*, application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
+|**401** | Authentication is required or the token is invalid. |  -  |
+|**403** | The caller is missing a required role or scope. |  -  |
+|**404** | The requested resource was not found. |  -  |
 |**500** | An internal server error occurred. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

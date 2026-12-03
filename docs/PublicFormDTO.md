@@ -6,6 +6,8 @@ Data transfer object representing a form with its associated properties and stru
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**module** | **string** |  | [optional] [default to undefined]
+**moduleFields** | **{ [key: string]: any | null; }** |  | [optional] [default to undefined]
 **uuid** | **string** | Unique identifier for the entity | [default to undefined]
 **name** | **string** | The name of the entity | [default to undefined]
 **label** | **string** | Display label for the entity, can be different from name | [optional] [default to undefined]
@@ -31,6 +33,8 @@ Name | Type | Description | Notes
 import { PublicFormDTO } from '@caraer/client';
 
 const instance: PublicFormDTO = {
+    module,
+    moduleFields,
     uuid,
     name,
     label,

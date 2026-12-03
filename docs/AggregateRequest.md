@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **yaxis** | [**AnalyticsAxisConfig**](AnalyticsAxisConfig.md) |  | [optional] [default to undefined]
 **id** | **string** | Optional client widget id, echoed in batch responses. | [optional] [default to undefined]
 **mainObject** | **string** |  | [optional] [default to undefined]
+**smartContentContext** | [**SmartContentContext**](SmartContentContext.md) |  | [optional] [default to undefined]
 **filter** | [**Filter**](Filter.md) |  | [optional] [default to undefined]
 **query** | **string** |  | [optional] [default to undefined]
 **xAxis** | [**AnalyticsAxisConfig**](AnalyticsAxisConfig.md) |  | [optional] [default to undefined]
@@ -29,6 +30,7 @@ const instance: AggregateRequest = {
     yaxis,
     id,
     mainObject,
+    smartContentContext,
     filter,
     query,
     xAxis,

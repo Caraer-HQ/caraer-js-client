@@ -21,7 +21,7 @@ Name | Type | Description | Notes
 **relationFilters** | [**{ [key: string]: Filter; }**](Filter.md) | Filter criteria for relations | [optional] [default to undefined]
 **relationLimit** | **number** | Maximum number of relations to include | [optional] [default to undefined]
 **retryEnabled** | **boolean** | Whether retry is enabled for failed deliveries (defaults to true if omitted) | [optional] [default to undefined]
-**maxRetries** | **number** | Maximum number of retries | [optional] [default to undefined]
+**maxRetries** | **number** | Maximum retries for direct and legacy delivery. Postgres-backed queued delivery uses the platform retry schedule. | [optional] [default to undefined]
 **retryBackoffMs** | **number** | Retry backoff in milliseconds | [optional] [default to undefined]
 **triggerOffsetSeconds** | **number** | Offset from the target date in seconds (required for date_due webhooks) | [optional] [default to undefined]
 **scheduleDirection** | **string** | Whether the webhook fires BEFORE or AFTER the target date | [optional] [default to undefined]

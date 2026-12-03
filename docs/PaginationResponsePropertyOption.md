@@ -12,6 +12,8 @@ Name | Type | Description | Notes
 **page** | **number** | The current page number (starts from 1). | [optional] [default to undefined]
 **perPage** | **number** | The number of items displayed per page. | [optional] [default to undefined]
 **lastPage** | **number** | The last page number available for the pagination. | [optional] [default to undefined]
+**strictFilterApplied** | **boolean** | True only when the record index validated every supplied filter predicate. Clients requiring strict selection must check this acknowledgement. | [optional] [default to undefined]
+**selectionRestricted** | **boolean** | Whether caller record-access filters may exclude otherwise matching records; present on strict record-index queries. It never includes the filter rules. | [optional] [default to undefined]
 
 ## Example
 
@@ -25,6 +27,8 @@ const instance: PaginationResponsePropertyOption = {
     page,
     perPage,
     lastPage,
+    strictFilterApplied,
+    selectionRestricted,
 };
 ```
 

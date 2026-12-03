@@ -6,6 +6,7 @@ Full app payload (AppCreatorDTO) to apply
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**installedVersion** | **string** | Installed CMS package version for the selected company, or the tool\&#39;s last successfully activated app build version when available | [optional] [readonly] [default to undefined]
 **brandmarkReference** | **string** | Stable creator input for brandmark; display uses brandmark URL | [optional] [readonly] [default to undefined]
 **imageReference** | **string** | Stable creator input for details.image; display uses image URL | [optional] [readonly] [default to undefined]
 **uuid** | **string** | Unique identifier for the entity | [default to undefined]
@@ -64,6 +65,7 @@ Name | Type | Description | Notes
 import { AppDTO } from '@caraer/client';
 
 const instance: AppDTO = {
+    installedVersion,
     brandmarkReference,
     imageReference,
     uuid,

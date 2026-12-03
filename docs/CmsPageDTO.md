@@ -17,6 +17,7 @@ Name | Type | Description | Notes
 **protection** | **{ [key: string]: any | null; }** |  | [optional] [default to undefined]
 **locales** | **Array&lt;string&gt;** |  | [optional] [default to undefined]
 **publishAt** | **number** |  | [optional] [default to undefined]
+**publishedAt** | **number** |  | [optional] [default to undefined]
 **unpublishAt** | **number** |  | [optional] [default to undefined]
 
 ## Example
@@ -37,6 +38,7 @@ const instance: CmsPageDTO = {
     protection,
     locales,
     publishAt,
+    publishedAt,
     unpublishAt,
 };
 ```

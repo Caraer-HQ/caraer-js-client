@@ -5,22 +5,16 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **string** |  | [optional] [default to undefined]
-**title** | **string** |  | [optional] [default to undefined]
-**body** | **string** |  | [optional] [default to undefined]
-**type** | **string** |  | [optional] [default to undefined]
-**icon** | **string** |  | [optional] [default to undefined]
-**actionTitle** | **string** |  | [optional] [default to undefined]
-**action** | **string** |  | [optional] [default to undefined]
-**data** | **{ [key: string]: any | null; }** |  | [optional] [default to undefined]
-**sender** | **string** |  | [optional] [default to undefined]
-**company** | **string** |  | [optional] [default to undefined]
-**targetUserUuid** | **string** |  | [optional] [default to undefined]
-**createdAt** | **string** |  | [optional] [default to undefined]
-**updatedAt** | **string** |  | [optional] [default to undefined]
-**readAt** | **string** |  | [optional] [default to undefined]
-**sourceAppUuid** | **string** |  | [optional] [default to undefined]
-**appLogo** | **string** |  | [optional] [default to undefined]
+**index** | **number** |  | [optional] [default to undefined]
+**outcome** | **string** |  | [optional] [default to undefined]
+**uuid** | **string** |  | [optional] [default to undefined]
+**clientRef** | **string** |  | [optional] [default to undefined]
+**created** | **boolean** |  | [optional] [default to undefined]
+**code** | **string** |  | [optional] [default to undefined]
+**message** | **string** |  | [optional] [default to undefined]
+**errors** | **Array&lt;{ [key: string]: any | null; }&gt;** |  | [optional] [default to undefined]
+**recordWriteOutcome** | **string** |  | [optional] [default to undefined]
+**diagnosticId** | **string** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -28,22 +22,16 @@ Name | Type | Description | Notes
 import { Item } from '@caraer/client';
 
 const instance: Item = {
-    id,
-    title,
-    body,
-    type,
-    icon,
-    actionTitle,
-    action,
-    data,
-    sender,
-    company,
-    targetUserUuid,
-    createdAt,
-    updatedAt,
-    readAt,
-    sourceAppUuid,
-    appLogo,
+    index,
+    outcome,
+    uuid,
+    clientRef,
+    created,
+    code,
+    message,
+    errors,
+    recordWriteOutcome,
+    diagnosticId,
 };
 ```
 

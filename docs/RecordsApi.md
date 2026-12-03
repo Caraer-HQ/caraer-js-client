@@ -11,6 +11,7 @@ All URIs are relative to *https://v2.api.caraer.com*
 |[**bulkDelete**](#bulkdelete) | **POST** /api/v2/records/{objectName}/bulk-delete | Bulk delete records|
 |[**bulkEdit**](#bulkedit) | **PUT** /api/v2/records/{objectName}/bulk | Bulk create or update records|
 |[**capabilities**](#capabilities) | **POST** /api/v2/records/relations/capabilities | Inspect bounded record relation operations|
+|[**conditionalUpdate**](#conditionalupdate) | **PUT** /api/v2/records/{objectName}/{uuid}/conditional | Conditionally update a record|
 |[**create**](#create) | **POST** /api/v2/records/{objectName} | Create a new record|
 |[**createOrUpdate**](#createorupdate) | **POST** /api/v2/records/{objectName}/createOrUpdate | Create or update a record|
 |[**createRelation**](#createrelation) | **POST** /api/v2/records/relations/{fromUuid}/{relationName}/{toUuid} | Create a relation between records|
@@ -22,6 +23,7 @@ All URIs are relative to *https://v2.api.caraer.com*
 |[**indexPage**](#indexpage) | **POST** /api/v2/records/index/page | Fetch records for page view|
 |[**indexTable**](#indextable) | **POST** /api/v2/records/index/table | Fetch records for table view|
 |[**preview1**](#preview1) | **GET** /api/v2/records/{uuid}/previews/{name} | Get record preview|
+|[**propertyHistory**](#propertyhistory) | **GET** /api/v2/records/{objectName}/{uuid}/property-history | Read committed property changes for a record|
 |[**query**](#query) | **POST** /api/v2/records/query | Advanced graph-aware record query|
 |[**restore**](#restore) | **POST** /api/v2/records/{uuid}/restore | Restore a deleted record|
 |[**search**](#search) | **POST** /api/v2/records/search | Search records|
@@ -316,7 +318,7 @@ const { status, data } = await apiInstance.bulkDelete(
 # **bulkEdit**
 > BulkEditRecordsResponse bulkEdit(bulkEditRecordsRequest)
 
-Creates or updates multiple records in one request. Returns HTTP 201 when every item succeeds (no per-record errors). Returns HTTP 200 when one or more items fail validation; successful items are still persisted and listed in data.records, with failures in errors.
+Synchronous by default. Opt in with execution=async, the exact Accept media type application/vnd.caraer.bulk-task+json, and an Idempotency-Key. The task Location can be polled independently.
 
 ### Example
 
@@ -367,9 +369,15 @@ const { status, data } = await apiInstance.bulkEdit(
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**201** | All records saved successfully |  -  |
-|**200** | Partial success with per-record validation errors |  -  |
+|**201** | All synchronous items succeeded, or an async task was created |  * Location - Original task location on async replay <br>  |
+|**200** | Synchronous per-item errors, or an idempotent async replay |  * Location - Original task location on async replay <br>  |
 |**400** | Invalid request |  -  |
+|**406** | Async media type was not explicitly negotiated |  -  |
+|**409** | Idempotency key already used for a different command |  -  |
+|**410** | Original task expired |  -  |
+|**413** | Async request exceeds the item or byte limit |  -  |
+|**429** | Company async queue is full |  -  |
+|**503** | Async admission is unavailable |  -  |
 |**401** | Authentication is required or the token is invalid. |  -  |
 |**403** | The caller is missing a required role or scope. |  -  |
 |**404** | The requested resource was not found. |  -  |
@@ -411,6 +419,68 @@ const { status, data } = await apiInstance.capabilities(
 ### Return type
 
 **ShowResponseRelationCapabilities**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
+|**401** | Authentication is required or the token is invalid. |  -  |
+|**403** | The caller is missing a required role or scope. |  -  |
+|**404** | The requested resource was not found. |  -  |
+|**500** | An internal server error occurred. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **conditionalUpdate**
+> UpdateResponseObject conditionalUpdate(recordWriteRequest)
+
+Checks expectedProperties under the record write lock and returns 409 without saving if any value changed. Existing record, row and property permissions remain mandatory.
+
+### Example
+
+```typescript
+import {
+    RecordsApi,
+    Configuration,
+    RecordWriteRequest
+} from '@caraer/client';
+
+const configuration = new Configuration();
+const apiInstance = new RecordsApi(configuration);
+
+let objectName: string; // (default to undefined)
+let uuid: string; // (default to undefined)
+let recordWriteRequest: RecordWriteRequest; //
+
+const { status, data } = await apiInstance.conditionalUpdate(
+    objectName,
+    uuid,
+    recordWriteRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **recordWriteRequest** | **RecordWriteRequest**|  | |
+| **objectName** | [**string**] |  | defaults to undefined|
+| **uuid** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**UpdateResponseObject**
 
 ### Authorization
 
@@ -634,6 +704,7 @@ const { status, data } = await apiInstance.createRelation(
 |-------------|-------------|------------------|
 |**200** | Relation created successfully |  -  |
 |**404** | One or more entities not found |  -  |
+|**409** | Incoming relations changed while preparing a primary write |  -  |
 |**500** | Internal server error |  -  |
 |**401** | Authentication is required or the token is invalid. |  -  |
 |**403** | The caller is missing a required role or scope. |  -  |
@@ -1151,6 +1222,81 @@ const { status, data } = await apiInstance.preview1(
 |**404** | Record or preview not found |  -  |
 |**401** | Authentication is required or the token is invalid. |  -  |
 |**403** | The caller is missing a required role or scope. |  -  |
+|**500** | An internal server error occurred. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **propertyHistory**
+> ShowResponsePage propertyHistory()
+
+
+### Example
+
+```typescript
+import {
+    RecordsApi,
+    Configuration
+} from '@caraer/client';
+
+const configuration = new Configuration();
+const apiInstance = new RecordsApi(configuration);
+
+let objectName: string; // (default to undefined)
+let uuid: string; // (default to undefined)
+let propertyUuid: string; // (optional) (default to undefined)
+let source: string; // (optional) (default to undefined)
+let from: number; // (optional) (default to undefined)
+let to: number; // (optional) (default to undefined)
+let cursor: string; // (optional) (default to undefined)
+let limit: number; // (optional) (default to 50)
+
+const { status, data } = await apiInstance.propertyHistory(
+    objectName,
+    uuid,
+    propertyUuid,
+    source,
+    from,
+    to,
+    cursor,
+    limit
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **objectName** | [**string**] |  | defaults to undefined|
+| **uuid** | [**string**] |  | defaults to undefined|
+| **propertyUuid** | [**string**] |  | (optional) defaults to undefined|
+| **source** | [**string**] |  | (optional) defaults to undefined|
+| **from** | [**number**] |  | (optional) defaults to undefined|
+| **to** | [**number**] |  | (optional) defaults to undefined|
+| **cursor** | [**string**] |  | (optional) defaults to undefined|
+| **limit** | [**number**] |  | (optional) defaults to 50|
+
+
+### Return type
+
+**ShowResponsePage**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: */*, application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
+|**401** | Authentication is required or the token is invalid. |  -  |
+|**403** | The caller is missing a required role or scope. |  -  |
+|**404** | The requested resource was not found. |  -  |
 |**500** | An internal server error occurred. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **showItems** | [**Set&lt;ShowItem&gt;**](ShowItem.md) |  | [optional] [default to undefined]
 **page** | **number** | The page index (one-based) to request. | [optional] [default to undefined]
 **limit** | **number** | The number of records to retrieve per page. | [optional] [default to undefined]
+**smartContentContext** | [**SmartContentContext**](SmartContentContext.md) |  | [optional] [default to undefined]
 **filter** | [**Filter**](Filter.md) | Filters applied to the query. | [optional] [default to undefined]
 **sort** | [**Set&lt;SortItem&gt;**](SortItem.md) | Sorting options for the query. | [optional] [default to undefined]
 **show** | [**Array&lt;ShowItem&gt;**](ShowItem.md) | Specifies what data to show in the response. | [optional] [default to undefined]
@@ -29,6 +30,7 @@ const instance: FlowPaginationRequest = {
     showItems,
     page,
     limit,
+    smartContentContext,
     filter,
     sort,
     show,

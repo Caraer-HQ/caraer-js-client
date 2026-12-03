@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **suites** | **Array&lt;string&gt;** |  | [optional] [default to undefined]
 **tools** | [**WebMenuDTO**](WebMenuDTO.md) |  | [optional] [default to undefined]
 **settings** | [**WebMenuDTO**](WebMenuDTO.md) |  | [optional] [default to undefined]
+**assistant** | **{ [key: string]: boolean; }** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -21,6 +22,7 @@ const instance: NavigationDTO = {
     suites,
     tools,
     settings,
+    assistant,
 };
 ```
 

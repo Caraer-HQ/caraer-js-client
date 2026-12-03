@@ -6,6 +6,8 @@ Data transfer object representing a webpage with its various states, properties,
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**environmentLabels** | **Array&lt;string&gt;** | Display labels of the CMS v2 environments hosting the page, when available in the page list. | [optional] [default to undefined]
+**editorEnvironment** | **string** |  | [optional] [default to undefined]
 **canonicalUrl** | **string** |  | [optional] [default to undefined]
 **lastModified** | **string** |  | [optional] [default to undefined]
 **environment** | **string** | The environment of the webpage. | [optional] [default to undefined]
@@ -42,6 +44,8 @@ Name | Type | Description | Notes
 import { WebpageDTO } from '@caraer/client';
 
 const instance: WebpageDTO = {
+    environmentLabels,
+    editorEnvironment,
     canonicalUrl,
     lastModified,
     environment,

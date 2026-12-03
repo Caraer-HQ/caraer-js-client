@@ -155,6 +155,7 @@ export interface AggregateRequest {
      */
     'id'?: string;
     'mainObject'?: string;
+    'smartContentContext'?: SmartContentContext;
     'filter'?: Filter;
     'query'?: string;
     'xAxis'?: AnalyticsAxisConfig;
@@ -241,6 +242,34 @@ export interface ApiTokenDTO {
     'token'?: string;
     'expiresAt'?: number;
 }
+export interface AppActionRequest {
+    'operation'?: string;
+    'requestId'?: string;
+    /**
+     * UUID of the record in context
+     */
+    'recordUuid'?: string;
+    /**
+     * Object name in context
+     */
+    'object'?: string;
+    /**
+     * View ID in context
+     */
+    'viewId'?: string;
+    /**
+     * Trait name in context
+     */
+    'trait'?: string;
+    /**
+     * Current view data for rebuilding the active index
+     */
+    'viewData'?: { [key: string]: any | null; };
+    /**
+     * Values for settingsSchema fields supplied at trigger time
+     */
+    'settingsValues'?: { [key: string]: any | null; };
+}
 /**
  * Data transfer object for an app bar (location-specific settings and action config)
  */
@@ -297,6 +326,8 @@ export interface AppBarDTO {
      * Index number for ordering entities
      */
     'index'?: number;
+    'capability'?: string;
+    'capabilityFunction'?: string;
     /**
      * Bar location: RECORD_PREVIEW, RECORD_OVERVIEW, RECORD_DETAIL, TOOL_BAR, TRAIT_BAR, RECORD_TRAIT
      */
@@ -469,6 +500,10 @@ export interface AppConnectionStatusDTO {
  * Full app payload (AppCreatorDTO) to apply
  */
 export interface AppDTO {
+    /**
+     * Installed CMS package version for the selected company, or the tool\'s last successfully activated app build version when available
+     */
+    'installedVersion'?: string;
     /**
      * Stable creator input for brandmark; display uses brandmark URL
      */
@@ -820,6 +855,10 @@ export interface AppExternalOAuthProviderDTO {
     'scopes'?: Array<string>;
     'pkce'?: boolean;
     'connectionOwner'?: string;
+    /**
+     * Whether a user can create more than one connection for this provider in an installation
+     */
+    'allowMultipleConnections'?: boolean;
 }
 /**
  * Lightweight external OAuth provider summary (no secrets)
@@ -829,6 +868,10 @@ export interface AppExternalOAuthProviderSummaryDTO {
     'label'?: string;
     'logo'?: string;
     'connectionOwner'?: string;
+    /**
+     * Whether a user can create more than one connection for this provider in an installation
+     */
+    'allowMultipleConnections'?: boolean;
 }
 /**
  * Public inbound route into an app function
@@ -1064,8 +1107,10 @@ export interface AppSettingFieldSchema {
     'hidden'?: boolean;
     'advanced'?: boolean;
     'group'?: string;
+    'tab'?: string;
     'fields'?: Array<AppSettingFieldSchema>;
     'filterTraits'?: Array<string>;
+    'filterObject'?: string;
     'visibleWhen'?: Array<AppSettingCondition>;
     'itemFields'?: Array<AppSettingFieldSchema>;
     'min'?: number;
@@ -1076,8 +1121,8 @@ export interface AppSettingFieldSchema {
     'clearValue'?: boolean;
     'mappingValue'?: AppSettingFieldMappingStructure;
     'valueScope'?: string;
-    'settingsGroup'?: boolean;
     'action'?: boolean;
+    'settingsGroup'?: boolean;
     'filterPropertyTypes'?: Array<string>;
     'filterPropertyFormats'?: Array<string>;
 }
@@ -1216,6 +1261,18 @@ export interface BrowserAuthStartRequest {
 export interface BrowserAuthStartResponse {
     'authorizationUrl'?: string;
     'expiresIn'?: number;
+}
+export interface Bucket {
+    'from'?: number;
+    'to'?: number;
+    'lastAt'?: number;
+    'count'?: number;
+}
+export interface BuildFailure {
+    'step'?: string;
+    'message'?: string;
+    'file'?: string;
+    'importPath'?: string;
 }
 /**
  * Payload of a bulk delete records response.
@@ -1546,15 +1603,24 @@ export interface CmsEnvironmentDTO {
     'htmlLang'?: string;
     'default'?: boolean;
 }
+export interface CmsFormInput {
+    'name'?: string;
+    'label'?: string;
+    'allowedPropertyTypes'?: Array<string>;
+    'allowedPropertyFormats'?: Array<string>;
+    'fields'?: Array<AppSettingFieldSchema>;
+}
 export interface CmsModuleDTO {
     'uuid'?: string;
     'name'?: string;
     'label'?: string;
     'ref'?: string;
+    'inputs'?: Array<CmsFormInput>;
     'kind'?: string;
     'description'?: string;
     'category'?: string;
     'icon'?: string;
+    'tabs'?: Array<string>;
     'preview'?: string;
     'recordPreview'?: CmsRecordPreviewPresentation;
     'appUuid'?: string;
@@ -1579,6 +1645,7 @@ export interface CmsPageDTO {
     'protection'?: { [key: string]: any | null; };
     'locales'?: Array<string>;
     'publishAt'?: number;
+    'publishedAt'?: number;
     'unpublishAt'?: number;
 }
 export interface CmsPageDocument {
@@ -1850,6 +1917,10 @@ export interface CompanyDetailsDTO {
      */
     'disclaimer'?: string;
 }
+export interface ConflictingRecord {
+    'objectName'?: string;
+    'uuid'?: string;
+}
 export interface ConnectionState {
     'connected'?: boolean;
 }
@@ -1933,6 +2004,10 @@ export interface CreateOrUpdateEnvironmentRequest {
  * Private app creator manifest; label is required and internal name is optional
  */
 export interface CreatePrivateAppRequest {
+    /**
+     * Installed CMS package version for the selected company, or the tool\'s last successfully activated app build version when available
+     */
+    'installedVersion'?: string;
     /**
      * Stable creator input for brandmark; display uses brandmark URL
      */
@@ -2343,6 +2418,9 @@ export interface CustomFontDTO {
     'variants'?: Array<FontVariantDTO>;
 }
 export interface DateRange extends PropertyFormat {
+}
+export interface Decision {
+    'approved'?: boolean;
 }
 /**
  * Response class representing the result of a delete operation.
@@ -2885,6 +2963,17 @@ export interface DigitalIdentityDTO {
      */
     'darkDestructiveColor'?: string;
 }
+export interface Download {
+    'url'?: string;
+}
+export interface Draft {
+    'companyUuid'?: string;
+    'userUuid'?: string;
+    'parentOrigin'?: string;
+    'form'?: FormDTO;
+    'revision'?: number;
+    'expiresAt'?: number;
+}
 export interface Duration extends PropertyFormat {
 }
 export interface EffectiveAppearanceDTO {
@@ -2915,6 +3004,31 @@ export const EnsureRelationDTOOutcomeEnum = {
 
 export type EnsureRelationDTOOutcomeEnum = typeof EnsureRelationDTOOutcomeEnum[keyof typeof EnsureRelationDTOOutcomeEnum];
 
+export interface Entry {
+    'id'?: string;
+    'propertyUuid'?: string;
+    'propertyName'?: string;
+    'propertyLabel'?: string;
+    'format'?: string;
+    'formatSettings'?: any;
+    'options'?: any;
+    'previous'?: any;
+    'current'?: any;
+    'changedAt'?: number;
+    'source'?: string;
+    'actorLabel'?: string;
+    'mcpTool'?: string;
+    'restoredTo'?: number;
+}
+export interface EnvelopePage {
+    'data'?: Page;
+}
+export interface EnvelopeReceipt {
+    'data'?: Receipt;
+}
+export interface EnvelopeStatus {
+    'data'?: Status;
+}
 /**
  * Defines the structure of error responses returned by the API.
  */
@@ -2993,9 +3107,13 @@ export const EventRsvpRequestScopeEnum = {
 
 export type EventRsvpRequestScopeEnum = typeof EventRsvpRequestScopeEnum[keyof typeof EventRsvpRequestScopeEnum];
 
+export interface Exchange {
+    'token'?: string;
+    'expiresIn'?: number;
+}
 export interface ExistingWidgetSummary {
-    'xproperty'?: string;
     'ymetric'?: string;
+    'xproperty'?: string;
     'yproperty'?: string;
     'title'?: string;
     'chartType'?: string;
@@ -3074,6 +3192,16 @@ export interface FeedDTO {
     'active'?: boolean;
     'direction'?: string;
 }
+export interface Field {
+    'uuid'?: string;
+    'name'?: string;
+    'label'?: string;
+    'format'?: string;
+    'value'?: any;
+    'restorable'?: boolean;
+    'changed'?: boolean;
+    'options'?: Array<{ [key: string]: string; }>;
+}
 export interface FileListItemDTO {
     'key'?: string;
     'name'?: string;
@@ -3092,6 +3220,10 @@ export interface FilledProperty {
  * DTO representing a filter composed of filter groups for querying records. The filter groups are combined using a logical OR operation. The filter items within each group are combined using a logical AND operation.
  */
 export interface Filter {
+    /**
+     * Reject stale or unreadable filter properties instead of dropping conditions. Recommended for exports and automation.
+     */
+    'strict'?: boolean;
     /**
      * A collection of filter groups.
      */
@@ -3165,6 +3297,7 @@ export interface FlowPaginationRequest {
      * The number of records to retrieve per page.
      */
     'limit'?: number;
+    'smartContentContext'?: SmartContentContext;
     /**
      * Filters applied to the query.
      */
@@ -3207,6 +3340,8 @@ export interface FontVariantDTO {
  * Data transfer object representing a form with its associated properties and structure
  */
 export interface FormDTO {
+    'module'?: string;
+    'moduleFields'?: { [key: string]: any | null; };
     /**
      * Unique identifier for the entity
      */
@@ -3347,6 +3482,8 @@ export interface FormRelationDTO {
  * Data transfer object representing a form with its associated properties and structure
  */
 export interface FormWithAiPromptDTO {
+    'module'?: string;
+    'moduleFields'?: { [key: string]: any | null; };
     /**
      * Unique identifier for the entity
      */
@@ -3456,6 +3593,9 @@ export interface GridItemDTO {
      * The property associated with this grid item, typically representing a form field or input
      */
     'property'?: PropertyDTO;
+    'id'?: string;
+    'input'?: string;
+    'inputFields'?: { [key: string]: any | null; };
     /**
      * Static text content to be displayed in this grid cell
      */
@@ -3598,22 +3738,23 @@ export interface InstallAppRequest {
     'appBarVisibility'?: { [key: string]: AppBarVisibilityEntry; };
 }
 export interface Item {
-    'id'?: string;
-    'title'?: string;
-    'body'?: string;
-    'type'?: string;
-    'icon'?: string;
-    'actionTitle'?: string;
-    'action'?: string;
-    'data'?: { [key: string]: any | null; };
-    'sender'?: string;
-    'company'?: string;
-    'targetUserUuid'?: string;
-    'createdAt'?: string;
-    'updatedAt'?: string;
-    'readAt'?: string;
-    'sourceAppUuid'?: string;
-    'appLogo'?: string;
+    'index'?: number;
+    'outcome'?: string;
+    'uuid'?: string;
+    'clientRef'?: string;
+    'created'?: boolean;
+    'code'?: string;
+    'message'?: string;
+    'errors'?: Array<{ [key: string]: any | null; }>;
+    'recordWriteOutcome'?: string;
+    'diagnosticId'?: string;
+}
+export interface Layout {
+    'order'?: Array<string>;
+    'weights'?: { [key: string]: number; };
+    'sectionOrder'?: Array<string>;
+    'sections'?: { [key: string]: number; };
+    'tiles'?: { [key: string]: Tile; };
 }
 /**
  * DTO representing a lead score rule
@@ -3697,6 +3838,10 @@ export interface LoadAppSettingOptionsRequest {
     'object'?: string;
 }
 export interface Location extends PropertyFormat {
+}
+export interface Login {
+    'email'?: string;
+    'password'?: string;
 }
 export interface LoginRequest {
     'email': string;
@@ -3942,6 +4087,7 @@ export interface NavigationDTO {
     'suites'?: Array<string>;
     'tools'?: WebMenuDTO;
     'settings'?: WebMenuDTO;
+    'assistant'?: { [key: string]: boolean; };
 }
 export interface NavigationObjectDTO {
     'uuid'?: string;
@@ -4102,6 +4248,13 @@ export interface Outcome {
     'claimToken'?: string;
     'status'?: string;
     'message'?: string;
+}
+export interface Page {
+    'entries'?: Array<Entry>;
+    'nextCursor'?: string;
+    'captureStartedAt'?: number;
+    'timelineAvailable'?: boolean;
+    'sourceAttributionAvailable'?: boolean;
 }
 /**
  * Data transfer object representing a webpage content
@@ -4538,6 +4691,14 @@ export interface PaginationResponseCompanyDTO {
      * The last page number available for the pagination.
      */
     'lastPage'?: number;
+    /**
+     * True only when the record index validated every supplied filter predicate. Clients requiring strict selection must check this acknowledgement.
+     */
+    'strictFilterApplied'?: boolean;
+    /**
+     * Whether caller record-access filters may exclude otherwise matching records; present on strict record-index queries. It never includes the filter rules.
+     */
+    'selectionRestricted'?: boolean;
 }
 /**
  * Response object for paginated data.
@@ -4567,6 +4728,14 @@ export interface PaginationResponseFeedDTO {
      * The last page number available for the pagination.
      */
     'lastPage'?: number;
+    /**
+     * True only when the record index validated every supplied filter predicate. Clients requiring strict selection must check this acknowledgement.
+     */
+    'strictFilterApplied'?: boolean;
+    /**
+     * Whether caller record-access filters may exclude otherwise matching records; present on strict record-index queries. It never includes the filter rules.
+     */
+    'selectionRestricted'?: boolean;
 }
 /**
  * Paginated response (PaginationResponseFormDTO).
@@ -4607,6 +4776,14 @@ export interface PaginationResponseMapStringObject {
      * The last page number available for the pagination.
      */
     'lastPage'?: number;
+    /**
+     * True only when the record index validated every supplied filter predicate. Clients requiring strict selection must check this acknowledgement.
+     */
+    'strictFilterApplied'?: boolean;
+    /**
+     * Whether caller record-access filters may exclude otherwise matching records; present on strict record-index queries. It never includes the filter rules.
+     */
+    'selectionRestricted'?: boolean;
 }
 /**
  * Paginated response (PaginationResponseObject).
@@ -4658,6 +4835,14 @@ export interface PaginationResponsePreviewDTO {
      * The last page number available for the pagination.
      */
     'lastPage'?: number;
+    /**
+     * True only when the record index validated every supplied filter predicate. Clients requiring strict selection must check this acknowledgement.
+     */
+    'strictFilterApplied'?: boolean;
+    /**
+     * Whether caller record-access filters may exclude otherwise matching records; present on strict record-index queries. It never includes the filter rules.
+     */
+    'selectionRestricted'?: boolean;
 }
 /**
  * Paginated response (PaginationResponsePropertyCalculationTypeDTO).
@@ -4720,6 +4905,14 @@ export interface PaginationResponsePropertyOption {
      * The last page number available for the pagination.
      */
     'lastPage'?: number;
+    /**
+     * True only when the record index validated every supplied filter predicate. Clients requiring strict selection must check this acknowledgement.
+     */
+    'strictFilterApplied'?: boolean;
+    /**
+     * Whether caller record-access filters may exclude otherwise matching records; present on strict record-index queries. It never includes the filter rules.
+     */
+    'selectionRestricted'?: boolean;
 }
 /**
  * Paginated response (PaginationResponsePublicEnvironmentDTO).
@@ -4760,6 +4953,14 @@ export interface PaginationResponsePublicFormDTO {
      * The last page number available for the pagination.
      */
     'lastPage'?: number;
+    /**
+     * True only when the record index validated every supplied filter predicate. Clients requiring strict selection must check this acknowledgement.
+     */
+    'strictFilterApplied'?: boolean;
+    /**
+     * Whether caller record-access filters may exclude otherwise matching records; present on strict record-index queries. It never includes the filter rules.
+     */
+    'selectionRestricted'?: boolean;
 }
 /**
  * Paginated response (PaginationResponseRelationDTO).
@@ -4877,6 +5078,14 @@ export interface PaginationResponseWebpageAccessGrantDTO {
      * The last page number available for the pagination.
      */
     'lastPage'?: number;
+    /**
+     * True only when the record index validated every supplied filter predicate. Clients requiring strict selection must check this acknowledgement.
+     */
+    'strictFilterApplied'?: boolean;
+    /**
+     * Whether caller record-access filters may exclude otherwise matching records; present on strict record-index queries. It never includes the filter rules.
+     */
+    'selectionRestricted'?: boolean;
 }
 export interface Palette {
     'light'?: { [key: string]: string; };
@@ -5303,10 +5512,22 @@ export interface ProjectDeployDTO {
      */
     'activatedAt'?: number;
 }
+export interface Prompt {
+    'id'?: string;
+    'text'?: string;
+    'suite'?: string;
+    'objectName'?: string;
+    'recordUuid'?: string;
+    'timezone'?: string;
+}
 /**
  * Data transfer object representing a property with its configuration and metadata
  */
 export interface PropertyDTO {
+    /**
+     * The viewer can open committed property history from the record
+     */
+    'propertyHistoryAvailable'?: boolean;
     /**
      * Unique identifier for the entity
      */
@@ -5458,6 +5679,8 @@ export interface PropertyOption {
  * Data transfer object representing a form with its associated properties and structure
  */
 export interface PublicFormDTO {
+    'module'?: string;
+    'moduleFields'?: { [key: string]: any | null; };
     /**
      * Unique identifier for the entity
      */
@@ -5543,6 +5766,9 @@ export interface PublicUserDTO {
     'roles'?: Array<string>;
     'record'?: ModelRecord;
 }
+export interface Query {
+    'query'?: string;
+}
 export interface QueryEvidence {
     'type'?: string;
     'polarity'?: string;
@@ -5555,6 +5781,27 @@ export interface QueryEvidence {
     'confidence'?: number;
     'properties'?: { [key: string]: any | null; };
     'paths'?: Array<GraphPathEvidence>;
+}
+export interface Receipt {
+    'taskId'?: string;
+    'status'?: ReceiptStatusEnum;
+    'statusUrl'?: string;
+}
+
+export const ReceiptStatusEnum = {
+    Queued: 'QUEUED',
+    Running: 'RUNNING',
+    Cancelling: 'CANCELLING',
+    Succeeded: 'SUCCEEDED',
+    CompletedWithErrors: 'COMPLETED_WITH_ERRORS',
+    Failed: 'FAILED',
+    Cancelled: 'CANCELLED',
+} as const;
+
+export type ReceiptStatusEnum = typeof ReceiptStatusEnum[keyof typeof ReceiptStatusEnum];
+
+export interface ReceiptEnvelope {
+    'data'?: Receipt;
 }
 /**
  * Data Transfer Object for representing a record with dynamic properties.
@@ -5604,6 +5851,10 @@ export interface RecordDTO {
      * Property values as a name→value map, or a LEGACY array of {name,type,value} objects (same shape as LEGACY GET responses). File properties accept existing company file keys/URLs, an inline upload object {fileName,contentBase64,contentType?}, or a base64 data URL. Bare base64 bytes require the object form with fileName. Multi-file properties also accept an ordered array mixing existing keys/URLs and inline uploads; semicolon-separated keys and null remain supported. Uploads are stored as ordinary file keys after authorization and property validation. File type and configured upload size limits apply; base64 text counts toward the request limit.
      */
     'properties'?: { [key: string]: any | null; };
+    /**
+     * Optional exact stored property values required for a conditional update. Every condition requires read permission. A changed value returns HTTP 409 without saving. Use the conditional endpoint so older servers fail safely.
+     */
+    'expectedProperties'?: { [key: string]: any | null; };
     /**
      * The user of the record if the user trait is enabled.
      */
@@ -5727,6 +5978,10 @@ export interface Reference {
     'label'?: string;
     'field'?: string;
 }
+export interface Refresh {
+    'refreshToken'?: string;
+    'sessionId'?: string;
+}
 /**
  * Exchange a refresh token for a new access token
  */
@@ -5820,6 +6075,14 @@ export interface RelationCapabilityRequest {
  */
 export interface RelationDTO {
     /**
+     * Filter direction by related object name, relative to the related object
+     */
+    'recordLinkDirections'?: { [key: string]: string; };
+    /**
+     * Explicitly show this system relation in record details for its connected objects
+     */
+    'showInRecordRelations'?: boolean;
+    /**
      * Unique identifier for the entity
      */
     'uuid': string;
@@ -5904,6 +6167,11 @@ export const RelationPillSortDirectionEnum = {
 
 export type RelationPillSortDirectionEnum = typeof RelationPillSortDirectionEnum[keyof typeof RelationPillSortDirectionEnum];
 
+export interface Request {
+    'form'?: FormDTO;
+    'parentOrigin'?: string;
+    'revision'?: number;
+}
 export interface ResetPasswordRequest {
     'email'?: string;
     'token'?: string;
@@ -5911,6 +6179,10 @@ export interface ResetPasswordRequest {
 }
 export interface ResolveRequest {
     'email'?: string;
+}
+export interface RestoreRequest {
+    'at'?: number;
+    'token'?: string;
 }
 /**
  * Represents the response returned when a restore operation is performed successfully.
@@ -5976,6 +6248,9 @@ export interface RestoreResponseViewDTO {
      * The data payload of the response, if any.
      */
     'data'?: ViewDTO;
+}
+export interface RestoreResult {
+    'restoredFields'?: number;
 }
 /**
  * Review request with feedback, reviewer notes, and publish state
@@ -6327,6 +6602,12 @@ export interface ServerlessFunctionRefDTO {
     'name'?: string;
     'label'?: string;
 }
+export interface Session {
+    'token'?: string;
+    'url'?: string;
+    'revision'?: number;
+    'expiresAt'?: number;
+}
 export interface SettingField {
     'name'?: string;
     'label'?: string;
@@ -6506,6 +6787,19 @@ export interface ShowResponseBillingStatusDTO {
 /**
  * Represents the response for viewing or showing a specific resource.
  */
+export interface ShowResponseBoolean {
+    /**
+     * A message detailing the result of the operation.
+     */
+    'message'?: string;
+    /**
+     * The data payload of the response, if any.
+     */
+    'data'?: boolean;
+}
+/**
+ * Represents the response for viewing or showing a specific resource.
+ */
 export interface ShowResponseBrowserAuthSessionResponse {
     /**
      * A message detailing the result of the operation.
@@ -6614,6 +6908,45 @@ export interface ShowResponseDeveloperProjectDTO {
 export interface ShowResponseDigitalIdentityDTO {
     'message'?: string;
     'data'?: { [key: string]: any; };
+}
+/**
+ * Represents the response for viewing or showing a specific resource.
+ */
+export interface ShowResponseDownload {
+    /**
+     * A message detailing the result of the operation.
+     */
+    'message'?: string;
+    /**
+     * The data payload of the response, if any.
+     */
+    'data'?: Download;
+}
+/**
+ * Represents the response for viewing or showing a specific resource.
+ */
+export interface ShowResponseDraft {
+    /**
+     * A message detailing the result of the operation.
+     */
+    'message'?: string;
+    /**
+     * The data payload of the response, if any.
+     */
+    'data'?: Draft;
+}
+/**
+ * Represents the response for viewing or showing a specific resource.
+ */
+export interface ShowResponseExchange {
+    /**
+     * A message detailing the result of the operation.
+     */
+    'message'?: string;
+    /**
+     * The data payload of the response, if any.
+     */
+    'data'?: Exchange;
 }
 /**
  * Represents the response for viewing or showing a specific resource.
@@ -6777,6 +7110,19 @@ export interface ShowResponseListString {
 /**
  * Represents the response for viewing or showing a specific resource.
  */
+export interface ShowResponseListSuggestion {
+    /**
+     * A message detailing the result of the operation.
+     */
+    'message'?: string;
+    /**
+     * The data payload of the response, if any.
+     */
+    'data'?: Array<Suggestion>;
+}
+/**
+ * Represents the response for viewing or showing a specific resource.
+ */
 export interface ShowResponseListWebpageAccessGrantDTO {
     /**
      * A message detailing the result of the operation.
@@ -6809,11 +7155,17 @@ export interface ShowResponseMapStringAnalyticsDashboardConfig {
     'data'?: { [key: string]: any; };
 }
 /**
- * Success response (ShowResponseMapStringBoolean).
+ * Represents the response for viewing or showing a specific resource.
  */
 export interface ShowResponseMapStringBoolean {
+    /**
+     * A message detailing the result of the operation.
+     */
     'message'?: string;
-    'data'?: { [key: string]: any; };
+    /**
+     * The data payload of the response, if any.
+     */
+    'data'?: { [key: string]: boolean; };
 }
 /**
  * Represents the response for viewing or showing a specific resource.
@@ -6894,6 +7246,19 @@ export interface ShowResponseObjectAccessGrantCandidatesDTO {
     'data'?: ObjectAccessGrantCandidatesDTO;
 }
 /**
+ * Represents the response for viewing or showing a specific resource.
+ */
+export interface ShowResponsePage {
+    /**
+     * A message detailing the result of the operation.
+     */
+    'message'?: string;
+    /**
+     * The data payload of the response, if any.
+     */
+    'data'?: Page;
+}
+/**
  * Success response (ShowResponsePageContentDTO).
  */
 export interface ShowResponsePageContentDTO {
@@ -6948,6 +7313,19 @@ export interface ShowResponseRelationDTO {
     'data'?: { [key: string]: any; };
 }
 /**
+ * Represents the response for viewing or showing a specific resource.
+ */
+export interface ShowResponseRestoreResult {
+    /**
+     * A message detailing the result of the operation.
+     */
+    'message'?: string;
+    /**
+     * The data payload of the response, if any.
+     */
+    'data'?: RestoreResult;
+}
+/**
  * Success response (ShowResponseSavedFilterDTO).
  */
 export interface ShowResponseSavedFilterDTO {
@@ -6964,6 +7342,19 @@ export interface ShowResponseServerlessFunctionDTO {
 /**
  * Represents the response for viewing or showing a specific resource.
  */
+export interface ShowResponseSession {
+    /**
+     * A message detailing the result of the operation.
+     */
+    'message'?: string;
+    /**
+     * The data payload of the response, if any.
+     */
+    'data'?: Session;
+}
+/**
+ * Represents the response for viewing or showing a specific resource.
+ */
 export interface ShowResponseSignedUrlResultDTO {
     /**
      * A message detailing the result of the operation.
@@ -6973,6 +7364,32 @@ export interface ShowResponseSignedUrlResultDTO {
      * The data payload of the response, if any.
      */
     'data'?: SignedUrlResultDTO;
+}
+/**
+ * Represents the response for viewing or showing a specific resource.
+ */
+export interface ShowResponseSmartContentResolveResponse {
+    /**
+     * A message detailing the result of the operation.
+     */
+    'message'?: string;
+    /**
+     * The data payload of the response, if any.
+     */
+    'data'?: SmartContentResolveResponse;
+}
+/**
+ * Represents the response for viewing or showing a specific resource.
+ */
+export interface ShowResponseSnapshot {
+    /**
+     * A message detailing the result of the operation.
+     */
+    'message'?: string;
+    /**
+     * The data payload of the response, if any.
+     */
+    'data'?: Snapshot;
 }
 /**
  * Success response (ShowResponseString).
@@ -7002,6 +7419,19 @@ export interface ShowResponseTemplateWebpageDTO {
     'data'?: { [key: string]: any; };
 }
 /**
+ * Represents the response for viewing or showing a specific resource.
+ */
+export interface ShowResponseTimeline {
+    /**
+     * A message detailing the result of the operation.
+     */
+    'message'?: string;
+    /**
+     * The data payload of the response, if any.
+     */
+    'data'?: Timeline;
+}
+/**
  * Success response (ShowResponseTraitDTO).
  */
 export interface ShowResponseTraitDTO {
@@ -7020,6 +7450,19 @@ export interface ShowResponseUserRecordResponseDTO {
      * The data payload of the response, if any.
      */
     'data'?: UserRecordResponseDTO;
+}
+/**
+ * Represents the response for viewing or showing a specific resource.
+ */
+export interface ShowResponseVersion {
+    /**
+     * A message detailing the result of the operation.
+     */
+    'message'?: string;
+    /**
+     * The data payload of the response, if any.
+     */
+    'data'?: Version;
 }
 /**
  * Represents the response for viewing or showing a specific resource.
@@ -7086,6 +7529,19 @@ export interface ShowResponseWebpageProtectionInfoDTO {
 export interface ShowResponseWebsiteSettingsDTO {
     'message'?: string;
     'data'?: { [key: string]: any; };
+}
+/**
+ * Represents the response for viewing or showing a specific resource.
+ */
+export interface ShowResponseWebsiteStatus {
+    /**
+     * A message detailing the result of the operation.
+     */
+    'message'?: string;
+    /**
+     * The data payload of the response, if any.
+     */
+    'data'?: WebsiteStatus;
 }
 /**
  * Generated signed URL for a protected webpage
@@ -7212,6 +7668,32 @@ export interface SingleLine extends PropertyFormat {
 export interface SingleSelect extends PropertyFormat {
 }
 /**
+ * Optional matching-record identity and independent IANA timezone. Object and recordUuid must be supplied together.
+ */
+export interface SmartContentContext {
+    'object'?: string;
+    'recordUuid'?: string;
+    'timezone'?: string;
+}
+/**
+ * Resolve safe Smart Content notation without arbitrary Cypher. Exact internal tokens preserve native JSON values.
+ */
+export interface SmartContentResolveRequest {
+    'value'?: any;
+    'context'?: SmartContentContext;
+}
+export interface SmartContentResolveResponse {
+    'value'?: any;
+    'resolvedAt'?: number;
+    'timezone'?: string;
+}
+export interface Snapshot {
+    'at'?: number;
+    'fields'?: Array<Field>;
+    'restoreCount'?: number;
+    'restoreToken'?: string;
+}
+/**
  * Represents a sortable item, including object, relation, property, and sort direction.
  */
 export interface SortItem {
@@ -7246,6 +7728,16 @@ export type SortItemDirectionEnum = typeof SortItemDirectionEnum[keyof typeof So
 
 export interface SseEmitter {
     'timeout'?: number;
+}
+export interface Status {
+    'site'?: string;
+    'environment'?: string;
+    'appUuid'?: string;
+    'packageName'?: string;
+    'packageVersion'?: string;
+    'buildId'?: string;
+    'status'?: string;
+    'failure'?: BuildFailure;
 }
 export interface Structure extends PropertyFormat {
 }
@@ -7558,7 +8050,7 @@ export interface SubscribeWebhookDTO {
      */
     'retryEnabled'?: boolean;
     /**
-     * Maximum number of retries
+     * Maximum retries for direct and legacy delivery. Postgres-backed queued delivery uses the platform retry schedule.
      */
     'maxRetries'?: number;
     /**
@@ -7927,6 +8419,32 @@ export interface SuccessResponseListString {
     'data'?: Array<string>;
 }
 /**
+ * Represents a standard successful response with a message and optional data.
+ */
+export interface SuccessResponseListSummary {
+    /**
+     * A message detailing the result of the operation.
+     */
+    'message'?: string;
+    /**
+     * The data payload of the response, if any.
+     */
+    'data'?: Array<Summary>;
+}
+/**
+ * Represents a standard successful response with a message and optional data.
+ */
+export interface SuccessResponseMapStringBoolean {
+    /**
+     * A message detailing the result of the operation.
+     */
+    'message'?: string;
+    /**
+     * The data payload of the response, if any.
+     */
+    'data'?: { [key: string]: boolean; };
+}
+/**
  * Success response (SuccessResponseMapStringInteger).
  */
 export interface SuccessResponseMapStringInteger {
@@ -8024,6 +8542,16 @@ export interface SuggestAnalyticsWidgetsRequest {
     'goal'?: string;
     'existingWidgets'?: Array<ExistingWidgetSummary>;
 }
+export interface Suggestion {
+    'title'?: string;
+    'url'?: string;
+    'favicon'?: string;
+}
+export interface Summary {
+    'id'?: string;
+    'title'?: string;
+    'updatedAt'?: number;
+}
 export interface SyncDTO {
     /**
      * Unique identifier for the entity
@@ -8065,6 +8593,11 @@ export interface SyncDTO {
     'mappings'?: Array<MappingDTO>;
 }
 export interface Tag extends PropertyFormat {
+}
+export interface TargetStatus {
+    'deployment'?: WebsiteDeployment;
+    'checkedAt'?: number;
+    'unavailable'?: boolean;
 }
 export interface Team {
     'name': string;
@@ -8279,6 +8812,19 @@ export interface TestWebhookRequest {
      */
     'propertyName'?: string;
 }
+export interface Tile {
+    'x'?: number;
+    'y'?: number;
+    'w'?: number;
+    'h'?: number;
+}
+export interface Timeline {
+    'from'?: number;
+    'to'?: number;
+    'createdAt'?: number;
+    'captureStartedAt'?: number;
+    'buckets'?: Array<Bucket>;
+}
 export interface TrackingEventRequest {
     'visitorId'?: string;
     'sessionId'?: string;
@@ -8316,6 +8862,10 @@ export interface Tuple2LongLong {
     't1'?: number;
     't2'?: number;
 }
+export interface Update {
+    'expectedRevision'?: number;
+    'layout'?: Layout;
+}
 /**
  * Request body for enabling lifecycle tracking on object properties
  */
@@ -8350,6 +8900,32 @@ export interface UpdateResponseFeedDTO {
      * The data payload of the response, if any.
      */
     'data'?: FeedDTO;
+}
+/**
+ * Represents the response returned after a successful update operation.
+ */
+export interface UpdateResponseObject {
+    /**
+     * A message detailing the result of the operation.
+     */
+    'message'?: string;
+    /**
+     * The data payload of the response, if any.
+     */
+    'data'?: any;
+}
+/**
+ * Represents the response returned after a successful update operation.
+ */
+export interface UpdateResponsePropertyOption {
+    /**
+     * A message detailing the result of the operation.
+     */
+    'message'?: string;
+    /**
+     * The data payload of the response, if any.
+     */
+    'data'?: PropertyOption;
 }
 export interface Url extends PropertyFormat {
 }
@@ -8465,6 +9041,7 @@ export interface ValidationError {
      */
     'correctionSuggestion': string;
     'class'?: string;
+    'conflictingRecord'?: ConflictingRecord;
 }
 
 export const ValidationErrorTypeEnum = {
@@ -8483,7 +9060,12 @@ export const ValidationErrorTypeEnum = {
 
 export type ValidationErrorTypeEnum = typeof ValidationErrorTypeEnum[keyof typeof ValidationErrorTypeEnum];
 
+export interface Version {
+    'revision'?: number;
+    'layout'?: Layout;
+}
 export interface ViewDTO {
+    'creationRequestId'?: string;
     /**
      * Unique identifier for the entity
      */
@@ -8552,6 +9134,7 @@ export interface ViewDTO {
     'calendarColorBy'?: string;
     'defaultView'?: boolean;
     'isInternallyPublic'?: boolean;
+    'smartContentContext'?: SmartContentContext;
     'analytics'?: AnalyticsDashboardConfig;
 }
 /**
@@ -8694,6 +9277,11 @@ export interface WebpageAccessGrantDTO {
  * Data transfer object representing a webpage with its various states, properties, and associated form/versions
  */
 export interface WebpageDTO {
+    /**
+     * Display labels of the CMS v2 environments hosting the page, when available in the page list.
+     */
+    'environmentLabels'?: Array<string>;
+    'editorEnvironment'?: string;
     'canonicalUrl'?: string;
     'lastModified'?: string;
     /**
@@ -8917,6 +9505,10 @@ export interface WebpagePublicRecordDTO {
 export interface WebpageUnlockRequest {
     'password'?: string;
 }
+export interface WebsiteDeployment {
+    'id'?: string;
+    'status'?: string;
+}
 /**
  * The website settings of the company.
  */
@@ -9111,6 +9703,11 @@ export interface WebsiteSettingsDTO {
      */
     'index'?: number;
 }
+export interface WebsiteStatus {
+    'production'?: TargetStatus;
+    'preview'?: TargetStatus;
+    'moduleBuilds'?: Array<Status>;
+}
 
 /**
  * AppBarIframeSessionsApi - axios parameter creator
@@ -9302,6 +9899,92 @@ export class AppBarIframeSessionsApi extends BaseAPI {
 export const AppBarsApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
         /**
+         * Checks current installation, visibility, caller scopes and record access before invoking the app-owned capability function.
+         * @summary Discover an installed app action capability
+         * @param {string} appBarUuid 
+         * @param {AppActionRequest} appActionRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        capabilities1: async (appBarUuid: string, appActionRequest: AppActionRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'appBarUuid' is not null or undefined
+            assertParamExists('capabilities1', 'appBarUuid', appBarUuid)
+            // verify required parameter 'appActionRequest' is not null or undefined
+            assertParamExists('capabilities1', 'appActionRequest', appActionRequest)
+            const localVarPath = `/api/v2/app-bars/{appBarUuid}/capabilities`
+                .replace('{appBarUuid}', encodeURIComponent(String(appBarUuid)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(appActionRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Rechecks capabilities and caller permissions. requestId must be a stable UUID retained across retries; the app deduplicates external effects.
+         * @summary Invoke a supported installed app action
+         * @param {string} appBarUuid 
+         * @param {AppActionRequest} appActionRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        invoke: async (appBarUuid: string, appActionRequest: AppActionRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'appBarUuid' is not null or undefined
+            assertParamExists('invoke', 'appBarUuid', appBarUuid)
+            // verify required parameter 'appActionRequest' is not null or undefined
+            assertParamExists('invoke', 'appActionRequest', appActionRequest)
+            const localVarPath = `/api/v2/app-bars/{appBarUuid}/invoke`
+                .replace('{appBarUuid}', encodeURIComponent(String(appBarUuid)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(appActionRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Returns all app bars from installed apps for the authenticated user\'s company at the given location.
          * @summary List installed app bars for a location
          * @param {ListAppBarsLocationEnum} location App bar location
@@ -9423,6 +10106,34 @@ export const AppBarsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = AppBarsApiAxiosParamCreator(configuration)
     return {
         /**
+         * Checks current installation, visibility, caller scopes and record access before invoking the app-owned capability function.
+         * @summary Discover an installed app action capability
+         * @param {string} appBarUuid 
+         * @param {AppActionRequest} appActionRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async capabilities1(appBarUuid: string, appActionRequest: AppActionRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SuccessResponseObject>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.capabilities1(appBarUuid, appActionRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AppBarsApi.capabilities1']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Rechecks capabilities and caller permissions. requestId must be a stable UUID retained across retries; the app deduplicates external effects.
+         * @summary Invoke a supported installed app action
+         * @param {string} appBarUuid 
+         * @param {AppActionRequest} appActionRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async invoke(appBarUuid: string, appActionRequest: AppActionRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SuccessResponseObject>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.invoke(appBarUuid, appActionRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AppBarsApi.invoke']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Returns all app bars from installed apps for the authenticated user\'s company at the given location.
          * @summary List installed app bars for a location
          * @param {ListAppBarsLocationEnum} location App bar location
@@ -9465,6 +10176,28 @@ export const AppBarsApiFactory = function (configuration?: Configuration, basePa
     const localVarFp = AppBarsApiFp(configuration)
     return {
         /**
+         * Checks current installation, visibility, caller scopes and record access before invoking the app-owned capability function.
+         * @summary Discover an installed app action capability
+         * @param {string} appBarUuid 
+         * @param {AppActionRequest} appActionRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        capabilities1(appBarUuid: string, appActionRequest: AppActionRequest, options?: RawAxiosRequestConfig): AxiosPromise<SuccessResponseObject> {
+            return localVarFp.capabilities1(appBarUuid, appActionRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Rechecks capabilities and caller permissions. requestId must be a stable UUID retained across retries; the app deduplicates external effects.
+         * @summary Invoke a supported installed app action
+         * @param {string} appBarUuid 
+         * @param {AppActionRequest} appActionRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        invoke(appBarUuid: string, appActionRequest: AppActionRequest, options?: RawAxiosRequestConfig): AxiosPromise<SuccessResponseObject> {
+            return localVarFp.invoke(appBarUuid, appActionRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Returns all app bars from installed apps for the authenticated user\'s company at the given location.
          * @summary List installed app bars for a location
          * @param {ListAppBarsLocationEnum} location App bar location
@@ -9498,6 +10231,30 @@ export const AppBarsApiFactory = function (configuration?: Configuration, basePa
  * AppBarsApi - object-oriented interface
  */
 export class AppBarsApi extends BaseAPI {
+    /**
+     * Checks current installation, visibility, caller scopes and record access before invoking the app-owned capability function.
+     * @summary Discover an installed app action capability
+     * @param {string} appBarUuid 
+     * @param {AppActionRequest} appActionRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public capabilities1(appBarUuid: string, appActionRequest: AppActionRequest, options?: RawAxiosRequestConfig) {
+        return AppBarsApiFp(this.configuration).capabilities1(appBarUuid, appActionRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Rechecks capabilities and caller permissions. requestId must be a stable UUID retained across retries; the app deduplicates external effects.
+     * @summary Invoke a supported installed app action
+     * @param {string} appBarUuid 
+     * @param {AppActionRequest} appActionRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public invoke(appBarUuid: string, appActionRequest: AppActionRequest, options?: RawAxiosRequestConfig) {
+        return AppBarsApiFp(this.configuration).invoke(appBarUuid, appActionRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
     /**
      * Returns all app bars from installed apps for the authenticated user\'s company at the given location.
      * @summary List installed app bars for a location
@@ -13826,6 +14583,44 @@ export class AutomationsApi extends BaseAPI {
 export const BillingApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
         /**
+         * 
+         * @summary Get a short-lived PDF link for a selected-workspace invoice
+         * @param {string} invoiceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        downloadInvoice: async (invoiceId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'invoiceId' is not null or undefined
+            assertParamExists('downloadInvoice', 'invoiceId', invoiceId)
+            const localVarPath = `/api/v2/billing/invoices/{invoiceId}/download`
+                .replace('{invoiceId}', encodeURIComponent(String(invoiceId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Returns whether the selected company should see no UI, a billing banner, or a non-dismissible lockout, based on Caraer BV CRM billing fields.
          * @summary Get billing enforcement status
          * @param {*} [options] Override http request option.
@@ -13847,6 +14642,45 @@ export const BillingApiAxiosParamCreator = function (configuration?: Configurati
             // authentication bearerAuth required
             // http bearer authentication required
             await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary List invoices for the selected workspace
+         * @param {number} [page] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        listInvoices: async (page?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/api/v2/billing/invoices`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (page !== undefined) {
+                localVarQueryParameter['page'] = page;
+            }
 
             localVarHeaderParameter['Accept'] = 'application/json';
 
@@ -13903,6 +14737,19 @@ export const BillingApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = BillingApiAxiosParamCreator(configuration)
     return {
         /**
+         * 
+         * @summary Get a short-lived PDF link for a selected-workspace invoice
+         * @param {string} invoiceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async downloadInvoice(invoiceId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ShowResponseDownload>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.downloadInvoice(invoiceId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['BillingApi.downloadInvoice']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Returns whether the selected company should see no UI, a billing banner, or a non-dismissible lockout, based on Caraer BV CRM billing fields.
          * @summary Get billing enforcement status
          * @param {*} [options] Override http request option.
@@ -13912,6 +14759,19 @@ export const BillingApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getStatus(options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['BillingApi.getStatus']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary List invoices for the selected workspace
+         * @param {number} [page] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async listInvoices(page?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ShowResponsePage>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.listInvoices(page, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['BillingApi.listInvoices']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -13936,6 +14796,16 @@ export const BillingApiFactory = function (configuration?: Configuration, basePa
     const localVarFp = BillingApiFp(configuration)
     return {
         /**
+         * 
+         * @summary Get a short-lived PDF link for a selected-workspace invoice
+         * @param {string} invoiceId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        downloadInvoice(invoiceId: string, options?: RawAxiosRequestConfig): AxiosPromise<ShowResponseDownload> {
+            return localVarFp.downloadInvoice(invoiceId, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Returns whether the selected company should see no UI, a billing banner, or a non-dismissible lockout, based on Caraer BV CRM billing fields.
          * @summary Get billing enforcement status
          * @param {*} [options] Override http request option.
@@ -13943,6 +14813,16 @@ export const BillingApiFactory = function (configuration?: Configuration, basePa
          */
         getStatus(options?: RawAxiosRequestConfig): AxiosPromise<ShowResponseBillingStatusDTO> {
             return localVarFp.getStatus(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary List invoices for the selected workspace
+         * @param {number} [page] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        listInvoices(page?: number, options?: RawAxiosRequestConfig): AxiosPromise<ShowResponsePage> {
+            return localVarFp.listInvoices(page, options).then((request) => request(axios, basePath));
         },
         /**
          * Triggers Jortt to email the linked customer a direct-debit authorization payment link.
@@ -13961,6 +14841,17 @@ export const BillingApiFactory = function (configuration?: Configuration, basePa
  */
 export class BillingApi extends BaseAPI {
     /**
+     * 
+     * @summary Get a short-lived PDF link for a selected-workspace invoice
+     * @param {string} invoiceId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public downloadInvoice(invoiceId: string, options?: RawAxiosRequestConfig) {
+        return BillingApiFp(this.configuration).downloadInvoice(invoiceId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Returns whether the selected company should see no UI, a billing banner, or a non-dismissible lockout, based on Caraer BV CRM billing fields.
      * @summary Get billing enforcement status
      * @param {*} [options] Override http request option.
@@ -13968,6 +14859,17 @@ export class BillingApi extends BaseAPI {
      */
     public getStatus(options?: RawAxiosRequestConfig) {
         return BillingApiFp(this.configuration).getStatus(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary List invoices for the selected workspace
+     * @param {number} [page] 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public listInvoices(page?: number, options?: RawAxiosRequestConfig) {
+        return BillingApiFp(this.configuration).listInvoices(page, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -14238,6 +15140,271 @@ export class BrowserAuthenticationApi extends BaseAPI {
 
 
 /**
+ * BulkRecordTasksApi - axios parameter creator
+ */
+export const BulkRecordTasksApiAxiosParamCreator = function (configuration?: Configuration) {
+    return {
+        /**
+         * 
+         * @summary Cancel the unclaimed items of a bulk record task
+         * @param {string} taskId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        cancelBulkTask: async (taskId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'taskId' is not null or undefined
+            assertParamExists('cancelBulkTask', 'taskId', taskId)
+            const localVarPath = `/api/v2/records/bulk-tasks/{taskId}/cancel`
+                .replace('{taskId}', encodeURIComponent(String(taskId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Get a bulk record task
+         * @param {string} taskId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getBulkTask: async (taskId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'taskId' is not null or undefined
+            assertParamExists('getBulkTask', 'taskId', taskId)
+            const localVarPath = `/api/v2/records/bulk-tasks/{taskId}`
+                .replace('{taskId}', encodeURIComponent(String(taskId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary List the ordered results of a completed bulk record task
+         * @param {string} taskId 
+         * @param {number} [cursor] 
+         * @param {number} [limit] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        listBulkTaskResults: async (taskId: string, cursor?: number, limit?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'taskId' is not null or undefined
+            assertParamExists('listBulkTaskResults', 'taskId', taskId)
+            const localVarPath = `/api/v2/records/bulk-tasks/{taskId}/results`
+                .replace('{taskId}', encodeURIComponent(String(taskId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (cursor !== undefined) {
+                localVarQueryParameter['cursor'] = cursor;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+    }
+};
+
+/**
+ * BulkRecordTasksApi - functional programming interface
+ */
+export const BulkRecordTasksApiFp = function(configuration?: Configuration) {
+    const localVarAxiosParamCreator = BulkRecordTasksApiAxiosParamCreator(configuration)
+    return {
+        /**
+         * 
+         * @summary Cancel the unclaimed items of a bulk record task
+         * @param {string} taskId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async cancelBulkTask(taskId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<EnvelopeReceipt>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.cancelBulkTask(taskId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['BulkRecordTasksApi.cancelBulkTask']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Get a bulk record task
+         * @param {string} taskId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getBulkTask(taskId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<EnvelopeStatus>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getBulkTask(taskId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['BulkRecordTasksApi.getBulkTask']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary List the ordered results of a completed bulk record task
+         * @param {string} taskId 
+         * @param {number} [cursor] 
+         * @param {number} [limit] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async listBulkTaskResults(taskId: string, cursor?: number, limit?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<EnvelopePage>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.listBulkTaskResults(taskId, cursor, limit, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['BulkRecordTasksApi.listBulkTaskResults']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+    }
+};
+
+/**
+ * BulkRecordTasksApi - factory interface
+ */
+export const BulkRecordTasksApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
+    const localVarFp = BulkRecordTasksApiFp(configuration)
+    return {
+        /**
+         * 
+         * @summary Cancel the unclaimed items of a bulk record task
+         * @param {string} taskId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        cancelBulkTask(taskId: string, options?: RawAxiosRequestConfig): AxiosPromise<EnvelopeReceipt> {
+            return localVarFp.cancelBulkTask(taskId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Get a bulk record task
+         * @param {string} taskId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getBulkTask(taskId: string, options?: RawAxiosRequestConfig): AxiosPromise<EnvelopeStatus> {
+            return localVarFp.getBulkTask(taskId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary List the ordered results of a completed bulk record task
+         * @param {string} taskId 
+         * @param {number} [cursor] 
+         * @param {number} [limit] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        listBulkTaskResults(taskId: string, cursor?: number, limit?: number, options?: RawAxiosRequestConfig): AxiosPromise<EnvelopePage> {
+            return localVarFp.listBulkTaskResults(taskId, cursor, limit, options).then((request) => request(axios, basePath));
+        },
+    };
+};
+
+/**
+ * BulkRecordTasksApi - object-oriented interface
+ */
+export class BulkRecordTasksApi extends BaseAPI {
+    /**
+     * 
+     * @summary Cancel the unclaimed items of a bulk record task
+     * @param {string} taskId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public cancelBulkTask(taskId: string, options?: RawAxiosRequestConfig) {
+        return BulkRecordTasksApiFp(this.configuration).cancelBulkTask(taskId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Get a bulk record task
+     * @param {string} taskId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public getBulkTask(taskId: string, options?: RawAxiosRequestConfig) {
+        return BulkRecordTasksApiFp(this.configuration).getBulkTask(taskId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary List the ordered results of a completed bulk record task
+     * @param {string} taskId 
+     * @param {number} [cursor] 
+     * @param {number} [limit] 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public listBulkTaskResults(taskId: string, cursor?: number, limit?: number, options?: RawAxiosRequestConfig) {
+        return BulkRecordTasksApiFp(this.configuration).listBulkTaskResults(taskId, cursor, limit, options).then((request) => request(this.axios, this.basePath));
+    }
+}
+
+
+
+/**
  * CMSModulesApi - axios parameter creator
  */
 export const CMSModulesApiAxiosParamCreator = function (configuration?: Configuration) {
@@ -14313,6 +15480,53 @@ export const CMSModulesApiAxiosParamCreator = function (configuration?: Configur
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json';
 
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(requestBody, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Publish a public app\'s CMS modules for review by all existing installations
+         * @param {string} appUuid 
+         * @param {{ [key: string]: any | null; }} requestBody 
+         * @param {string} [xCaraerSandboxUuid] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        publishPackageToAll: async (appUuid: string, requestBody: { [key: string]: any | null; }, xCaraerSandboxUuid?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'appUuid' is not null or undefined
+            assertParamExists('publishPackageToAll', 'appUuid', appUuid)
+            // verify required parameter 'requestBody' is not null or undefined
+            assertParamExists('publishPackageToAll', 'requestBody', requestBody)
+            const localVarPath = `/api/v2/apps/{appUuid}/cms-modules/package/publish-to-all`
+                .replace('{appUuid}', encodeURIComponent(String(appUuid)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            if (xCaraerSandboxUuid != null) {
+                localVarHeaderParameter['X-Caraer-Sandbox-Uuid'] = String(xCaraerSandboxUuid);
+            }
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -14403,6 +15617,21 @@ export const CMSModulesApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * 
+         * @summary Publish a public app\'s CMS modules for review by all existing installations
+         * @param {string} appUuid 
+         * @param {{ [key: string]: any | null; }} requestBody 
+         * @param {string} [xCaraerSandboxUuid] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async publishPackageToAll(appUuid: string, requestBody: { [key: string]: any | null; }, xCaraerSandboxUuid?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ShowResponseListCmsModuleDTO>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.publishPackageToAll(appUuid, requestBody, xCaraerSandboxUuid, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CMSModulesApi.publishPackageToAll']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Registers the modules shipped by a published package version. Modules missing from the payload are retired rather than deleted, because pages may still reference them.
          * @summary Replace an app\'s CMS module catalog
          * @param {string} appUuid 
@@ -14447,6 +15676,18 @@ export const CMSModulesApiFactory = function (configuration?: Configuration, bas
             return localVarFp.publishPackage(appUuid, requestBody, options).then((request) => request(axios, basePath));
         },
         /**
+         * 
+         * @summary Publish a public app\'s CMS modules for review by all existing installations
+         * @param {string} appUuid 
+         * @param {{ [key: string]: any | null; }} requestBody 
+         * @param {string} [xCaraerSandboxUuid] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        publishPackageToAll(appUuid: string, requestBody: { [key: string]: any | null; }, xCaraerSandboxUuid?: string, options?: RawAxiosRequestConfig): AxiosPromise<ShowResponseListCmsModuleDTO> {
+            return localVarFp.publishPackageToAll(appUuid, requestBody, xCaraerSandboxUuid, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Registers the modules shipped by a published package version. Modules missing from the payload are retired rather than deleted, because pages may still reference them.
          * @summary Replace an app\'s CMS module catalog
          * @param {string} appUuid 
@@ -14485,6 +15726,19 @@ export class CMSModulesApi extends BaseAPI {
      */
     public publishPackage(appUuid: string, requestBody: { [key: string]: any | null; }, options?: RawAxiosRequestConfig) {
         return CMSModulesApiFp(this.configuration).publishPackage(appUuid, requestBody, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Publish a public app\'s CMS modules for review by all existing installations
+     * @param {string} appUuid 
+     * @param {{ [key: string]: any | null; }} requestBody 
+     * @param {string} [xCaraerSandboxUuid] 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public publishPackageToAll(appUuid: string, requestBody: { [key: string]: any | null; }, xCaraerSandboxUuid?: string, options?: RawAxiosRequestConfig) {
+        return CMSModulesApiFp(this.configuration).publishPackageToAll(appUuid, requestBody, xCaraerSandboxUuid, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -15395,6 +16649,55 @@ export const CMSV2PagesApiAxiosParamCreator = function (configuration?: Configur
         },
         /**
          * 
+         * @summary Signed read-only preview URL for one draft snapshot
+         * @param {string} recordUuid 
+         * @param {string} snapshotId 
+         * @param {string} locale 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        historyPreviewLink: async (recordUuid: string, snapshotId: string, locale: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'recordUuid' is not null or undefined
+            assertParamExists('historyPreviewLink', 'recordUuid', recordUuid)
+            // verify required parameter 'snapshotId' is not null or undefined
+            assertParamExists('historyPreviewLink', 'snapshotId', snapshotId)
+            // verify required parameter 'locale' is not null or undefined
+            assertParamExists('historyPreviewLink', 'locale', locale)
+            const localVarPath = `/api/v2/webpages/v2/pages/{recordUuid}/history/snapshot/{snapshotId}/preview-link`
+                .replace('{recordUuid}', encodeURIComponent(String(recordUuid)))
+                .replace('{snapshotId}', encodeURIComponent(String(snapshotId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (locale !== undefined) {
+                localVarQueryParameter['locale'] = locale;
+            }
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
          * @summary Host this page on another environment
          * @param {string} recordUuid 
          * @param {string} key 
@@ -15457,6 +16760,49 @@ export const CMSV2PagesApiAxiosParamCreator = function (configuration?: Configur
             // authentication bearerAuth required
             // http bearer authentication required
             await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Get the public URL of a published page in the selected environment
+         * @param {string} recordUuid 
+         * @param {string} [locale] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        liveLink: async (recordUuid: string, locale?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'recordUuid' is not null or undefined
+            assertParamExists('liveLink', 'recordUuid', recordUuid)
+            const localVarPath = `/api/v2/webpages/v2/pages/{recordUuid}/live-link`
+                .replace('{recordUuid}', encodeURIComponent(String(recordUuid)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (locale !== undefined) {
+                localVarQueryParameter['locale'] = locale;
+            }
 
             localVarHeaderParameter['Accept'] = 'application/json';
 
@@ -15826,6 +17172,62 @@ export const CMSV2PagesApiAxiosParamCreator = function (configuration?: Configur
 
             if (locale !== undefined) {
                 localVarQueryParameter['locale'] = locale;
+            }
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Restore the selected draft snapshot if the draft has not changed
+         * @param {string} recordUuid 
+         * @param {string} snapshotId 
+         * @param {string} locale 
+         * @param {number} expectedRevision 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        restoreHistorySnapshot: async (recordUuid: string, snapshotId: string, locale: string, expectedRevision: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'recordUuid' is not null or undefined
+            assertParamExists('restoreHistorySnapshot', 'recordUuid', recordUuid)
+            // verify required parameter 'snapshotId' is not null or undefined
+            assertParamExists('restoreHistorySnapshot', 'snapshotId', snapshotId)
+            // verify required parameter 'locale' is not null or undefined
+            assertParamExists('restoreHistorySnapshot', 'locale', locale)
+            // verify required parameter 'expectedRevision' is not null or undefined
+            assertParamExists('restoreHistorySnapshot', 'expectedRevision', expectedRevision)
+            const localVarPath = `/api/v2/webpages/v2/pages/{recordUuid}/history/snapshot/{snapshotId}/restore`
+                .replace('{recordUuid}', encodeURIComponent(String(recordUuid)))
+                .replace('{snapshotId}', encodeURIComponent(String(snapshotId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (locale !== undefined) {
+                localVarQueryParameter['locale'] = locale;
+            }
+
+            if (expectedRevision !== undefined) {
+                localVarQueryParameter['expectedRevision'] = expectedRevision;
             }
 
             localVarHeaderParameter['Accept'] = 'application/json';
@@ -16379,6 +17781,21 @@ export const CMSV2PagesApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
+         * @summary Signed read-only preview URL for one draft snapshot
+         * @param {string} recordUuid 
+         * @param {string} snapshotId 
+         * @param {string} locale 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async historyPreviewLink(recordUuid: string, snapshotId: string, locale: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ShowResponseMapStringObject>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.historyPreviewLink(recordUuid, snapshotId, locale, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CMSV2PagesApi.historyPreviewLink']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
          * @summary Host this page on another environment
          * @param {string} recordUuid 
          * @param {string} key 
@@ -16401,6 +17818,20 @@ export const CMSV2PagesApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.library(options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['CMSV2PagesApi.library']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Get the public URL of a published page in the selected environment
+         * @param {string} recordUuid 
+         * @param {string} [locale] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async liveLink(recordUuid: string, locale?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ShowResponseMapStringString>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.liveLink(recordUuid, locale, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CMSV2PagesApi.liveLink']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -16519,6 +17950,22 @@ export const CMSV2PagesApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.restoreHistory(recordUuid, index, locale, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['CMSV2PagesApi.restoreHistory']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Restore the selected draft snapshot if the draft has not changed
+         * @param {string} recordUuid 
+         * @param {string} snapshotId 
+         * @param {string} locale 
+         * @param {number} expectedRevision 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async restoreHistorySnapshot(recordUuid: string, snapshotId: string, locale: string, expectedRevision: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ShowResponseCmsPageDTO>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.restoreHistorySnapshot(recordUuid, snapshotId, locale, expectedRevision, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CMSV2PagesApi.restoreHistorySnapshot']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -16751,6 +18198,18 @@ export const CMSV2PagesApiFactory = function (configuration?: Configuration, bas
         },
         /**
          * 
+         * @summary Signed read-only preview URL for one draft snapshot
+         * @param {string} recordUuid 
+         * @param {string} snapshotId 
+         * @param {string} locale 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        historyPreviewLink(recordUuid: string, snapshotId: string, locale: string, options?: RawAxiosRequestConfig): AxiosPromise<ShowResponseMapStringObject> {
+            return localVarFp.historyPreviewLink(recordUuid, snapshotId, locale, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @summary Host this page on another environment
          * @param {string} recordUuid 
          * @param {string} key 
@@ -16768,6 +18227,17 @@ export const CMSV2PagesApiFactory = function (configuration?: Configuration, bas
          */
         library(options?: RawAxiosRequestConfig): AxiosPromise<ShowResponseListCmsModuleDTO> {
             return localVarFp.library(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Get the public URL of a published page in the selected environment
+         * @param {string} recordUuid 
+         * @param {string} [locale] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        liveLink(recordUuid: string, locale?: string, options?: RawAxiosRequestConfig): AxiosPromise<ShowResponseMapStringString> {
+            return localVarFp.liveLink(recordUuid, locale, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -16862,6 +18332,19 @@ export const CMSV2PagesApiFactory = function (configuration?: Configuration, bas
          */
         restoreHistory(recordUuid: string, index: number, locale?: string, options?: RawAxiosRequestConfig): AxiosPromise<ShowResponseCmsPageDTO> {
             return localVarFp.restoreHistory(recordUuid, index, locale, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Restore the selected draft snapshot if the draft has not changed
+         * @param {string} recordUuid 
+         * @param {string} snapshotId 
+         * @param {string} locale 
+         * @param {number} expectedRevision 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        restoreHistorySnapshot(recordUuid: string, snapshotId: string, locale: string, expectedRevision: number, options?: RawAxiosRequestConfig): AxiosPromise<ShowResponseCmsPageDTO> {
+            return localVarFp.restoreHistorySnapshot(recordUuid, snapshotId, locale, expectedRevision, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -17072,6 +18555,19 @@ export class CMSV2PagesApi extends BaseAPI {
 
     /**
      * 
+     * @summary Signed read-only preview URL for one draft snapshot
+     * @param {string} recordUuid 
+     * @param {string} snapshotId 
+     * @param {string} locale 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public historyPreviewLink(recordUuid: string, snapshotId: string, locale: string, options?: RawAxiosRequestConfig) {
+        return CMSV2PagesApiFp(this.configuration).historyPreviewLink(recordUuid, snapshotId, locale, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
      * @summary Host this page on another environment
      * @param {string} recordUuid 
      * @param {string} key 
@@ -17090,6 +18586,18 @@ export class CMSV2PagesApi extends BaseAPI {
      */
     public library(options?: RawAxiosRequestConfig) {
         return CMSV2PagesApiFp(this.configuration).library(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Get the public URL of a published page in the selected environment
+     * @param {string} recordUuid 
+     * @param {string} [locale] 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public liveLink(recordUuid: string, locale?: string, options?: RawAxiosRequestConfig) {
+        return CMSV2PagesApiFp(this.configuration).liveLink(recordUuid, locale, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -17192,6 +18700,20 @@ export class CMSV2PagesApi extends BaseAPI {
      */
     public restoreHistory(recordUuid: string, index: number, locale?: string, options?: RawAxiosRequestConfig) {
         return CMSV2PagesApiFp(this.configuration).restoreHistory(recordUuid, index, locale, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Restore the selected draft snapshot if the draft has not changed
+     * @param {string} recordUuid 
+     * @param {string} snapshotId 
+     * @param {string} locale 
+     * @param {number} expectedRevision 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public restoreHistorySnapshot(recordUuid: string, snapshotId: string, locale: string, expectedRevision: number, options?: RawAxiosRequestConfig) {
+        return CMSV2PagesApiFp(this.configuration).restoreHistorySnapshot(recordUuid, snapshotId, locale, expectedRevision, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -17367,6 +18889,7 @@ export const CMSV2PublicApiAxiosParamCreator = function (configuration?: Configu
          * @param {string} xCaraerSubdomain 
          * @param {string} key 
          * @param {string} [pageUuid] 
+         * @param {string} [caraerSnapshot] 
          * @param {string} [environment] 
          * @param {string} [locale] 
          * @param {string} [access] 
@@ -17378,7 +18901,7 @@ export const CMSV2PublicApiAxiosParamCreator = function (configuration?: Configu
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        asset: async (xCaraerSubdomain: string, key: string, pageUuid?: string, environment?: string, locale?: string, access?: string, token?: string, caraerExpires?: string, caraerSig?: string, xCaraerWebpageAccess?: string, authorization?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        asset: async (xCaraerSubdomain: string, key: string, pageUuid?: string, caraerSnapshot?: string, environment?: string, locale?: string, access?: string, token?: string, caraerExpires?: string, caraerSig?: string, xCaraerWebpageAccess?: string, authorization?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'xCaraerSubdomain' is not null or undefined
             assertParamExists('asset', 'xCaraerSubdomain', xCaraerSubdomain)
             // verify required parameter 'key' is not null or undefined
@@ -17405,6 +18928,10 @@ export const CMSV2PublicApiAxiosParamCreator = function (configuration?: Configu
 
             if (pageUuid !== undefined) {
                 localVarQueryParameter['pageUuid'] = pageUuid;
+            }
+
+            if (caraerSnapshot !== undefined) {
+                localVarQueryParameter['caraer_snapshot'] = caraerSnapshot;
             }
 
             if (environment !== undefined) {
@@ -17456,10 +18983,11 @@ export const CMSV2PublicApiAxiosParamCreator = function (configuration?: Configu
          * @summary Installed apps and modules for a company\'s website build
          * @param {string} xCaraerSubdomain 
          * @param {string} [channel] 
+         * @param {string} [xCaraerVercelDeployment] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        buildManifest: async (xCaraerSubdomain: string, channel?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        buildManifest: async (xCaraerSubdomain: string, channel?: string, xCaraerVercelDeployment?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'xCaraerSubdomain' is not null or undefined
             assertParamExists('buildManifest', 'xCaraerSubdomain', xCaraerSubdomain)
             const localVarPath = `/api/v2/webpages/v2/build/manifest`;
@@ -17480,6 +19008,79 @@ export const CMSV2PublicApiAxiosParamCreator = function (configuration?: Configu
 
             if (channel !== undefined) {
                 localVarQueryParameter['channel'] = channel;
+            }
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            if (xCaraerSubdomain != null) {
+                localVarHeaderParameter['X-Caraer-Subdomain'] = String(xCaraerSubdomain);
+            }
+            if (xCaraerVercelDeployment != null) {
+                localVarHeaderParameter['X-Caraer-Vercel-Deployment'] = String(xCaraerVercelDeployment);
+            }
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Render a draft snapshot using its signed preview grant
+         * @param {string} xCaraerSubdomain 
+         * @param {string} uuid 
+         * @param {string} snapshotId 
+         * @param {string} environment 
+         * @param {string} [access] 
+         * @param {string} [caraerExpires] 
+         * @param {string} [caraerSig] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        historyPreview: async (xCaraerSubdomain: string, uuid: string, snapshotId: string, environment: string, access?: string, caraerExpires?: string, caraerSig?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'xCaraerSubdomain' is not null or undefined
+            assertParamExists('historyPreview', 'xCaraerSubdomain', xCaraerSubdomain)
+            // verify required parameter 'uuid' is not null or undefined
+            assertParamExists('historyPreview', 'uuid', uuid)
+            // verify required parameter 'snapshotId' is not null or undefined
+            assertParamExists('historyPreview', 'snapshotId', snapshotId)
+            // verify required parameter 'environment' is not null or undefined
+            assertParamExists('historyPreview', 'environment', environment)
+            const localVarPath = `/api/v2/webpages/v2/public/page/{uuid}/history/{snapshotId}`
+                .replace('{uuid}', encodeURIComponent(String(uuid)))
+                .replace('{snapshotId}', encodeURIComponent(String(snapshotId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (environment !== undefined) {
+                localVarQueryParameter['environment'] = environment;
+            }
+
+            if (access !== undefined) {
+                localVarQueryParameter['access'] = access;
+            }
+
+            if (caraerExpires !== undefined) {
+                localVarQueryParameter['caraer_expires'] = caraerExpires;
+            }
+
+            if (caraerSig !== undefined) {
+                localVarQueryParameter['caraer_sig'] = caraerSig;
             }
 
             localVarHeaderParameter['Accept'] = 'application/json';
@@ -17871,6 +19472,51 @@ export const CMSV2PublicApiAxiosParamCreator = function (configuration?: Configu
             };
         },
         /**
+         * 
+         * @summary Redeem a same-workspace CMS app bar sign-in code
+         * @param {string} xCaraerSubdomain 
+         * @param {Request} request 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        redeemAppBarSignIn: async (xCaraerSubdomain: string, request: Request, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'xCaraerSubdomain' is not null or undefined
+            assertParamExists('redeemAppBarSignIn', 'xCaraerSubdomain', xCaraerSubdomain)
+            // verify required parameter 'request' is not null or undefined
+            assertParamExists('redeemAppBarSignIn', 'request', request)
+            const localVarPath = `/api/v2/webpages/v2/public/app-bar-sign-in`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            if (xCaraerSubdomain != null) {
+                localVarHeaderParameter['X-Caraer-Subdomain'] = String(xCaraerSubdomain);
+            }
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(request, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Tenant and environment scoped. Returns 404 for current paths, unknown aliases or ambiguous aliases. No page content or access grant is returned.
          * @summary Resolve a historical CMS v2 path to its latest published route
          * @param {string} xCaraerSubdomain 
@@ -18050,6 +19696,7 @@ export const CMSV2PublicApiFp = function(configuration?: Configuration) {
          * @param {string} xCaraerSubdomain 
          * @param {string} key 
          * @param {string} [pageUuid] 
+         * @param {string} [caraerSnapshot] 
          * @param {string} [environment] 
          * @param {string} [locale] 
          * @param {string} [access] 
@@ -18061,8 +19708,8 @@ export const CMSV2PublicApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async asset(xCaraerSubdomain: string, key: string, pageUuid?: string, environment?: string, locale?: string, access?: string, token?: string, caraerExpires?: string, caraerSig?: string, xCaraerWebpageAccess?: string, authorization?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.asset(xCaraerSubdomain, key, pageUuid, environment, locale, access, token, caraerExpires, caraerSig, xCaraerWebpageAccess, authorization, options);
+        async asset(xCaraerSubdomain: string, key: string, pageUuid?: string, caraerSnapshot?: string, environment?: string, locale?: string, access?: string, token?: string, caraerExpires?: string, caraerSig?: string, xCaraerWebpageAccess?: string, authorization?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.asset(xCaraerSubdomain, key, pageUuid, caraerSnapshot, environment, locale, access, token, caraerExpires, caraerSig, xCaraerWebpageAccess, authorization, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['CMSV2PublicApi.asset']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -18072,13 +19719,33 @@ export const CMSV2PublicApiFp = function(configuration?: Configuration) {
          * @summary Installed apps and modules for a company\'s website build
          * @param {string} xCaraerSubdomain 
          * @param {string} [channel] 
+         * @param {string} [xCaraerVercelDeployment] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async buildManifest(xCaraerSubdomain: string, channel?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ShowResponseMapStringObject>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.buildManifest(xCaraerSubdomain, channel, options);
+        async buildManifest(xCaraerSubdomain: string, channel?: string, xCaraerVercelDeployment?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ShowResponseMapStringObject>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.buildManifest(xCaraerSubdomain, channel, xCaraerVercelDeployment, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['CMSV2PublicApi.buildManifest']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Render a draft snapshot using its signed preview grant
+         * @param {string} xCaraerSubdomain 
+         * @param {string} uuid 
+         * @param {string} snapshotId 
+         * @param {string} environment 
+         * @param {string} [access] 
+         * @param {string} [caraerExpires] 
+         * @param {string} [caraerSig] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async historyPreview(xCaraerSubdomain: string, uuid: string, snapshotId: string, environment: string, access?: string, caraerExpires?: string, caraerSig?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ShowResponseCmsPageDTO>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.historyPreview(xCaraerSubdomain, uuid, snapshotId, environment, access, caraerExpires, caraerSig, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CMSV2PublicApi.historyPreview']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -18187,6 +19854,20 @@ export const CMSV2PublicApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * 
+         * @summary Redeem a same-workspace CMS app bar sign-in code
+         * @param {string} xCaraerSubdomain 
+         * @param {Request} request 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async redeemAppBarSignIn(xCaraerSubdomain: string, request: Request, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ShowResponseExchange>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.redeemAppBarSignIn(xCaraerSubdomain, request, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CMSV2PublicApi.redeemAppBarSignIn']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Tenant and environment scoped. Returns 404 for current paths, unknown aliases or ambiguous aliases. No page content or access grant is returned.
          * @summary Resolve a historical CMS v2 path to its latest published route
          * @param {string} xCaraerSubdomain 
@@ -18257,6 +19938,7 @@ export const CMSV2PublicApiFactory = function (configuration?: Configuration, ba
          * @param {string} xCaraerSubdomain 
          * @param {string} key 
          * @param {string} [pageUuid] 
+         * @param {string} [caraerSnapshot] 
          * @param {string} [environment] 
          * @param {string} [locale] 
          * @param {string} [access] 
@@ -18268,19 +19950,36 @@ export const CMSV2PublicApiFactory = function (configuration?: Configuration, ba
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        asset(xCaraerSubdomain: string, key: string, pageUuid?: string, environment?: string, locale?: string, access?: string, token?: string, caraerExpires?: string, caraerSig?: string, xCaraerWebpageAccess?: string, authorization?: string, options?: RawAxiosRequestConfig): AxiosPromise<void> {
-            return localVarFp.asset(xCaraerSubdomain, key, pageUuid, environment, locale, access, token, caraerExpires, caraerSig, xCaraerWebpageAccess, authorization, options).then((request) => request(axios, basePath));
+        asset(xCaraerSubdomain: string, key: string, pageUuid?: string, caraerSnapshot?: string, environment?: string, locale?: string, access?: string, token?: string, caraerExpires?: string, caraerSig?: string, xCaraerWebpageAccess?: string, authorization?: string, options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.asset(xCaraerSubdomain, key, pageUuid, caraerSnapshot, environment, locale, access, token, caraerExpires, caraerSig, xCaraerWebpageAccess, authorization, options).then((request) => request(axios, basePath));
         },
         /**
          * 
          * @summary Installed apps and modules for a company\'s website build
          * @param {string} xCaraerSubdomain 
          * @param {string} [channel] 
+         * @param {string} [xCaraerVercelDeployment] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        buildManifest(xCaraerSubdomain: string, channel?: string, options?: RawAxiosRequestConfig): AxiosPromise<ShowResponseMapStringObject> {
-            return localVarFp.buildManifest(xCaraerSubdomain, channel, options).then((request) => request(axios, basePath));
+        buildManifest(xCaraerSubdomain: string, channel?: string, xCaraerVercelDeployment?: string, options?: RawAxiosRequestConfig): AxiosPromise<ShowResponseMapStringObject> {
+            return localVarFp.buildManifest(xCaraerSubdomain, channel, xCaraerVercelDeployment, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Render a draft snapshot using its signed preview grant
+         * @param {string} xCaraerSubdomain 
+         * @param {string} uuid 
+         * @param {string} snapshotId 
+         * @param {string} environment 
+         * @param {string} [access] 
+         * @param {string} [caraerExpires] 
+         * @param {string} [caraerSig] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        historyPreview(xCaraerSubdomain: string, uuid: string, snapshotId: string, environment: string, access?: string, caraerExpires?: string, caraerSig?: string, options?: RawAxiosRequestConfig): AxiosPromise<ShowResponseCmsPageDTO> {
+            return localVarFp.historyPreview(xCaraerSubdomain, uuid, snapshotId, environment, access, caraerExpires, caraerSig, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -18370,6 +20069,17 @@ export const CMSV2PublicApiFactory = function (configuration?: Configuration, ba
             return localVarFp.records(xCaraerSubdomain, requestBody, environment, locale, options).then((request) => request(axios, basePath));
         },
         /**
+         * 
+         * @summary Redeem a same-workspace CMS app bar sign-in code
+         * @param {string} xCaraerSubdomain 
+         * @param {Request} request 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        redeemAppBarSignIn(xCaraerSubdomain: string, request: Request, options?: RawAxiosRequestConfig): AxiosPromise<ShowResponseExchange> {
+            return localVarFp.redeemAppBarSignIn(xCaraerSubdomain, request, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Tenant and environment scoped. Returns 404 for current paths, unknown aliases or ambiguous aliases. No page content or access grant is returned.
          * @summary Resolve a historical CMS v2 path to its latest published route
          * @param {string} xCaraerSubdomain 
@@ -18430,6 +20140,7 @@ export class CMSV2PublicApi extends BaseAPI {
      * @param {string} xCaraerSubdomain 
      * @param {string} key 
      * @param {string} [pageUuid] 
+     * @param {string} [caraerSnapshot] 
      * @param {string} [environment] 
      * @param {string} [locale] 
      * @param {string} [access] 
@@ -18441,8 +20152,8 @@ export class CMSV2PublicApi extends BaseAPI {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public asset(xCaraerSubdomain: string, key: string, pageUuid?: string, environment?: string, locale?: string, access?: string, token?: string, caraerExpires?: string, caraerSig?: string, xCaraerWebpageAccess?: string, authorization?: string, options?: RawAxiosRequestConfig) {
-        return CMSV2PublicApiFp(this.configuration).asset(xCaraerSubdomain, key, pageUuid, environment, locale, access, token, caraerExpires, caraerSig, xCaraerWebpageAccess, authorization, options).then((request) => request(this.axios, this.basePath));
+    public asset(xCaraerSubdomain: string, key: string, pageUuid?: string, caraerSnapshot?: string, environment?: string, locale?: string, access?: string, token?: string, caraerExpires?: string, caraerSig?: string, xCaraerWebpageAccess?: string, authorization?: string, options?: RawAxiosRequestConfig) {
+        return CMSV2PublicApiFp(this.configuration).asset(xCaraerSubdomain, key, pageUuid, caraerSnapshot, environment, locale, access, token, caraerExpires, caraerSig, xCaraerWebpageAccess, authorization, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -18450,11 +20161,29 @@ export class CMSV2PublicApi extends BaseAPI {
      * @summary Installed apps and modules for a company\'s website build
      * @param {string} xCaraerSubdomain 
      * @param {string} [channel] 
+     * @param {string} [xCaraerVercelDeployment] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public buildManifest(xCaraerSubdomain: string, channel?: string, options?: RawAxiosRequestConfig) {
-        return CMSV2PublicApiFp(this.configuration).buildManifest(xCaraerSubdomain, channel, options).then((request) => request(this.axios, this.basePath));
+    public buildManifest(xCaraerSubdomain: string, channel?: string, xCaraerVercelDeployment?: string, options?: RawAxiosRequestConfig) {
+        return CMSV2PublicApiFp(this.configuration).buildManifest(xCaraerSubdomain, channel, xCaraerVercelDeployment, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Render a draft snapshot using its signed preview grant
+     * @param {string} xCaraerSubdomain 
+     * @param {string} uuid 
+     * @param {string} snapshotId 
+     * @param {string} environment 
+     * @param {string} [access] 
+     * @param {string} [caraerExpires] 
+     * @param {string} [caraerSig] 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public historyPreview(xCaraerSubdomain: string, uuid: string, snapshotId: string, environment: string, access?: string, caraerExpires?: string, caraerSig?: string, options?: RawAxiosRequestConfig) {
+        return CMSV2PublicApiFp(this.configuration).historyPreview(xCaraerSubdomain, uuid, snapshotId, environment, access, caraerExpires, caraerSig, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -18548,6 +20277,18 @@ export class CMSV2PublicApi extends BaseAPI {
      */
     public records(xCaraerSubdomain: string, requestBody: { [key: string]: any | null; }, environment?: string, locale?: string, options?: RawAxiosRequestConfig) {
         return CMSV2PublicApiFp(this.configuration).records(xCaraerSubdomain, requestBody, environment, locale, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Redeem a same-workspace CMS app bar sign-in code
+     * @param {string} xCaraerSubdomain 
+     * @param {Request} request 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public redeemAppBarSignIn(xCaraerSubdomain: string, request: Request, options?: RawAxiosRequestConfig) {
+        return CMSV2PublicApiFp(this.configuration).redeemAppBarSignIn(xCaraerSubdomain, request, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -27121,6 +28862,57 @@ export const PropertyApiAxiosParamCreator = function (configuration?: Configurat
             };
         },
         /**
+         * 
+         * @summary Update a single tag option’s icon or colour
+         * @param {string} objectUuid 
+         * @param {string} propertyUuid 
+         * @param {string} optionName 
+         * @param {{ [key: string]: any | null; }} requestBody 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        patchTagOption: async (objectUuid: string, propertyUuid: string, optionName: string, requestBody: { [key: string]: any | null; }, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'objectUuid' is not null or undefined
+            assertParamExists('patchTagOption', 'objectUuid', objectUuid)
+            // verify required parameter 'propertyUuid' is not null or undefined
+            assertParamExists('patchTagOption', 'propertyUuid', propertyUuid)
+            // verify required parameter 'optionName' is not null or undefined
+            assertParamExists('patchTagOption', 'optionName', optionName)
+            // verify required parameter 'requestBody' is not null or undefined
+            assertParamExists('patchTagOption', 'requestBody', requestBody)
+            const localVarPath = `/api/v2/objects/{objectUuid}/properties/{propertyUuid}/options/{optionName}`
+                .replace('{objectUuid}', encodeURIComponent(String(objectUuid)))
+                .replace('{propertyUuid}', encodeURIComponent(String(propertyUuid)))
+                .replace('{optionName}', encodeURIComponent(String(optionName)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PATCH', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = '*/*,application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(requestBody, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Deletes only the soft-deleted HAS_PROPERTY link to this object. Other object links and their stored values are preserved. If no object links remain, the property node and this object\'s stored field values are permanently deleted.
          * @summary Permanently remove archived property
          * @param {string} objectUuid 
@@ -27498,6 +29290,22 @@ export const PropertyApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * 
+         * @summary Update a single tag option’s icon or colour
+         * @param {string} objectUuid 
+         * @param {string} propertyUuid 
+         * @param {string} optionName 
+         * @param {{ [key: string]: any | null; }} requestBody 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async patchTagOption(objectUuid: string, propertyUuid: string, optionName: string, requestBody: { [key: string]: any | null; }, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<UpdateResponsePropertyOption>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.patchTagOption(objectUuid, propertyUuid, optionName, requestBody, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['PropertyApi.patchTagOption']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Deletes only the soft-deleted HAS_PROPERTY link to this object. Other object links and their stored values are preserved. If no object links remain, the property node and this object\'s stored field values are permanently deleted.
          * @summary Permanently remove archived property
          * @param {string} objectUuid 
@@ -27678,6 +29486,19 @@ export const PropertyApiFactory = function (configuration?: Configuration, baseP
             return localVarFp.getPropertyCalculationTypes(objectUuid, propertyUuid, options).then((request) => request(axios, basePath));
         },
         /**
+         * 
+         * @summary Update a single tag option’s icon or colour
+         * @param {string} objectUuid 
+         * @param {string} propertyUuid 
+         * @param {string} optionName 
+         * @param {{ [key: string]: any | null; }} requestBody 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        patchTagOption(objectUuid: string, propertyUuid: string, optionName: string, requestBody: { [key: string]: any | null; }, options?: RawAxiosRequestConfig): AxiosPromise<UpdateResponsePropertyOption> {
+            return localVarFp.patchTagOption(objectUuid, propertyUuid, optionName, requestBody, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Deletes only the soft-deleted HAS_PROPERTY link to this object. Other object links and their stored values are preserved. If no object links remain, the property node and this object\'s stored field values are permanently deleted.
          * @summary Permanently remove archived property
          * @param {string} objectUuid 
@@ -27843,6 +29664,20 @@ export class PropertyApi extends BaseAPI {
      */
     public getPropertyCalculationTypes(objectUuid: string, propertyUuid: string, options?: RawAxiosRequestConfig) {
         return PropertyApiFp(this.configuration).getPropertyCalculationTypes(objectUuid, propertyUuid, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Update a single tag option’s icon or colour
+     * @param {string} objectUuid 
+     * @param {string} propertyUuid 
+     * @param {string} optionName 
+     * @param {{ [key: string]: any | null; }} requestBody 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public patchTagOption(objectUuid: string, propertyUuid: string, optionName: string, requestBody: { [key: string]: any | null; }, options?: RawAxiosRequestConfig) {
+        return PropertyApiFp(this.configuration).patchTagOption(objectUuid, propertyUuid, optionName, requestBody, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -28125,7 +29960,7 @@ export const RecordsApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
-         * Creates or updates multiple records in one request. Returns HTTP 201 when every item succeeds (no per-record errors). Returns HTTP 200 when one or more items fail validation; successful items are still persisted and listed in data.records, with failures in errors.
+         * Synchronous by default. Opt in with execution=async, the exact Accept media type application/vnd.caraer.bulk-task+json, and an Idempotency-Key. The task Location can be polled independently.
          * @summary Bulk create or update records
          * @param {string} objectName 
          * @param {BulkEditRecordsRequest} bulkEditRecordsRequest 
@@ -28205,6 +30040,53 @@ export const RecordsApiAxiosParamCreator = function (configuration?: Configurati
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
             localVarRequestOptions.data = serializeDataIfNeeded(relationCapabilityRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Checks expectedProperties under the record write lock and returns 409 without saving if any value changed. Existing record, row and property permissions remain mandatory.
+         * @summary Conditionally update a record
+         * @param {string} objectName 
+         * @param {string} uuid 
+         * @param {RecordWriteRequest} recordWriteRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        conditionalUpdate: async (objectName: string, uuid: string, recordWriteRequest: RecordWriteRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'objectName' is not null or undefined
+            assertParamExists('conditionalUpdate', 'objectName', objectName)
+            // verify required parameter 'uuid' is not null or undefined
+            assertParamExists('conditionalUpdate', 'uuid', uuid)
+            // verify required parameter 'recordWriteRequest' is not null or undefined
+            assertParamExists('conditionalUpdate', 'recordWriteRequest', recordWriteRequest)
+            const localVarPath = `/api/v2/records/{objectName}/{uuid}/conditional`
+                .replace('{objectName}', encodeURIComponent(String(objectName)))
+                .replace('{uuid}', encodeURIComponent(String(uuid)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(recordWriteRequest, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -28365,8 +30247,12 @@ export const RecordsApiAxiosParamCreator = function (configuration?: Configurati
             await setBearerAuthToObject(localVarHeaderParameter, configuration)
 
             if (primary !== undefined) {
-                for (const [key, value] of Object.entries(primary)) {
-                    localVarQueryParameter[key] = value;
+                if (typeof primary === 'object' && primary !== null && !Array.isArray(primary)) {
+                    for (const [key, value] of Object.entries(primary)) {
+                        localVarQueryParameter[key] = value;
+                    }
+                } else {
+                    localVarQueryParameter['primary'] = primary;
                 }
             }
 
@@ -28786,6 +30672,78 @@ export const RecordsApiAxiosParamCreator = function (configuration?: Configurati
             }
 
             localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Read committed property changes for a record
+         * @param {string} objectName 
+         * @param {string} uuid 
+         * @param {string} [propertyUuid] 
+         * @param {string} [source] 
+         * @param {number} [from] 
+         * @param {number} [to] 
+         * @param {string} [cursor] 
+         * @param {number} [limit] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        propertyHistory: async (objectName: string, uuid: string, propertyUuid?: string, source?: string, from?: number, to?: number, cursor?: string, limit?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'objectName' is not null or undefined
+            assertParamExists('propertyHistory', 'objectName', objectName)
+            // verify required parameter 'uuid' is not null or undefined
+            assertParamExists('propertyHistory', 'uuid', uuid)
+            const localVarPath = `/api/v2/records/{objectName}/{uuid}/property-history`
+                .replace('{objectName}', encodeURIComponent(String(objectName)))
+                .replace('{uuid}', encodeURIComponent(String(uuid)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (propertyUuid !== undefined) {
+                localVarQueryParameter['propertyUuid'] = propertyUuid;
+            }
+
+            if (source !== undefined) {
+                localVarQueryParameter['source'] = source;
+            }
+
+            if (from !== undefined) {
+                localVarQueryParameter['from'] = from;
+            }
+
+            if (to !== undefined) {
+                localVarQueryParameter['to'] = to;
+            }
+
+            if (cursor !== undefined) {
+                localVarQueryParameter['cursor'] = cursor;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+            localVarHeaderParameter['Accept'] = '*/*,application/json';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
@@ -29377,7 +31335,7 @@ export const RecordsApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Creates or updates multiple records in one request. Returns HTTP 201 when every item succeeds (no per-record errors). Returns HTTP 200 when one or more items fail validation; successful items are still persisted and listed in data.records, with failures in errors.
+         * Synchronous by default. Opt in with execution=async, the exact Accept media type application/vnd.caraer.bulk-task+json, and an Idempotency-Key. The task Location can be polled independently.
          * @summary Bulk create or update records
          * @param {string} objectName 
          * @param {BulkEditRecordsRequest} bulkEditRecordsRequest 
@@ -29402,6 +31360,21 @@ export const RecordsApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.capabilities(relationCapabilityRequest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['RecordsApi.capabilities']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Checks expectedProperties under the record write lock and returns 409 without saving if any value changed. Existing record, row and property permissions remain mandatory.
+         * @summary Conditionally update a record
+         * @param {string} objectName 
+         * @param {string} uuid 
+         * @param {RecordWriteRequest} recordWriteRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async conditionalUpdate(objectName: string, uuid: string, recordWriteRequest: RecordWriteRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<UpdateResponseObject>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.conditionalUpdate(objectName, uuid, recordWriteRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['RecordsApi.conditionalUpdate']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -29579,6 +31552,26 @@ export const RecordsApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.preview1(uuid, name, object, parse, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['RecordsApi.preview1']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Read committed property changes for a record
+         * @param {string} objectName 
+         * @param {string} uuid 
+         * @param {string} [propertyUuid] 
+         * @param {string} [source] 
+         * @param {number} [from] 
+         * @param {number} [to] 
+         * @param {string} [cursor] 
+         * @param {number} [limit] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async propertyHistory(objectName: string, uuid: string, propertyUuid?: string, source?: string, from?: number, to?: number, cursor?: string, limit?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ShowResponsePage>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.propertyHistory(objectName, uuid, propertyUuid, source, from, to, cursor, limit, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['RecordsApi.propertyHistory']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -29797,7 +31790,7 @@ export const RecordsApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.bulkDelete(objectName, bulkDeleteRecordsRequest, options).then((request) => request(axios, basePath));
         },
         /**
-         * Creates or updates multiple records in one request. Returns HTTP 201 when every item succeeds (no per-record errors). Returns HTTP 200 when one or more items fail validation; successful items are still persisted and listed in data.records, with failures in errors.
+         * Synchronous by default. Opt in with execution=async, the exact Accept media type application/vnd.caraer.bulk-task+json, and an Idempotency-Key. The task Location can be polled independently.
          * @summary Bulk create or update records
          * @param {string} objectName 
          * @param {BulkEditRecordsRequest} bulkEditRecordsRequest 
@@ -29817,6 +31810,18 @@ export const RecordsApiFactory = function (configuration?: Configuration, basePa
          */
         capabilities(relationCapabilityRequest: RelationCapabilityRequest, options?: RawAxiosRequestConfig): AxiosPromise<ShowResponseRelationCapabilities> {
             return localVarFp.capabilities(relationCapabilityRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Checks expectedProperties under the record write lock and returns 409 without saving if any value changed. Existing record, row and property permissions remain mandatory.
+         * @summary Conditionally update a record
+         * @param {string} objectName 
+         * @param {string} uuid 
+         * @param {RecordWriteRequest} recordWriteRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        conditionalUpdate(objectName: string, uuid: string, recordWriteRequest: RecordWriteRequest, options?: RawAxiosRequestConfig): AxiosPromise<UpdateResponseObject> {
+            return localVarFp.conditionalUpdate(objectName, uuid, recordWriteRequest, options).then((request) => request(axios, basePath));
         },
         /**
          * Creates a new record for the specified object using the provided RecordDTO data. Returns a CreateResponse with the newly created record. Validation: Record properties are validated according to the property rules defined for the object. Each property may have validation rules such as required, type constraints, character limits, uniqueness, etc.
@@ -29961,6 +31966,23 @@ export const RecordsApiFactory = function (configuration?: Configuration, basePa
          */
         preview1(uuid: string, name: string, object?: string, parse?: Preview1ParseEnum, options?: RawAxiosRequestConfig): AxiosPromise<ShowResponsePreviewDTO> {
             return localVarFp.preview1(uuid, name, object, parse, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Read committed property changes for a record
+         * @param {string} objectName 
+         * @param {string} uuid 
+         * @param {string} [propertyUuid] 
+         * @param {string} [source] 
+         * @param {number} [from] 
+         * @param {number} [to] 
+         * @param {string} [cursor] 
+         * @param {number} [limit] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        propertyHistory(objectName: string, uuid: string, propertyUuid?: string, source?: string, from?: number, to?: number, cursor?: string, limit?: number, options?: RawAxiosRequestConfig): AxiosPromise<ShowResponsePage> {
+            return localVarFp.propertyHistory(objectName, uuid, propertyUuid, source, from, to, cursor, limit, options).then((request) => request(axios, basePath));
         },
         /**
          * Executes a two-pass GraphRAG query using natural language or a declarative plan. Returns records with scores and graph evidence.
@@ -30151,7 +32173,7 @@ export class RecordsApi extends BaseAPI {
     }
 
     /**
-     * Creates or updates multiple records in one request. Returns HTTP 201 when every item succeeds (no per-record errors). Returns HTTP 200 when one or more items fail validation; successful items are still persisted and listed in data.records, with failures in errors.
+     * Synchronous by default. Opt in with execution=async, the exact Accept media type application/vnd.caraer.bulk-task+json, and an Idempotency-Key. The task Location can be polled independently.
      * @summary Bulk create or update records
      * @param {string} objectName 
      * @param {BulkEditRecordsRequest} bulkEditRecordsRequest 
@@ -30172,6 +32194,19 @@ export class RecordsApi extends BaseAPI {
      */
     public capabilities(relationCapabilityRequest: RelationCapabilityRequest, options?: RawAxiosRequestConfig) {
         return RecordsApiFp(this.configuration).capabilities(relationCapabilityRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Checks expectedProperties under the record write lock and returns 409 without saving if any value changed. Existing record, row and property permissions remain mandatory.
+     * @summary Conditionally update a record
+     * @param {string} objectName 
+     * @param {string} uuid 
+     * @param {RecordWriteRequest} recordWriteRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public conditionalUpdate(objectName: string, uuid: string, recordWriteRequest: RecordWriteRequest, options?: RawAxiosRequestConfig) {
+        return RecordsApiFp(this.configuration).conditionalUpdate(objectName, uuid, recordWriteRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -30327,6 +32362,24 @@ export class RecordsApi extends BaseAPI {
      */
     public preview1(uuid: string, name: string, object?: string, parse?: Preview1ParseEnum, options?: RawAxiosRequestConfig) {
         return RecordsApiFp(this.configuration).preview1(uuid, name, object, parse, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Read committed property changes for a record
+     * @param {string} objectName 
+     * @param {string} uuid 
+     * @param {string} [propertyUuid] 
+     * @param {string} [source] 
+     * @param {number} [from] 
+     * @param {number} [to] 
+     * @param {string} [cursor] 
+     * @param {number} [limit] 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public propertyHistory(objectName: string, uuid: string, propertyUuid?: string, source?: string, from?: number, to?: number, cursor?: string, limit?: number, options?: RawAxiosRequestConfig) {
+        return RecordsApiFp(this.configuration).propertyHistory(objectName, uuid, propertyUuid, source, from, to, cursor, limit, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

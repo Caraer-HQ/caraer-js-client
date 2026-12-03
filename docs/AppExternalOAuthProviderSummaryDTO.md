@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **label** | **string** |  | [optional] [default to undefined]
 **logo** | **string** |  | [optional] [default to undefined]
 **connectionOwner** | **string** |  | [optional] [default to undefined]
+**allowMultipleConnections** | **boolean** | Whether a user can create more than one connection for this provider in an installation | [optional] [default to undefined]
 
 ## Example
 
@@ -21,6 +22,7 @@ const instance: AppExternalOAuthProviderSummaryDTO = {
     label,
     logo,
     connectionOwner,
+    allowMultipleConnections,
 };
 ```
 

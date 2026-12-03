@@ -4,8 +4,128 @@ All URIs are relative to *https://v2.api.caraer.com*
 
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
+|[**capabilities1**](#capabilities1) | **POST** /api/v2/app-bars/{appBarUuid}/capabilities | Discover an installed app action capability|
+|[**invoke**](#invoke) | **POST** /api/v2/app-bars/{appBarUuid}/invoke | Invoke a supported installed app action|
 |[**listAppBars**](#listappbars) | **GET** /api/v2/app-bars | List installed app bars for a location|
 |[**triggerAppBar**](#triggerappbar) | **POST** /api/v2/app-bars/{appBarUuid}/trigger | Trigger an action-based app bar|
+
+# **capabilities1**
+> SuccessResponseObject capabilities1(appActionRequest)
+
+Checks current installation, visibility, caller scopes and record access before invoking the app-owned capability function.
+
+### Example
+
+```typescript
+import {
+    AppBarsApi,
+    Configuration,
+    AppActionRequest
+} from '@caraer/client';
+
+const configuration = new Configuration();
+const apiInstance = new AppBarsApi(configuration);
+
+let appBarUuid: string; // (default to undefined)
+let appActionRequest: AppActionRequest; //
+
+const { status, data } = await apiInstance.capabilities1(
+    appBarUuid,
+    appActionRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **appActionRequest** | **AppActionRequest**|  | |
+| **appBarUuid** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**SuccessResponseObject**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
+|**401** | Authentication is required or the token is invalid. |  -  |
+|**403** | The caller is missing a required role or scope. |  -  |
+|**404** | The requested resource was not found. |  -  |
+|**500** | An internal server error occurred. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **invoke**
+> SuccessResponseObject invoke(appActionRequest)
+
+Rechecks capabilities and caller permissions. requestId must be a stable UUID retained across retries; the app deduplicates external effects.
+
+### Example
+
+```typescript
+import {
+    AppBarsApi,
+    Configuration,
+    AppActionRequest
+} from '@caraer/client';
+
+const configuration = new Configuration();
+const apiInstance = new AppBarsApi(configuration);
+
+let appBarUuid: string; // (default to undefined)
+let appActionRequest: AppActionRequest; //
+
+const { status, data } = await apiInstance.invoke(
+    appBarUuid,
+    appActionRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **appActionRequest** | **AppActionRequest**|  | |
+| **appBarUuid** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**SuccessResponseObject**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
+|**401** | Authentication is required or the token is invalid. |  -  |
+|**403** | The caller is missing a required role or scope. |  -  |
+|**404** | The requested resource was not found. |  -  |
+|**500** | An internal server error occurred. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **listAppBars**
 > ShowResponseListInstalledAppBarDTO listAppBars()

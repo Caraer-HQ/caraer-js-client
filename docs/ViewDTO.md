@@ -5,6 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**creationRequestId** | **string** |  | [optional] [default to undefined]
 **uuid** | **string** | Unique identifier for the entity | [default to undefined]
 **name** | **string** |  | [optional] [default to undefined]
 **label** | **string** | Display label for the entity, can be different from name | [optional] [default to undefined]
@@ -43,6 +44,7 @@ Name | Type | Description | Notes
 **calendarColorBy** | **string** |  | [optional] [default to undefined]
 **defaultView** | **boolean** |  | [optional] [default to undefined]
 **isInternallyPublic** | **boolean** |  | [optional] [default to undefined]
+**smartContentContext** | [**SmartContentContext**](SmartContentContext.md) |  | [optional] [default to undefined]
 **analytics** | [**AnalyticsDashboardConfig**](AnalyticsDashboardConfig.md) |  | [optional] [default to undefined]
 
 ## Example
@@ -51,6 +53,7 @@ Name | Type | Description | Notes
 import { ViewDTO } from '@caraer/client';
 
 const instance: ViewDTO = {
+    creationRequestId,
     uuid,
     name,
     label,
@@ -89,6 +92,7 @@ const instance: ViewDTO = {
     calendarColorBy,
     defaultView,
     isInternallyPublic,
+    smartContentContext,
     analytics,
 };
 ```
