@@ -7,6 +7,7 @@ base.ts
 common.ts
 configuration.ts
 docs/AccessGrantTargetDTO.md
+docs/Adoption.md
 docs/AdvancedRecordQueryPlan.md
 docs/AdvancedRecordQueryRequest.md
 docs/AdvancedRecordQueryResponse.md
@@ -304,6 +305,7 @@ docs/RelationDTO.md
 docs/RelationEdgeRequestDTO.md
 docs/RelationPillSort.md
 docs/RelationsApi.md
+docs/Release.md
 docs/Request.md
 docs/ResetPasswordRequest.md
 docs/ResolveRequest.md

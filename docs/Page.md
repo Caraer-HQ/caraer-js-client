@@ -8,8 +8,8 @@ Name | Type | Description | Notes
 **entries** | [**Array&lt;Entry&gt;**](Entry.md) |  | [optional] [default to undefined]
 **nextCursor** | **string** |  | [optional] [default to undefined]
 **captureStartedAt** | **number** |  | [optional] [default to undefined]
-**timelineAvailable** | **boolean** |  | [optional] [default to undefined]
 **sourceAttributionAvailable** | **boolean** |  | [optional] [default to undefined]
+**timelineAvailable** | **boolean** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -20,8 +20,8 @@ const instance: Page = {
     entries,
     nextCursor,
     captureStartedAt,
-    timelineAvailable,
     sourceAttributionAvailable,
+    timelineAvailable,
 };
 ```
 

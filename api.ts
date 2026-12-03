@@ -40,6 +40,17 @@ export interface AccessGrantTargetDTO {
      */
     'subtitle'?: string;
 }
+export interface Adoption {
+    'repository'?: string;
+    'branch'?: string;
+    'path'?: string;
+    'commit'?: string;
+    'expectedHead'?: string;
+    'expectedCatalog'?: string;
+    'expectedBuild'?: string;
+    'apply'?: boolean;
+    'acceptProjectDifferences'?: boolean;
+}
 export interface AdvancedRecordQueryPlan {
     'version'?: number;
     'mainObject'?: string;
@@ -504,6 +515,7 @@ export interface AppDTO {
      * Installed CMS package version for the selected company, or the tool\'s last successfully activated app build version when available
      */
     'installedVersion'?: string;
+    'repositoryLinked'?: boolean;
     /**
      * Stable creator input for brandmark; display uses brandmark URL
      */
@@ -1121,8 +1133,8 @@ export interface AppSettingFieldSchema {
     'clearValue'?: boolean;
     'mappingValue'?: AppSettingFieldMappingStructure;
     'valueScope'?: string;
-    'action'?: boolean;
     'settingsGroup'?: boolean;
+    'action'?: boolean;
     'filterPropertyTypes'?: Array<string>;
     'filterPropertyFormats'?: Array<string>;
 }
@@ -2008,6 +2020,7 @@ export interface CreatePrivateAppRequest {
      * Installed CMS package version for the selected company, or the tool\'s last successfully activated app build version when available
      */
     'installedVersion'?: string;
+    'repositoryLinked'?: boolean;
     /**
      * Stable creator input for brandmark; display uses brandmark URL
      */
@@ -3112,8 +3125,8 @@ export interface Exchange {
     'expiresIn'?: number;
 }
 export interface ExistingWidgetSummary {
-    'ymetric'?: string;
     'xproperty'?: string;
+    'ymetric'?: string;
     'yproperty'?: string;
     'title'?: string;
     'chartType'?: string;
@@ -4253,8 +4266,8 @@ export interface Page {
     'entries'?: Array<Entry>;
     'nextCursor'?: string;
     'captureStartedAt'?: number;
-    'timelineAvailable'?: boolean;
     'sourceAttributionAvailable'?: boolean;
+    'timelineAvailable'?: boolean;
 }
 /**
  * Data transfer object representing a webpage content
@@ -5366,6 +5379,11 @@ export interface Progress extends PropertyFormat {
  * Data transfer object for a developer project build artifact.
  */
 export interface ProjectBuildDTO {
+    'sourceCommit'?: string;
+    'sourceRepositoryId'?: string;
+    'sourcePath'?: string;
+    'sourceLinkGeneration'?: string;
+    'cmsPackageVersion'?: string;
     /**
      * Unique identifier for the entity
      */
@@ -6167,6 +6185,20 @@ export const RelationPillSortDirectionEnum = {
 
 export type RelationPillSortDirectionEnum = typeof RelationPillSortDirectionEnum[keyof typeof RelationPillSortDirectionEnum];
 
+export interface Release {
+    'commit'?: string;
+    'version'?: string;
+    'notes'?: string;
+    'target'?: string;
+    'deploy'?: boolean;
+    'prune'?: boolean;
+    'publishToAll'?: boolean;
+    'retireModules'?: Array<string>;
+    'waitForRuntime'?: boolean;
+    'dryRun'?: boolean;
+    'expectedCatalog'?: string;
+    'expectedGeneration'?: string;
+}
 export interface Request {
     'form'?: FormDTO;
     'parentOrigin'?: string;
@@ -12231,7 +12263,7 @@ export const ApplicationsApiAxiosParamCreator = function (configuration?: Config
             };
         },
         /**
-         * Fetches a paginated and optionally filtered list of applications. The list is sorted alphabetically by category and name. Unpublished public apps are visible only when the selected company is their creator. The native tools list includes only published apps. On success, returns a PaginationResponse containing AppSummaryDTO objects.
+         * Fetches a paginated and optionally filtered list of applications. The list is sorted alphabetically by category and name. Unpublished public apps are visible to their creator company and to eligible developers in their other workspaces. The native tools list includes only published apps. On success, returns a PaginationResponse containing AppSummaryDTO objects.
          * @summary Retrieve a paginated list of applications
          * @param {PaginationRequest} paginationRequest 
          * @param {string} [type] 
@@ -13380,7 +13412,7 @@ export const ApplicationsApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Fetches a paginated and optionally filtered list of applications. The list is sorted alphabetically by category and name. Unpublished public apps are visible only when the selected company is their creator. The native tools list includes only published apps. On success, returns a PaginationResponse containing AppSummaryDTO objects.
+         * Fetches a paginated and optionally filtered list of applications. The list is sorted alphabetically by category and name. Unpublished public apps are visible to their creator company and to eligible developers in their other workspaces. The native tools list includes only published apps. On success, returns a PaginationResponse containing AppSummaryDTO objects.
          * @summary Retrieve a paginated list of applications
          * @param {PaginationRequest} paginationRequest 
          * @param {string} [type] 
@@ -13818,7 +13850,7 @@ export const ApplicationsApiFactory = function (configuration?: Configuration, b
             return localVarFp.getAppWebhooks(appUuid, paginationRequest, options).then((request) => request(axios, basePath));
         },
         /**
-         * Fetches a paginated and optionally filtered list of applications. The list is sorted alphabetically by category and name. Unpublished public apps are visible only when the selected company is their creator. The native tools list includes only published apps. On success, returns a PaginationResponse containing AppSummaryDTO objects.
+         * Fetches a paginated and optionally filtered list of applications. The list is sorted alphabetically by category and name. Unpublished public apps are visible to their creator company and to eligible developers in their other workspaces. The native tools list includes only published apps. On success, returns a PaginationResponse containing AppSummaryDTO objects.
          * @summary Retrieve a paginated list of applications
          * @param {PaginationRequest} paginationRequest 
          * @param {string} [type] 
@@ -14191,7 +14223,7 @@ export class ApplicationsApi extends BaseAPI {
     }
 
     /**
-     * Fetches a paginated and optionally filtered list of applications. The list is sorted alphabetically by category and name. Unpublished public apps are visible only when the selected company is their creator. The native tools list includes only published apps. On success, returns a PaginationResponse containing AppSummaryDTO objects.
+     * Fetches a paginated and optionally filtered list of applications. The list is sorted alphabetically by category and name. Unpublished public apps are visible to their creator company and to eligible developers in their other workspaces. The native tools list includes only published apps. On success, returns a PaginationResponse containing AppSummaryDTO objects.
      * @summary Retrieve a paginated list of applications
      * @param {PaginationRequest} paginationRequest 
      * @param {string} [type] 
@@ -22231,7 +22263,7 @@ export const DeveloperProjectsApiAxiosParamCreator = function (configuration?: C
             };
         },
         /**
-         * Returns the zip of the build currently deployed for this project. That archive is the source of truth for functions and CMS modules.
+         * Returns the zip of the build currently deployed for this project. The archive contains deployed functions. Read the app CMS catalog source for current modules.
          * @summary Download the deployed project source
          * @param {string} projectUuid UUID of the developer project
          * @param {*} [options] Override http request option.
@@ -22476,7 +22508,7 @@ export const DeveloperProjectsApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Returns the zip of the build currently deployed for this project. That archive is the source of truth for functions and CMS modules.
+         * Returns the zip of the build currently deployed for this project. The archive contains deployed functions. Read the app CMS catalog source for current modules.
          * @summary Download the deployed project source
          * @param {string} projectUuid UUID of the developer project
          * @param {*} [options] Override http request option.
@@ -22584,7 +22616,7 @@ export const DeveloperProjectsApiFactory = function (configuration?: Configurati
             return localVarFp.deploy(projectUuid, buildUuid, deployBuildRequest, options).then((request) => request(axios, basePath));
         },
         /**
-         * Returns the zip of the build currently deployed for this project. That archive is the source of truth for functions and CMS modules.
+         * Returns the zip of the build currently deployed for this project. The archive contains deployed functions. Read the app CMS catalog source for current modules.
          * @summary Download the deployed project source
          * @param {string} projectUuid UUID of the developer project
          * @param {*} [options] Override http request option.
@@ -22678,7 +22710,7 @@ export class DeveloperProjectsApi extends BaseAPI {
     }
 
     /**
-     * Returns the zip of the build currently deployed for this project. That archive is the source of truth for functions and CMS modules.
+     * Returns the zip of the build currently deployed for this project. The archive contains deployed functions. Read the app CMS catalog source for current modules.
      * @summary Download the deployed project source
      * @param {string} projectUuid UUID of the developer project
      * @param {*} [options] Override http request option.

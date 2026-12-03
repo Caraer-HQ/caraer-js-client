@@ -6,6 +6,11 @@ Data transfer object for a developer project build artifact.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**sourceCommit** | **string** |  | [optional] [default to undefined]
+**sourceRepositoryId** | **string** |  | [optional] [default to undefined]
+**sourcePath** | **string** |  | [optional] [default to undefined]
+**sourceLinkGeneration** | **string** |  | [optional] [default to undefined]
+**cmsPackageVersion** | **string** |  | [optional] [default to undefined]
 **uuid** | **string** | Unique identifier for the entity | [default to undefined]
 **name** | **string** | The name of the entity | [default to undefined]
 **label** | **string** | Display label for the entity, can be different from name | [optional] [default to undefined]
@@ -31,6 +36,11 @@ Name | Type | Description | Notes
 import { ProjectBuildDTO } from '@caraer/client';
 
 const instance: ProjectBuildDTO = {
+    sourceCommit,
+    sourceRepositoryId,
+    sourcePath,
+    sourceLinkGeneration,
+    cmsPackageVersion,
     uuid,
     name,
     label,
