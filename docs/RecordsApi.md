@@ -24,6 +24,7 @@ All URIs are relative to *https://v2.api.caraer.com*
 |[**indexTable**](#indextable) | **POST** /api/v2/records/index/table | Fetch records for table view|
 |[**preview1**](#preview1) | **GET** /api/v2/records/{uuid}/previews/{name} | Get record preview|
 |[**propertyHistory**](#propertyhistory) | **GET** /api/v2/records/{objectName}/{uuid}/property-history | Read committed property changes for a record|
+|[**propertyHistoryFormSubmissions**](#propertyhistoryformsubmissions) | **GET** /api/v2/records/{objectName}/{uuid}/property-history/form-submissions | Read captured form submissions for a record|
 |[**query**](#query) | **POST** /api/v2/records/query | Advanced graph-aware record query|
 |[**restore**](#restore) | **POST** /api/v2/records/{uuid}/restore | Restore a deleted record|
 |[**search**](#search) | **POST** /api/v2/records/search | Search records|
@@ -1249,6 +1250,7 @@ let from: number; // (optional) (default to undefined)
 let to: number; // (optional) (default to undefined)
 let cursor: string; // (optional) (default to undefined)
 let limit: number; // (optional) (default to 50)
+let includeFormSubmissions: boolean; // (optional) (default to false)
 
 const { status, data } = await apiInstance.propertyHistory(
     objectName,
@@ -1258,7 +1260,8 @@ const { status, data } = await apiInstance.propertyHistory(
     from,
     to,
     cursor,
-    limit
+    limit,
+    includeFormSubmissions
 );
 ```
 
@@ -1274,6 +1277,76 @@ const { status, data } = await apiInstance.propertyHistory(
 | **to** | [**number**] |  | (optional) defaults to undefined|
 | **cursor** | [**string**] |  | (optional) defaults to undefined|
 | **limit** | [**number**] |  | (optional) defaults to 50|
+| **includeFormSubmissions** | [**boolean**] |  | (optional) defaults to false|
+
+
+### Return type
+
+**ShowResponsePage**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: */*, application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
+|**401** | Authentication is required or the token is invalid. |  -  |
+|**403** | The caller is missing a required role or scope. |  -  |
+|**404** | The requested resource was not found. |  -  |
+|**500** | An internal server error occurred. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **propertyHistoryFormSubmissions**
+> ShowResponsePage propertyHistoryFormSubmissions()
+
+
+### Example
+
+```typescript
+import {
+    RecordsApi,
+    Configuration
+} from '@caraer/client';
+
+const configuration = new Configuration();
+const apiInstance = new RecordsApi(configuration);
+
+let objectName: string; // (default to undefined)
+let uuid: string; // (default to undefined)
+let from: number; // (optional) (default to undefined)
+let to: number; // (optional) (default to undefined)
+let beforeRevision: number; // (optional) (default to undefined)
+let limit: number; // (optional) (default to 10)
+
+const { status, data } = await apiInstance.propertyHistoryFormSubmissions(
+    objectName,
+    uuid,
+    from,
+    to,
+    beforeRevision,
+    limit
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **objectName** | [**string**] |  | defaults to undefined|
+| **uuid** | [**string**] |  | defaults to undefined|
+| **from** | [**number**] |  | (optional) defaults to undefined|
+| **to** | [**number**] |  | (optional) defaults to undefined|
+| **beforeRevision** | [**number**] |  | (optional) defaults to undefined|
+| **limit** | [**number**] |  | (optional) defaults to 10|
 
 
 ### Return type

@@ -1286,6 +1286,9 @@ export interface BuildFailure {
     'file'?: string;
     'importPath'?: string;
 }
+export interface BuildPolicy {
+    'manual'?: boolean;
+}
 /**
  * Payload of a bulk delete records response.
  */
@@ -3032,6 +3035,9 @@ export interface Entry {
     'actorLabel'?: string;
     'mcpTool'?: string;
     'restoredTo'?: number;
+    'submissionUuid'?: string;
+    'formLabel'?: string;
+    'submitted'?: any;
 }
 export interface EnvelopePage {
     'data'?: Page;
@@ -3125,9 +3131,9 @@ export interface Exchange {
     'expiresIn'?: number;
 }
 export interface ExistingWidgetSummary {
-    'xproperty'?: string;
     'ymetric'?: string;
     'yproperty'?: string;
+    'xproperty'?: string;
     'title'?: string;
     'chartType'?: string;
     'xProperty'?: string;
@@ -4266,8 +4272,9 @@ export interface Page {
     'entries'?: Array<Entry>;
     'nextCursor'?: string;
     'captureStartedAt'?: number;
-    'sourceAttributionAvailable'?: boolean;
     'timelineAvailable'?: boolean;
+    'formSubmissionsAvailable'?: boolean;
+    'sourceAttributionAvailable'?: boolean;
 }
 /**
  * Data transfer object representing a webpage content
@@ -6650,8 +6657,8 @@ export interface SettingField {
     'hidden'?: boolean;
     'disabled'?: boolean;
     'options'?: Array<SettingOption>;
-    'value'?: any;
     'defaultValue'?: any;
+    'value'?: any;
 }
 
 export const SettingFieldTypeEnum = {
@@ -6854,6 +6861,19 @@ export interface ShowResponseBrowserAuthStartResponse {
      * The data payload of the response, if any.
      */
     'data'?: BrowserAuthStartResponse;
+}
+/**
+ * Represents the response for viewing or showing a specific resource.
+ */
+export interface ShowResponseBuildPolicy {
+    /**
+     * A message detailing the result of the operation.
+     */
+    'message'?: string;
+    /**
+     * The data payload of the response, if any.
+     */
+    'data'?: BuildPolicy;
 }
 /**
  * Success response (ShowResponseCaraerObjectDTO).
@@ -20415,6 +20435,44 @@ export const CMSV2TransferApiAxiosParamCreator = function (configuration?: Confi
         },
         /**
          * 
+         * @summary Read the automatic website build policy for this company
+         * @param {string} companyUuid 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        buildPolicy: async (companyUuid: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'companyUuid' is not null or undefined
+            assertParamExists('buildPolicy', 'companyUuid', companyUuid)
+            const localVarPath = `/api/v2/company/{companyUuid}/cms-transfer/build-policy`
+                .replace('{companyUuid}', encodeURIComponent(String(companyUuid)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
          * @summary Switch the live site to CMS v2: schema, caraer-web repo, and hostname
          * @param {string} companyUuid 
          * @param {*} [options] Override http request option.
@@ -20491,6 +20549,49 @@ export const CMSV2TransferApiAxiosParamCreator = function (configuration?: Confi
         },
         /**
          * 
+         * @summary Set the automatic website build policy for this company
+         * @param {string} companyUuid 
+         * @param {BuildPolicy} buildPolicy 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        setBuildPolicy: async (companyUuid: string, buildPolicy: BuildPolicy, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'companyUuid' is not null or undefined
+            assertParamExists('setBuildPolicy', 'companyUuid', companyUuid)
+            // verify required parameter 'buildPolicy' is not null or undefined
+            assertParamExists('setBuildPolicy', 'buildPolicy', buildPolicy)
+            const localVarPath = `/api/v2/company/{companyUuid}/cms-transfer/build-policy`
+                .replace('{companyUuid}', encodeURIComponent(String(companyUuid)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(buildPolicy, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
          * @summary Transfer status for one company
          * @param {string} companyUuid 
          * @param {*} [options] Override http request option.
@@ -20552,6 +20653,19 @@ export const CMSV2TransferApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
+         * @summary Read the automatic website build policy for this company
+         * @param {string} companyUuid 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async buildPolicy(companyUuid: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ShowResponseBuildPolicy>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.buildPolicy(companyUuid, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CMSV2TransferApi.buildPolicy']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
          * @summary Switch the live site to CMS v2: schema, caraer-web repo, and hostname
          * @param {string} companyUuid 
          * @param {*} [options] Override http request option.
@@ -20574,6 +20688,20 @@ export const CMSV2TransferApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.rollback(companyUuid, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['CMSV2TransferApi.rollback']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Set the automatic website build policy for this company
+         * @param {string} companyUuid 
+         * @param {BuildPolicy} buildPolicy 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async setBuildPolicy(companyUuid: string, buildPolicy: BuildPolicy, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ShowResponseBuildPolicy>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.setBuildPolicy(companyUuid, buildPolicy, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CMSV2TransferApi.setBuildPolicy']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -20611,6 +20739,16 @@ export const CMSV2TransferApiFactory = function (configuration?: Configuration, 
         },
         /**
          * 
+         * @summary Read the automatic website build policy for this company
+         * @param {string} companyUuid 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        buildPolicy(companyUuid: string, options?: RawAxiosRequestConfig): AxiosPromise<ShowResponseBuildPolicy> {
+            return localVarFp.buildPolicy(companyUuid, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @summary Switch the live site to CMS v2: schema, caraer-web repo, and hostname
          * @param {string} companyUuid 
          * @param {*} [options] Override http request option.
@@ -20628,6 +20766,17 @@ export const CMSV2TransferApiFactory = function (configuration?: Configuration, 
          */
         rollback(companyUuid: string, options?: RawAxiosRequestConfig): AxiosPromise<ShowResponseCompanyDTO> {
             return localVarFp.rollback(companyUuid, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Set the automatic website build policy for this company
+         * @param {string} companyUuid 
+         * @param {BuildPolicy} buildPolicy 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        setBuildPolicy(companyUuid: string, buildPolicy: BuildPolicy, options?: RawAxiosRequestConfig): AxiosPromise<ShowResponseBuildPolicy> {
+            return localVarFp.setBuildPolicy(companyUuid, buildPolicy, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -20660,6 +20809,17 @@ export class CMSV2TransferApi extends BaseAPI {
 
     /**
      * 
+     * @summary Read the automatic website build policy for this company
+     * @param {string} companyUuid 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public buildPolicy(companyUuid: string, options?: RawAxiosRequestConfig) {
+        return CMSV2TransferApiFp(this.configuration).buildPolicy(companyUuid, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
      * @summary Switch the live site to CMS v2: schema, caraer-web repo, and hostname
      * @param {string} companyUuid 
      * @param {*} [options] Override http request option.
@@ -20678,6 +20838,18 @@ export class CMSV2TransferApi extends BaseAPI {
      */
     public rollback(companyUuid: string, options?: RawAxiosRequestConfig) {
         return CMSV2TransferApiFp(this.configuration).rollback(companyUuid, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Set the automatic website build policy for this company
+     * @param {string} companyUuid 
+     * @param {BuildPolicy} buildPolicy 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public setBuildPolicy(companyUuid: string, buildPolicy: BuildPolicy, options?: RawAxiosRequestConfig) {
+        return CMSV2TransferApiFp(this.configuration).setBuildPolicy(companyUuid, buildPolicy, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -30725,10 +30897,11 @@ export const RecordsApiAxiosParamCreator = function (configuration?: Configurati
          * @param {number} [to] 
          * @param {string} [cursor] 
          * @param {number} [limit] 
+         * @param {boolean} [includeFormSubmissions] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        propertyHistory: async (objectName: string, uuid: string, propertyUuid?: string, source?: string, from?: number, to?: number, cursor?: string, limit?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        propertyHistory: async (objectName: string, uuid: string, propertyUuid?: string, source?: string, from?: number, to?: number, cursor?: string, limit?: number, includeFormSubmissions?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'objectName' is not null or undefined
             assertParamExists('propertyHistory', 'objectName', objectName)
             // verify required parameter 'uuid' is not null or undefined
@@ -30769,6 +30942,72 @@ export const RecordsApiAxiosParamCreator = function (configuration?: Configurati
 
             if (cursor !== undefined) {
                 localVarQueryParameter['cursor'] = cursor;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+            if (includeFormSubmissions !== undefined) {
+                localVarQueryParameter['includeFormSubmissions'] = includeFormSubmissions;
+            }
+
+            localVarHeaderParameter['Accept'] = '*/*,application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Read captured form submissions for a record
+         * @param {string} objectName 
+         * @param {string} uuid 
+         * @param {number} [from] 
+         * @param {number} [to] 
+         * @param {number} [beforeRevision] 
+         * @param {number} [limit] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        propertyHistoryFormSubmissions: async (objectName: string, uuid: string, from?: number, to?: number, beforeRevision?: number, limit?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'objectName' is not null or undefined
+            assertParamExists('propertyHistoryFormSubmissions', 'objectName', objectName)
+            // verify required parameter 'uuid' is not null or undefined
+            assertParamExists('propertyHistoryFormSubmissions', 'uuid', uuid)
+            const localVarPath = `/api/v2/records/{objectName}/{uuid}/property-history/form-submissions`
+                .replace('{objectName}', encodeURIComponent(String(objectName)))
+                .replace('{uuid}', encodeURIComponent(String(uuid)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (from !== undefined) {
+                localVarQueryParameter['from'] = from;
+            }
+
+            if (to !== undefined) {
+                localVarQueryParameter['to'] = to;
+            }
+
+            if (beforeRevision !== undefined) {
+                localVarQueryParameter['beforeRevision'] = beforeRevision;
             }
 
             if (limit !== undefined) {
@@ -31597,13 +31836,32 @@ export const RecordsApiFp = function(configuration?: Configuration) {
          * @param {number} [to] 
          * @param {string} [cursor] 
          * @param {number} [limit] 
+         * @param {boolean} [includeFormSubmissions] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async propertyHistory(objectName: string, uuid: string, propertyUuid?: string, source?: string, from?: number, to?: number, cursor?: string, limit?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ShowResponsePage>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.propertyHistory(objectName, uuid, propertyUuid, source, from, to, cursor, limit, options);
+        async propertyHistory(objectName: string, uuid: string, propertyUuid?: string, source?: string, from?: number, to?: number, cursor?: string, limit?: number, includeFormSubmissions?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ShowResponsePage>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.propertyHistory(objectName, uuid, propertyUuid, source, from, to, cursor, limit, includeFormSubmissions, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['RecordsApi.propertyHistory']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Read captured form submissions for a record
+         * @param {string} objectName 
+         * @param {string} uuid 
+         * @param {number} [from] 
+         * @param {number} [to] 
+         * @param {number} [beforeRevision] 
+         * @param {number} [limit] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async propertyHistoryFormSubmissions(objectName: string, uuid: string, from?: number, to?: number, beforeRevision?: number, limit?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ShowResponsePage>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.propertyHistoryFormSubmissions(objectName, uuid, from, to, beforeRevision, limit, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['RecordsApi.propertyHistoryFormSubmissions']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -32010,11 +32268,27 @@ export const RecordsApiFactory = function (configuration?: Configuration, basePa
          * @param {number} [to] 
          * @param {string} [cursor] 
          * @param {number} [limit] 
+         * @param {boolean} [includeFormSubmissions] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        propertyHistory(objectName: string, uuid: string, propertyUuid?: string, source?: string, from?: number, to?: number, cursor?: string, limit?: number, options?: RawAxiosRequestConfig): AxiosPromise<ShowResponsePage> {
-            return localVarFp.propertyHistory(objectName, uuid, propertyUuid, source, from, to, cursor, limit, options).then((request) => request(axios, basePath));
+        propertyHistory(objectName: string, uuid: string, propertyUuid?: string, source?: string, from?: number, to?: number, cursor?: string, limit?: number, includeFormSubmissions?: boolean, options?: RawAxiosRequestConfig): AxiosPromise<ShowResponsePage> {
+            return localVarFp.propertyHistory(objectName, uuid, propertyUuid, source, from, to, cursor, limit, includeFormSubmissions, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Read captured form submissions for a record
+         * @param {string} objectName 
+         * @param {string} uuid 
+         * @param {number} [from] 
+         * @param {number} [to] 
+         * @param {number} [beforeRevision] 
+         * @param {number} [limit] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        propertyHistoryFormSubmissions(objectName: string, uuid: string, from?: number, to?: number, beforeRevision?: number, limit?: number, options?: RawAxiosRequestConfig): AxiosPromise<ShowResponsePage> {
+            return localVarFp.propertyHistoryFormSubmissions(objectName, uuid, from, to, beforeRevision, limit, options).then((request) => request(axios, basePath));
         },
         /**
          * Executes a two-pass GraphRAG query using natural language or a declarative plan. Returns records with scores and graph evidence.
@@ -32407,11 +32681,28 @@ export class RecordsApi extends BaseAPI {
      * @param {number} [to] 
      * @param {string} [cursor] 
      * @param {number} [limit] 
+     * @param {boolean} [includeFormSubmissions] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public propertyHistory(objectName: string, uuid: string, propertyUuid?: string, source?: string, from?: number, to?: number, cursor?: string, limit?: number, options?: RawAxiosRequestConfig) {
-        return RecordsApiFp(this.configuration).propertyHistory(objectName, uuid, propertyUuid, source, from, to, cursor, limit, options).then((request) => request(this.axios, this.basePath));
+    public propertyHistory(objectName: string, uuid: string, propertyUuid?: string, source?: string, from?: number, to?: number, cursor?: string, limit?: number, includeFormSubmissions?: boolean, options?: RawAxiosRequestConfig) {
+        return RecordsApiFp(this.configuration).propertyHistory(objectName, uuid, propertyUuid, source, from, to, cursor, limit, includeFormSubmissions, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Read captured form submissions for a record
+     * @param {string} objectName 
+     * @param {string} uuid 
+     * @param {number} [from] 
+     * @param {number} [to] 
+     * @param {number} [beforeRevision] 
+     * @param {number} [limit] 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public propertyHistoryFormSubmissions(objectName: string, uuid: string, from?: number, to?: number, beforeRevision?: number, limit?: number, options?: RawAxiosRequestConfig) {
+        return RecordsApiFp(this.configuration).propertyHistoryFormSubmissions(objectName, uuid, from, to, beforeRevision, limit, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

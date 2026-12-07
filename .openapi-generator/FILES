@@ -66,6 +66,7 @@ docs/BrowserAuthStartResponse.md
 docs/BrowserAuthenticationApi.md
 docs/Bucket.md
 docs/BuildFailure.md
+docs/BuildPolicy.md
 docs/BulkDeleteRecordsData.md
 docs/BulkDeleteRecordsRequest.md
 docs/BulkDeleteRecordsResponse.md
@@ -344,6 +345,7 @@ docs/ShowResponseBillingStatusDTO.md
 docs/ShowResponseBoolean.md
 docs/ShowResponseBrowserAuthSessionResponse.md
 docs/ShowResponseBrowserAuthStartResponse.md
+docs/ShowResponseBuildPolicy.md
 docs/ShowResponseCaraerObjectDTO.md
 docs/ShowResponseCmsEnvironmentDTO.md
 docs/ShowResponseCmsPageDTO.md

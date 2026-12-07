@@ -19,6 +19,9 @@ Name | Type | Description | Notes
 **actorLabel** | **string** |  | [optional] [default to undefined]
 **mcpTool** | **string** |  | [optional] [default to undefined]
 **restoredTo** | **number** |  | [optional] [default to undefined]
+**submissionUuid** | **string** |  | [optional] [default to undefined]
+**formLabel** | **string** |  | [optional] [default to undefined]
+**submitted** | **any** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -40,6 +43,9 @@ const instance: Entry = {
     actorLabel,
     mcpTool,
     restoredTo,
+    submissionUuid,
+    formLabel,
+    submitted,
 };
 ```
 

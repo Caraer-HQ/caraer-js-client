@@ -5,8 +5,10 @@ All URIs are relative to *https://v2.api.caraer.com*
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
 |[**attach**](#attach) | **POST** /api/v2/company/{companyUuid}/cms-transfer/attach | Attach a project, link Caraer-HQ/caraer-web, write its v2 environment, and deploy|
+|[**buildPolicy**](#buildpolicy) | **GET** /api/v2/company/{companyUuid}/cms-transfer/build-policy | Read the automatic website build policy for this company|
 |[**cutover**](#cutover) | **POST** /api/v2/company/{companyUuid}/cms-transfer/cutover | Switch the live site to CMS v2: schema, caraer-web repo, and hostname|
 |[**rollback**](#rollback) | **POST** /api/v2/company/{companyUuid}/cms-transfer/rollback | Restore the live hostname to the stored v1 project|
+|[**setBuildPolicy**](#setbuildpolicy) | **PUT** /api/v2/company/{companyUuid}/cms-transfer/build-policy | Set the automatic website build policy for this company|
 |[**status**](#status) | **GET** /api/v2/company/{companyUuid}/cms-transfer | Transfer status for one company|
 
 # **attach**
@@ -52,6 +54,60 @@ const { status, data } = await apiInstance.attach(
 ### HTTP request headers
 
  - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
+|**401** | Authentication is required or the token is invalid. |  -  |
+|**403** | The caller is missing a required role or scope. |  -  |
+|**404** | The requested resource was not found. |  -  |
+|**500** | An internal server error occurred. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **buildPolicy**
+> ShowResponseBuildPolicy buildPolicy()
+
+
+### Example
+
+```typescript
+import {
+    CMSV2TransferApi,
+    Configuration
+} from '@caraer/client';
+
+const configuration = new Configuration();
+const apiInstance = new CMSV2TransferApi(configuration);
+
+let companyUuid: string; // (default to undefined)
+
+const { status, data } = await apiInstance.buildPolicy(
+    companyUuid
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **companyUuid** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**ShowResponseBuildPolicy**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
  - **Accept**: application/json
 
 
@@ -160,6 +216,64 @@ const { status, data } = await apiInstance.rollback(
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
+|**401** | Authentication is required or the token is invalid. |  -  |
+|**403** | The caller is missing a required role or scope. |  -  |
+|**404** | The requested resource was not found. |  -  |
+|**500** | An internal server error occurred. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **setBuildPolicy**
+> ShowResponseBuildPolicy setBuildPolicy(buildPolicy)
+
+
+### Example
+
+```typescript
+import {
+    CMSV2TransferApi,
+    Configuration,
+    BuildPolicy
+} from '@caraer/client';
+
+const configuration = new Configuration();
+const apiInstance = new CMSV2TransferApi(configuration);
+
+let companyUuid: string; // (default to undefined)
+let buildPolicy: BuildPolicy; //
+
+const { status, data } = await apiInstance.setBuildPolicy(
+    companyUuid,
+    buildPolicy
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **buildPolicy** | **BuildPolicy**|  | |
+| **companyUuid** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**ShowResponseBuildPolicy**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
