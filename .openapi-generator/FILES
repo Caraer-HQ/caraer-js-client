@@ -523,6 +523,7 @@ docs/WebsiteDeployment.md
 docs/WebsiteSettingsDTO.md
 docs/WebsiteStatus.md
 docs/WorkspaceDetails.md
+docs/WorkspacePicture.md
 git_push.sh
 index.ts
 package.json

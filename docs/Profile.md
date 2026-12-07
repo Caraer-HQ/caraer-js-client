@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **firstname** | **string** |  | [optional] [default to undefined]
 **lastname** | **string** |  | [optional] [default to undefined]
 **email** | **string** |  | [optional] [default to undefined]
+**profileImage** | **string** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -20,6 +21,7 @@ const instance: Profile = {
     firstname,
     lastname,
     email,
+    profileImage,
 };
 ```
 

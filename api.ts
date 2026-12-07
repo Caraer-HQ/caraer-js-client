@@ -3144,8 +3144,8 @@ export interface Exchange {
 }
 export interface ExistingWidgetSummary {
     'ymetric'?: string;
-    'yproperty'?: string;
     'xproperty'?: string;
+    'yproperty'?: string;
     'title'?: string;
     'chartType'?: string;
     'xProperty'?: string;
@@ -5404,6 +5404,7 @@ export interface Profile {
     'firstname'?: string;
     'lastname'?: string;
     'email'?: string;
+    'profileImage'?: string;
 }
 export interface Progress extends PropertyFormat {
     'checkboxProperty'?: PropertyDTO;
@@ -9816,6 +9817,9 @@ export interface WorkspaceDetails {
     'firstname': string;
     'lastname': string;
     'email': string;
+}
+export interface WorkspacePicture {
+    'profileImage': string;
 }
 
 /**
