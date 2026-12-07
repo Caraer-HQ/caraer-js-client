@@ -154,6 +154,9 @@ docs/Draft.md
 docs/Duration.md
 docs/EffectiveAppearanceDTO.md
 docs/Email.md
+docs/EmailChange.md
+docs/EmailConfirmation.md
+docs/EmailRequest.md
 docs/EngagementBatchRequest.md
 docs/EnsureRelationDTO.md
 docs/Entry.md
@@ -208,6 +211,7 @@ docs/MultiFile.md
 docs/MultiLine.md
 docs/MultiSelect.md
 docs/MultiValueMapStringString.md
+docs/Names.md
 docs/NavigationApi.md
 docs/NavigationDTO.md
 docs/NavigationObjectDTO.md
@@ -258,6 +262,7 @@ docs/PaginationResponseViewDTO.md
 docs/PaginationResponseWebMenuDTO.md
 docs/PaginationResponseWebpageAccessGrantDTO.md
 docs/Palette.md
+docs/PasswordChange.md
 docs/Permissions.md
 docs/Phone.md
 docs/PortalAppearanceApi.md
@@ -266,6 +271,7 @@ docs/PreviewDTO.md
 docs/PreviewItemDTO.md
 docs/PreviewItemSettingsDTO.md
 docs/PreviewRelatedObjectDTO.md
+docs/Profile.md
 docs/Progress.md
 docs/ProjectBuildDTO.md
 docs/ProjectDeployDTO.md
@@ -356,6 +362,7 @@ docs/ShowResponseDeveloperProjectDTO.md
 docs/ShowResponseDigitalIdentityDTO.md
 docs/ShowResponseDownload.md
 docs/ShowResponseDraft.md
+docs/ShowResponseEmailChange.md
 docs/ShowResponseExchange.md
 docs/ShowResponseFeedDTO.md
 docs/ShowResponseFormDTO.md
@@ -387,6 +394,7 @@ docs/ShowResponseObjectAccessGrantCandidatesDTO.md
 docs/ShowResponsePage.md
 docs/ShowResponsePageContentDTO.md
 docs/ShowResponsePreviewDTO.md
+docs/ShowResponseProfile.md
 docs/ShowResponsePropertyDTO.md
 docs/ShowResponsePublicFormDTO.md
 docs/ShowResponseRelationCapabilities.md
@@ -514,6 +522,7 @@ docs/WebpagesApi.md
 docs/WebsiteDeployment.md
 docs/WebsiteSettingsDTO.md
 docs/WebsiteStatus.md
+docs/WorkspaceDetails.md
 git_push.sh
 index.ts
 package.json

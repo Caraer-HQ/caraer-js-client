@@ -1133,8 +1133,8 @@ export interface AppSettingFieldSchema {
     'clearValue'?: boolean;
     'mappingValue'?: AppSettingFieldMappingStructure;
     'valueScope'?: string;
-    'settingsGroup'?: boolean;
     'action'?: boolean;
+    'settingsGroup'?: boolean;
     'filterPropertyTypes'?: Array<string>;
     'filterPropertyFormats'?: Array<string>;
 }
@@ -2998,6 +2998,18 @@ export interface EffectiveAppearanceDTO {
 }
 export interface Email extends PropertyFormat {
 }
+export interface EmailChange {
+    'requestId'?: string;
+    'email'?: string;
+}
+export interface EmailConfirmation {
+    'requestId': string;
+    'code': string;
+}
+export interface EmailRequest {
+    'email': string;
+    'currentPassword': string;
+}
 export interface EngagementBatchRequest {
     'visitorId'?: string;
     'sessionId'?: string;
@@ -4098,6 +4110,10 @@ export interface MultiValueMapStringString {
     'all'?: { [key: string]: string; };
     'empty'?: boolean;
 }
+export interface Names {
+    'firstname': string;
+    'lastname': string;
+}
 /**
  * Authorized application navigation for the currently selected company. Contains no record schema or user configuration.
  */
@@ -5111,6 +5127,10 @@ export interface Palette {
     'light'?: { [key: string]: string; };
     'dark'?: { [key: string]: string; };
 }
+export interface PasswordChange {
+    'currentPassword': string;
+    'newPassword': string;
+}
 export interface Permissions {
     'scopes'?: Array<string>;
     'filters'?: any;
@@ -5378,6 +5398,12 @@ export interface PreviewRelatedObjectDTO {
      * The type of relation between objects.
      */
     'relation'?: RelationDTO;
+}
+export interface Profile {
+    'uuid'?: string;
+    'firstname'?: string;
+    'lastname'?: string;
+    'email'?: string;
 }
 export interface Progress extends PropertyFormat {
     'checkboxProperty'?: PropertyDTO;
@@ -6657,8 +6683,8 @@ export interface SettingField {
     'hidden'?: boolean;
     'disabled'?: boolean;
     'options'?: Array<SettingOption>;
-    'defaultValue'?: any;
     'value'?: any;
+    'defaultValue'?: any;
 }
 
 export const SettingFieldTypeEnum = {
@@ -6986,6 +7012,19 @@ export interface ShowResponseDraft {
      * The data payload of the response, if any.
      */
     'data'?: Draft;
+}
+/**
+ * Represents the response for viewing or showing a specific resource.
+ */
+export interface ShowResponseEmailChange {
+    /**
+     * A message detailing the result of the operation.
+     */
+    'message'?: string;
+    /**
+     * The data payload of the response, if any.
+     */
+    'data'?: EmailChange;
 }
 /**
  * Represents the response for viewing or showing a specific resource.
@@ -7329,6 +7368,19 @@ export interface ShowResponsePreviewDTO {
      * The data payload of the response, if any.
      */
     'data'?: PreviewDTO;
+}
+/**
+ * Represents the response for viewing or showing a specific resource.
+ */
+export interface ShowResponseProfile {
+    /**
+     * A message detailing the result of the operation.
+     */
+    'message'?: string;
+    /**
+     * The data payload of the response, if any.
+     */
+    'data'?: Profile;
 }
 /**
  * Success response (ShowResponsePropertyDTO).
@@ -9759,6 +9811,11 @@ export interface WebsiteStatus {
     'production'?: TargetStatus;
     'preview'?: TargetStatus;
     'moduleBuilds'?: Array<Status>;
+}
+export interface WorkspaceDetails {
+    'firstname': string;
+    'lastname': string;
+    'email': string;
 }
 
 /**

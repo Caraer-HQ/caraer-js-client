@@ -155,7 +155,9 @@ void (empty response body)
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | OK |  -  |
+|**302** | Redirect to the authorized file |  -  |
+|**429** | Tenant asset rate exceeded. Retry after the Retry-After delay. |  -  |
+|**503** | Asset admission is busy. Retry after the Retry-After delay. |  -  |
 |**401** | Authentication is required or the token is invalid. |  -  |
 |**403** | The caller is missing a required role or scope. |  -  |
 |**404** | The requested resource was not found. |  -  |
