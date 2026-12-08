@@ -3143,9 +3143,9 @@ export interface Exchange {
     'expiresIn'?: number;
 }
 export interface ExistingWidgetSummary {
-    'ymetric'?: string;
     'xproperty'?: string;
     'yproperty'?: string;
+    'ymetric'?: string;
     'title'?: string;
     'chartType'?: string;
     'xProperty'?: string;
