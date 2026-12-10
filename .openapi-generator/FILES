@@ -193,10 +193,12 @@ docs/GridItemDTO.md
 docs/GridItemSettingsDTO.md
 docs/HasAppDTO.md
 docs/InstallAppRequest.md
+docs/InstallerOAuthCredentials.md
 docs/Item.md
 docs/Layout.md
 docs/Leadscore.md
 docs/LinkedProperty.md
+docs/LinkedPropertyTarget.md
 docs/LoadAppSettingOptionsRequest.md
 docs/Location.md
 docs/Login.md
@@ -295,7 +297,6 @@ docs/RecordSummary.md
 docs/RecordWriteEnvelope.md
 docs/RecordWriteRequest.md
 docs/RecordsApi.md
-docs/Recurrence.md
 docs/Reference.md
 docs/Refresh.md
 docs/RefreshTokenRequest.md
@@ -366,6 +367,7 @@ docs/ShowResponseEmailChange.md
 docs/ShowResponseExchange.md
 docs/ShowResponseFeedDTO.md
 docs/ShowResponseFormDTO.md
+docs/ShowResponseInstallerOAuthCredentials.md
 docs/ShowResponseItem.md
 docs/ShowResponseListAppConnectionStatusDTO.md
 docs/ShowResponseListCmsEnvironmentDTO.md
@@ -385,6 +387,7 @@ docs/ShowResponseListWebpagePickerItemDTO.md
 docs/ShowResponseLoadAppSettingOptionsResponse.md
 docs/ShowResponseMapStringAnalyticsDashboardConfig.md
 docs/ShowResponseMapStringBoolean.md
+docs/ShowResponseMapStringLinkedPropertyTarget.md
 docs/ShowResponseMapStringObject.md
 docs/ShowResponseMapStringString.md
 docs/ShowResponseNotificationDeviceReceipt.md

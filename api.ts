@@ -569,9 +569,14 @@ export interface AppDTO {
      */
     'privateApp'?: boolean;
     /**
-     * Whether to hide the API token field in marketplace installer UI. Defaults to true when omitted. Private apps show the key regardless.
+     * Legacy API-key visibility. Use showInstallerCredentials. This alias has no effect on OAuth apps.
+     * @deprecated
      */
     'hideApiKeyField'?: boolean;
+    /**
+     * Show credentials for installed public API-key or OAuth apps. Defaults to hidden, with legacy API-key visibility as a fallback.
+     */
+    'showInstallerCredentials'?: boolean;
     /**
      * Additional details and specifications about the application
      */
@@ -2077,9 +2082,14 @@ export interface CreatePrivateAppRequest {
      */
     'privateApp'?: boolean;
     /**
-     * Whether to hide the API token field in marketplace installer UI. Defaults to true when omitted. Private apps show the key regardless.
+     * Legacy API-key visibility. Use showInstallerCredentials. This alias has no effect on OAuth apps.
+     * @deprecated
      */
     'hideApiKeyField'?: boolean;
+    /**
+     * Show credentials for installed public API-key or OAuth apps. Defaults to hidden, with legacy API-key visibility as a fallback.
+     */
+    'showInstallerCredentials'?: boolean;
     /**
      * Additional details and specifications about the application
      */
@@ -3144,8 +3154,8 @@ export interface Exchange {
 }
 export interface ExistingWidgetSummary {
     'xproperty'?: string;
-    'yproperty'?: string;
     'ymetric'?: string;
+    'yproperty'?: string;
     'title'?: string;
     'chartType'?: string;
     'xProperty'?: string;
@@ -3768,6 +3778,9 @@ export interface InstallAppRequest {
      */
     'appBarVisibility'?: { [key: string]: AppBarVisibilityEntry; };
 }
+export interface InstallerOAuthCredentials {
+    'clientSecret'?: string;
+}
 export interface Item {
     'index'?: number;
     'outcome'?: string;
@@ -3838,6 +3851,14 @@ export interface Leadscore {
 }
 export interface LinkedProperty extends PropertyFormat {
     'linkedProperty'?: PropertyDTO;
+}
+export interface LinkedPropertyTarget {
+    'status'?: string;
+    'objectName'?: string;
+    'propertyName'?: string;
+    'recordUuid'?: string;
+    'value'?: any;
+    'relationName'?: string;
 }
 /**
  * Request to load dynamic options for a SINGLE_SELECT or MULTI_SELECT setting field.
@@ -5707,7 +5728,7 @@ export interface PropertyDTO {
  * @type PropertyDTOFormat
  * Format configuration for the property\'s display and validation
  */
-export type PropertyDTOFormat = Currency | CurrencyRange | DateRange | Duration | Email | LinkedProperty | Location | ModelDate | ModelFile | MultiFile | MultiLine | MultiSelect | Number | NumberRange | Phone | Progress | Recurrence | SingleCheckbox | SingleLine | SingleSelect | Structure | Tag | Url;
+export type PropertyDTOFormat = Currency | CurrencyRange | DateRange | Duration | Email | LinkedProperty | Location | ModelDate | ModelFile | MultiFile | MultiLine | MultiSelect | Number | NumberRange | Phone | Progress | SingleCheckbox | SingleLine | SingleSelect | Structure | Tag | Url;
 
 export interface PropertyFormat {
     'label'?: string;
@@ -6022,8 +6043,6 @@ export interface RecordWriteEnvelope {
  */
 export type RecordWriteRequest = RecordDTO | RecordWriteEnvelope;
 
-export interface Recurrence extends PropertyFormat {
-}
 export interface Reference {
     'kind'?: string;
     'identifier'?: string;
@@ -7063,6 +7082,19 @@ export interface ShowResponseFormDTO {
 /**
  * Represents the response for viewing or showing a specific resource.
  */
+export interface ShowResponseInstallerOAuthCredentials {
+    /**
+     * A message detailing the result of the operation.
+     */
+    'message'?: string;
+    /**
+     * The data payload of the response, if any.
+     */
+    'data'?: InstallerOAuthCredentials;
+}
+/**
+ * Represents the response for viewing or showing a specific resource.
+ */
 export interface ShowResponseItem {
     /**
      * A message detailing the result of the operation.
@@ -7258,6 +7290,19 @@ export interface ShowResponseMapStringBoolean {
      * The data payload of the response, if any.
      */
     'data'?: { [key: string]: boolean; };
+}
+/**
+ * Represents the response for viewing or showing a specific resource.
+ */
+export interface ShowResponseMapStringLinkedPropertyTarget {
+    /**
+     * A message detailing the result of the operation.
+     */
+    'message'?: string;
+    /**
+     * The data payload of the response, if any.
+     */
+    'data'?: { [key: string]: LinkedPropertyTarget; };
 }
 /**
  * Represents the response for viewing or showing a specific resource.
@@ -30896,6 +30941,48 @@ export const RecordsApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
+         * 
+         * @summary Resolve readable record targets for linked properties
+         * @param {string} objectName 
+         * @param {string} uuid 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        linkedPropertyTargets: async (objectName: string, uuid: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'objectName' is not null or undefined
+            assertParamExists('linkedPropertyTargets', 'objectName', objectName)
+            // verify required parameter 'uuid' is not null or undefined
+            assertParamExists('linkedPropertyTargets', 'uuid', uuid)
+            const localVarPath = `/api/v2/records/{objectName}/{uuid}/linked-property-targets`
+                .replace('{objectName}', encodeURIComponent(String(objectName)))
+                .replace('{uuid}', encodeURIComponent(String(uuid)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = '*/*,application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Retrieves a preview for a record specified by its UUID and preview name. Returns a ShowResponse containing the preview data.
          * @summary Get record preview
          * @param {string} uuid 
@@ -31871,6 +31958,20 @@ export const RecordsApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * 
+         * @summary Resolve readable record targets for linked properties
+         * @param {string} objectName 
+         * @param {string} uuid 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async linkedPropertyTargets(objectName: string, uuid: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ShowResponseMapStringLinkedPropertyTarget>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.linkedPropertyTargets(objectName, uuid, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['RecordsApi.linkedPropertyTargets']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Retrieves a preview for a record specified by its UUID and preview name. Returns a ShowResponse containing the preview data.
          * @summary Get record preview
          * @param {string} uuid 
@@ -32306,6 +32407,17 @@ export const RecordsApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.indexTable(recordPaginationRequest, relatedRecordUuid, options).then((request) => request(axios, basePath));
         },
         /**
+         * 
+         * @summary Resolve readable record targets for linked properties
+         * @param {string} objectName 
+         * @param {string} uuid 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        linkedPropertyTargets(objectName: string, uuid: string, options?: RawAxiosRequestConfig): AxiosPromise<ShowResponseMapStringLinkedPropertyTarget> {
+            return localVarFp.linkedPropertyTargets(objectName, uuid, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Retrieves a preview for a record specified by its UUID and preview name. Returns a ShowResponse containing the preview data.
          * @summary Get record preview
          * @param {string} uuid 
@@ -32715,6 +32827,18 @@ export class RecordsApi extends BaseAPI {
      */
     public indexTable(recordPaginationRequest: RecordPaginationRequest, relatedRecordUuid?: string, options?: RawAxiosRequestConfig) {
         return RecordsApiFp(this.configuration).indexTable(recordPaginationRequest, relatedRecordUuid, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Resolve readable record targets for linked properties
+     * @param {string} objectName 
+     * @param {string} uuid 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public linkedPropertyTargets(objectName: string, uuid: string, options?: RawAxiosRequestConfig) {
+        return RecordsApiFp(this.configuration).linkedPropertyTargets(objectName, uuid, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

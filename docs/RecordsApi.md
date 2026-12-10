@@ -22,6 +22,7 @@ All URIs are relative to *https://v2.api.caraer.com*
 |[**indexFlow**](#indexflow) | **POST** /api/v2/records/index/flow | Fetch records for flow view|
 |[**indexPage**](#indexpage) | **POST** /api/v2/records/index/page | Fetch records for page view|
 |[**indexTable**](#indextable) | **POST** /api/v2/records/index/table | Fetch records for table view|
+|[**linkedPropertyTargets**](#linkedpropertytargets) | **GET** /api/v2/records/{objectName}/{uuid}/linked-property-targets | Resolve readable record targets for linked properties|
 |[**preview1**](#preview1) | **GET** /api/v2/records/{uuid}/previews/{name} | Get record preview|
 |[**propertyHistory**](#propertyhistory) | **GET** /api/v2/records/{objectName}/{uuid}/property-history | Read committed property changes for a record|
 |[**propertyHistoryFormSubmissions**](#propertyhistoryformsubmissions) | **GET** /api/v2/records/{objectName}/{uuid}/property-history/form-submissions | Read captured form submissions for a record|
@@ -1156,6 +1157,63 @@ const { status, data } = await apiInstance.indexTable(
 |-------------|-------------|------------------|
 |**200** | Records for table view fetched successfully |  -  |
 |**400** | Invalid request |  -  |
+|**401** | Authentication is required or the token is invalid. |  -  |
+|**403** | The caller is missing a required role or scope. |  -  |
+|**404** | The requested resource was not found. |  -  |
+|**500** | An internal server error occurred. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **linkedPropertyTargets**
+> ShowResponseMapStringLinkedPropertyTarget linkedPropertyTargets()
+
+
+### Example
+
+```typescript
+import {
+    RecordsApi,
+    Configuration
+} from '@caraer/client';
+
+const configuration = new Configuration();
+const apiInstance = new RecordsApi(configuration);
+
+let objectName: string; // (default to undefined)
+let uuid: string; // (default to undefined)
+
+const { status, data } = await apiInstance.linkedPropertyTargets(
+    objectName,
+    uuid
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **objectName** | [**string**] |  | defaults to undefined|
+| **uuid** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**ShowResponseMapStringLinkedPropertyTarget**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: */*, application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
 |**401** | Authentication is required or the token is invalid. |  -  |
 |**403** | The caller is missing a required role or scope. |  -  |
 |**404** | The requested resource was not found. |  -  |

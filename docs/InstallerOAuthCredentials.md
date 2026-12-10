@@ -1,17 +1,19 @@
-# Recurrence
+# InstallerOAuthCredentials
 
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**clientSecret** | **string** |  | [optional] [default to undefined]
 
 ## Example
 
 ```typescript
-import { Recurrence } from '@caraer/client';
+import { InstallerOAuthCredentials } from '@caraer/client';
 
-const instance: Recurrence = {
+const instance: InstallerOAuthCredentials = {
+    clientSecret,
 };
 ```
 

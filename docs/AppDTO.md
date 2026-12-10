@@ -21,7 +21,8 @@ Name | Type | Description | Notes
 **deletedBy** | [**ModelRecord**](ModelRecord.md) | Identifier of the user who deleted the entity | [optional] [default to undefined]
 **index** | **number** | Index number for ordering entities | [optional] [default to undefined]
 **privateApp** | **boolean** | Indicates whether this app is private (only available to the creator\&#39;s company) | [optional] [default to undefined]
-**hideApiKeyField** | **boolean** | Whether to hide the API token field in marketplace installer UI. Defaults to true when omitted. Private apps show the key regardless. | [optional] [default to undefined]
+**hideApiKeyField** | **boolean** | Legacy API-key visibility. Use showInstallerCredentials. This alias has no effect on OAuth apps. | [optional] [default to undefined]
+**showInstallerCredentials** | **boolean** | Show credentials for installed public API-key or OAuth apps. Defaults to hidden, with legacy API-key visibility as a fallback. | [optional] [default to undefined]
 **details** | [**AppDetailsDTO**](AppDetailsDTO.md) | Additional details and specifications about the application | [optional] [default to undefined]
 **appBars** | [**Array&lt;AppBarDTO&gt;**](AppBarDTO.md) | App bars (location-specific configuration and actions) | [optional] [default to undefined]
 **serverlessFunctions** | [**Array&lt;ServerlessFunctionDTO&gt;**](ServerlessFunctionDTO.md) | Serverless functions owned by this app | [optional] [default to undefined]
@@ -82,6 +83,7 @@ const instance: AppDTO = {
     index,
     privateApp,
     hideApiKeyField,
+    showInstallerCredentials,
     details,
     appBars,
     serverlessFunctions,
