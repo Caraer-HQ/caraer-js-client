@@ -1279,6 +1279,9 @@ export interface BrowserAuthStartResponse {
     'authorizationUrl'?: string;
     'expiresIn'?: number;
 }
+export interface BrowserVersionRequest {
+    'version'?: string;
+}
 export interface Bucket {
     'from'?: number;
     'to'?: number;
@@ -1725,6 +1728,11 @@ export interface CmsPublicMenuDTO {
     'location'?: string;
     'title'?: string;
     'items'?: Array<WebMenuItem>;
+}
+export interface CmsReactPreviewDTO {
+    'artifact'?: Descriptor;
+    'props'?: Props;
+    'assetSession'?: string;
 }
 export interface CmsRecordModuleRenderContext {
     'companyUuid'?: string;
@@ -2513,6 +2521,14 @@ export interface DeployBuildRequest {
      */
     'prune'?: boolean;
 }
+export interface Descriptor {
+    'ref'?: string;
+    'version'?: string;
+    'runtimeVersion'?: number;
+    'digest'?: string;
+    'entry'?: Download;
+    'styles'?: Array<Download>;
+}
 /**
  * Developer sandbox: a Neo4j DB clone of the owning company. Activate via X-Caraer-Sandbox-Uuid; company identity stays the owner.
  */
@@ -2991,6 +3007,7 @@ export interface DigitalIdentityDTO {
 }
 export interface Download {
     'url'?: string;
+    'integrity'?: string;
 }
 export interface Draft {
     'companyUuid'?: string;
@@ -3153,8 +3170,8 @@ export interface Exchange {
     'expiresIn'?: number;
 }
 export interface ExistingWidgetSummary {
-    'xproperty'?: string;
     'ymetric'?: string;
+    'xproperty'?: string;
     'yproperty'?: string;
     'title'?: string;
     'chartType'?: string;
@@ -3251,10 +3268,10 @@ export interface FileListItemDTO {
     'contentType'?: string;
 }
 export interface FilledProperty {
-    'icon'?: string;
     'name'?: string;
     'value'?: any;
     'type'?: string;
+    'icon'?: string;
     'label'?: string;
 }
 /**
@@ -4119,6 +4136,11 @@ export interface ModelRecord {
     'objects'?: { [key: string]: any | null; };
     'user'?: PublicUserDTO;
 }
+export interface ModuleAssetAccessRequest {
+    'ticket'?: string;
+    'origin'?: string;
+    'key'?: string;
+}
 export interface MultiFile extends PropertyFormat {
 }
 export interface MultiLine extends PropertyFormat {
@@ -4309,9 +4331,9 @@ export interface Page {
     'entries'?: Array<Entry>;
     'nextCursor'?: string;
     'captureStartedAt'?: number;
+    'sourceAttributionAvailable'?: boolean;
     'timelineAvailable'?: boolean;
     'formSubmissionsAvailable'?: boolean;
-    'sourceAttributionAvailable'?: boolean;
 }
 /**
  * Data transfer object representing a webpage content
@@ -5200,6 +5222,7 @@ export interface PreviewDTO {
     'renderer'?: PreviewDTORendererEnum;
     'cmsModule'?: CmsPreviewConfiguration;
     'cmsPresentation'?: CmsPreviewPresentationDTO;
+    'cmsReactPreview'?: CmsReactPreviewDTO;
     /**
      * Profile image property
      */
@@ -5748,6 +5771,12 @@ export interface PropertyOption {
     'completed'?: boolean;
     'usedIn'?: UsedInResult;
 }
+export interface Props {
+    'fields'?: { [key: string]: any | null; };
+    'rawFields'?: { [key: string]: any | null; };
+    'record'?: { [key: string]: string; };
+    'module'?: { [key: string]: string; };
+}
 /**
  * Data transfer object representing a form with its associated properties and structure
  */
@@ -5854,6 +5883,11 @@ export interface QueryEvidence {
     'confidence'?: number;
     'properties'?: { [key: string]: any | null; };
     'paths'?: Array<GraphPathEvidence>;
+}
+export interface ReactExamplesRequest {
+    'object'?: string;
+    'recordUuid'?: string;
+    'previews'?: Array<string>;
 }
 export interface Receipt {
     'taskId'?: string;
@@ -5977,6 +6011,15 @@ export interface RecordPaginationRequest {
      * The column to group the records by.
      */
     'column'?: string;
+}
+export interface RecordPreviewSample {
+    'cmsPresentation'?: CmsPreviewPresentationDTO;
+    'cmsReactPreview'?: CmsReactPreviewDTO;
+}
+export interface RecordPreviewSampleRequest {
+    'object'?: string;
+    'recordUuid'?: string;
+    'config'?: CmsPreviewConfiguration;
 }
 /**
  * Relation to create when saving a record
@@ -7294,6 +7337,19 @@ export interface ShowResponseMapStringBoolean {
 /**
  * Represents the response for viewing or showing a specific resource.
  */
+export interface ShowResponseMapStringCmsReactPreviewDTO {
+    /**
+     * A message detailing the result of the operation.
+     */
+    'message'?: string;
+    /**
+     * The data payload of the response, if any.
+     */
+    'data'?: { [key: string]: CmsReactPreviewDTO; };
+}
+/**
+ * Represents the response for viewing or showing a specific resource.
+ */
 export interface ShowResponseMapStringLinkedPropertyTarget {
     /**
      * A message detailing the result of the operation.
@@ -7441,6 +7497,19 @@ export interface ShowResponsePropertyDTO {
 export interface ShowResponsePublicFormDTO {
     'message'?: string;
     'data'?: { [key: string]: any; };
+}
+/**
+ * Represents the response for viewing or showing a specific resource.
+ */
+export interface ShowResponseRecordPreviewSample {
+    /**
+     * A message detailing the result of the operation.
+     */
+    'message'?: string;
+    /**
+     * The data payload of the response, if any.
+     */
+    'data'?: RecordPreviewSample;
 }
 /**
  * Represents the response for viewing or showing a specific resource.

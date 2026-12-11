@@ -16,6 +16,7 @@ Name | Type | Description | Notes
 **renderer** | **string** | Rendering mode. Omitted means the original grid renderer. | [optional] [default to undefined]
 **cmsModule** | [**CmsPreviewConfiguration**](CmsPreviewConfiguration.md) |  | [optional] [default to undefined]
 **cmsPresentation** | [**CmsPreviewPresentationDTO**](CmsPreviewPresentationDTO.md) |  | [optional] [default to undefined]
+**cmsReactPreview** | [**CmsReactPreviewDTO**](CmsReactPreviewDTO.md) |  | [optional] [default to undefined]
 **profileImage** | [**PropertyDTO**](PropertyDTO.md) | Profile image property | [optional] [default to undefined]
 **profileImagePosition** | **string** | Profile image position (top, left, right, bottom, background) | [optional] [default to undefined]
 **profileImageStyling** | [**PageContentStylingDTO**](PageContentStylingDTO.md) | Style set for the profile image | [optional] [default to undefined]
@@ -56,6 +57,7 @@ const instance: PreviewDTO = {
     renderer,
     cmsModule,
     cmsPresentation,
+    cmsReactPreview,
     profileImage,
     profileImagePosition,
     profileImageStyling,
