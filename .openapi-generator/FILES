@@ -55,6 +55,7 @@ docs/AppSettingsSection.md
 docs/AppSubcategoryDTO.md
 docs/ApplicationsApi.md
 docs/ArchivedRecordObjectDTO.md
+docs/Assignment.md
 docs/Audience.md
 docs/AutomationsApi.md
 docs/BillingApi.md
@@ -344,6 +345,7 @@ docs/ServerlessFunctionDTO.md
 docs/ServerlessFunctionRefDTO.md
 docs/ServerlessFunctionsApi.md
 docs/Session.md
+docs/SetUserTeamRequest.md
 docs/SettingField.md
 docs/SettingOption.md
 docs/ShowItem.md
@@ -356,6 +358,7 @@ docs/ShowResponseAppExternalOAuthProviderDTO.md
 docs/ShowResponseAppInboundRouteDTO.md
 docs/ShowResponseAppOAuthStartResponseDTO.md
 docs/ShowResponseAppScheduleDTO.md
+docs/ShowResponseAssignment.md
 docs/ShowResponseBillingStatusDTO.md
 docs/ShowResponseBoolean.md
 docs/ShowResponseBrowserAuthSessionResponse.md
@@ -493,6 +496,7 @@ docs/Tag.md
 docs/TargetStatus.md
 docs/Team.md
 docs/TeamDTO.md
+docs/TeamSummary.md
 docs/TemplateWebpageDTO.md
 docs/TestServerlessFunctionRequest.md
 docs/TestWebhookRequest.md
@@ -513,6 +517,7 @@ docs/UsedInResult.md
 docs/UserDTO.md
 docs/UserRecordResponseDTO.md
 docs/UserWithCursorLocationDTO.md
+docs/UsersApi.md
 docs/ValidationError.md
 docs/Version.md
 docs/ViewDTO.md
