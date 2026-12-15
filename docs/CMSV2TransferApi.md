@@ -6,7 +6,7 @@ All URIs are relative to *https://v2.api.caraer.com*
 |------------- | ------------- | -------------|
 |[**attach**](#attach) | **POST** /api/v2/company/{companyUuid}/cms-transfer/attach | Attach a project, link Caraer-HQ/caraer-web, write its v2 environment, and deploy|
 |[**buildPolicy**](#buildpolicy) | **GET** /api/v2/company/{companyUuid}/cms-transfer/build-policy | Read the automatic website build policy for this company|
-|[**cutover**](#cutover) | **POST** /api/v2/company/{companyUuid}/cms-transfer/cutover | Switch the live site to CMS v2: schema, caraer-web repo, and hostname|
+|[**cutover**](#cutover) | **POST** /api/v2/company/{companyUuid}/cms-transfer/cutover | Switch to CMS v2. Pass expectedDeploymentId to reuse the verified production alias without rebuilding.|
 |[**rollback**](#rollback) | **POST** /api/v2/company/{companyUuid}/cms-transfer/rollback | Restore the live hostname to the stored v1 project|
 |[**setBuildPolicy**](#setbuildpolicy) | **PUT** /api/v2/company/{companyUuid}/cms-transfer/build-policy | Set the automatic website build policy for this company|
 |[**status**](#status) | **GET** /api/v2/company/{companyUuid}/cms-transfer | Transfer status for one company|
@@ -131,16 +131,19 @@ const { status, data } = await apiInstance.buildPolicy(
 ```typescript
 import {
     CMSV2TransferApi,
-    Configuration
+    Configuration,
+    CutoverRequest
 } from '@caraer/client';
 
 const configuration = new Configuration();
 const apiInstance = new CMSV2TransferApi(configuration);
 
 let companyUuid: string; // (default to undefined)
+let cutoverRequest: CutoverRequest; // (optional)
 
 const { status, data } = await apiInstance.cutover(
-    companyUuid
+    companyUuid,
+    cutoverRequest
 );
 ```
 
@@ -148,6 +151,7 @@ const { status, data } = await apiInstance.cutover(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
+| **cutoverRequest** | **CutoverRequest**|  | |
 | **companyUuid** | [**string**] |  | defaults to undefined|
 
 
@@ -161,7 +165,7 @@ const { status, data } = await apiInstance.cutover(
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

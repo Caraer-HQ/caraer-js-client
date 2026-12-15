@@ -1138,8 +1138,8 @@ export interface AppSettingFieldSchema {
     'clearValue'?: boolean;
     'mappingValue'?: AppSettingFieldMappingStructure;
     'valueScope'?: string;
-    'settingsGroup'?: boolean;
     'action'?: boolean;
+    'settingsGroup'?: boolean;
     'filterPropertyTypes'?: Array<string>;
     'filterPropertyFormats'?: Array<string>;
 }
@@ -2454,6 +2454,9 @@ export interface CustomFontDTO {
     'familyName'?: string;
     'variants'?: Array<FontVariantDTO>;
 }
+export interface CutoverRequest {
+    'expectedDeploymentId'?: string;
+}
 export interface DateRange extends PropertyFormat {
 }
 export interface Decision {
@@ -3174,8 +3177,8 @@ export interface Exchange {
 }
 export interface ExistingWidgetSummary {
     'xproperty'?: string;
-    'yproperty'?: string;
     'ymetric'?: string;
+    'yproperty'?: string;
     'title'?: string;
     'chartType'?: string;
     'xProperty'?: string;
@@ -4334,9 +4337,9 @@ export interface Page {
     'entries'?: Array<Entry>;
     'nextCursor'?: string;
     'captureStartedAt'?: number;
+    'sourceAttributionAvailable'?: boolean;
     'timelineAvailable'?: boolean;
     'formSubmissionsAvailable'?: boolean;
-    'sourceAttributionAvailable'?: boolean;
 }
 /**
  * Data transfer object representing a webpage content
@@ -6755,8 +6758,8 @@ export interface SettingField {
     'hidden'?: boolean;
     'disabled'?: boolean;
     'options'?: Array<SettingOption>;
-    'value'?: any;
     'defaultValue'?: any;
+    'value'?: any;
 }
 
 export const SettingFieldTypeEnum = {
@@ -20675,12 +20678,13 @@ export const CMSV2TransferApiAxiosParamCreator = function (configuration?: Confi
         },
         /**
          * 
-         * @summary Switch the live site to CMS v2: schema, caraer-web repo, and hostname
+         * @summary Switch to CMS v2. Pass expectedDeploymentId to reuse the verified production alias without rebuilding.
          * @param {string} companyUuid 
+         * @param {CutoverRequest} [cutoverRequest] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        cutover: async (companyUuid: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        cutover: async (companyUuid: string, cutoverRequest?: CutoverRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'companyUuid' is not null or undefined
             assertParamExists('cutover', 'companyUuid', companyUuid)
             const localVarPath = `/api/v2/company/{companyUuid}/cms-transfer/cutover`
@@ -20700,11 +20704,13 @@ export const CMSV2TransferApiAxiosParamCreator = function (configuration?: Confi
             // http bearer authentication required
             await setBearerAuthToObject(localVarHeaderParameter, configuration)
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(cutoverRequest, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -20868,13 +20874,14 @@ export const CMSV2TransferApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @summary Switch the live site to CMS v2: schema, caraer-web repo, and hostname
+         * @summary Switch to CMS v2. Pass expectedDeploymentId to reuse the verified production alias without rebuilding.
          * @param {string} companyUuid 
+         * @param {CutoverRequest} [cutoverRequest] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async cutover(companyUuid: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ShowResponseCompanyDTO>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.cutover(companyUuid, options);
+        async cutover(companyUuid: string, cutoverRequest?: CutoverRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ShowResponseCompanyDTO>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.cutover(companyUuid, cutoverRequest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['CMSV2TransferApi.cutover']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -20951,13 +20958,14 @@ export const CMSV2TransferApiFactory = function (configuration?: Configuration, 
         },
         /**
          * 
-         * @summary Switch the live site to CMS v2: schema, caraer-web repo, and hostname
+         * @summary Switch to CMS v2. Pass expectedDeploymentId to reuse the verified production alias without rebuilding.
          * @param {string} companyUuid 
+         * @param {CutoverRequest} [cutoverRequest] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        cutover(companyUuid: string, options?: RawAxiosRequestConfig): AxiosPromise<ShowResponseCompanyDTO> {
-            return localVarFp.cutover(companyUuid, options).then((request) => request(axios, basePath));
+        cutover(companyUuid: string, cutoverRequest?: CutoverRequest, options?: RawAxiosRequestConfig): AxiosPromise<ShowResponseCompanyDTO> {
+            return localVarFp.cutover(companyUuid, cutoverRequest, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -21022,13 +21030,14 @@ export class CMSV2TransferApi extends BaseAPI {
 
     /**
      * 
-     * @summary Switch the live site to CMS v2: schema, caraer-web repo, and hostname
+     * @summary Switch to CMS v2. Pass expectedDeploymentId to reuse the verified production alias without rebuilding.
      * @param {string} companyUuid 
+     * @param {CutoverRequest} [cutoverRequest] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public cutover(companyUuid: string, options?: RawAxiosRequestConfig) {
-        return CMSV2TransferApiFp(this.configuration).cutover(companyUuid, options).then((request) => request(this.axios, this.basePath));
+    public cutover(companyUuid: string, cutoverRequest?: CutoverRequest, options?: RawAxiosRequestConfig) {
+        return CMSV2TransferApiFp(this.configuration).cutover(companyUuid, cutoverRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
