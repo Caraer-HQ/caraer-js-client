@@ -334,6 +334,7 @@ docs/RestoreResponseSavedFilterDTO.md
 docs/RestoreResponseTeamDTO.md
 docs/RestoreResponseViewDTO.md
 docs/RestoreResult.md
+docs/RetirementRequest.md
 docs/ReviewRequest.md
 docs/SamplePayloadRequest.md
 docs/SavePropertyDTO.md

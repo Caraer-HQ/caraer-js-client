@@ -1138,8 +1138,8 @@ export interface AppSettingFieldSchema {
     'clearValue'?: boolean;
     'mappingValue'?: AppSettingFieldMappingStructure;
     'valueScope'?: string;
-    'action'?: boolean;
     'settingsGroup'?: boolean;
+    'action'?: boolean;
     'filterPropertyTypes'?: Array<string>;
     'filterPropertyFormats'?: Array<string>;
 }
@@ -3176,9 +3176,9 @@ export interface Exchange {
     'expiresIn'?: number;
 }
 export interface ExistingWidgetSummary {
-    'xproperty'?: string;
-    'ymetric'?: string;
     'yproperty'?: string;
+    'ymetric'?: string;
+    'xproperty'?: string;
     'title'?: string;
     'chartType'?: string;
     'xProperty'?: string;
@@ -3274,11 +3274,11 @@ export interface FileListItemDTO {
     'contentType'?: string;
 }
 export interface FilledProperty {
-    'icon'?: string;
     'name'?: string;
     'value'?: any;
     'type'?: string;
     'label'?: string;
+    'icon'?: string;
 }
 /**
  * DTO representing a filter composed of filter groups for querying records. The filter groups are combined using a logical OR operation. The filter items within each group are combined using a logical AND operation.
@@ -6385,6 +6385,9 @@ export interface RestoreResponseViewDTO {
 }
 export interface RestoreResult {
     'restoredFields'?: number;
+}
+export interface RetirementRequest {
+    'expectedV1ProjectId'?: string;
 }
 /**
  * Review request with feedback, reviewer notes, and publish state
@@ -20719,7 +20722,50 @@ export const CMSV2TransferApiAxiosParamCreator = function (configuration?: Confi
         },
         /**
          * 
-         * @summary Restore the live hostname to the stored v1 project
+         * @summary End rollback support and detach legacy CMS fields. Keeps both projects, records and values.
+         * @param {string} companyUuid 
+         * @param {RetirementRequest} retirementRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        retireV1: async (companyUuid: string, retirementRequest: RetirementRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'companyUuid' is not null or undefined
+            assertParamExists('retireV1', 'companyUuid', companyUuid)
+            // verify required parameter 'retirementRequest' is not null or undefined
+            assertParamExists('retireV1', 'retirementRequest', retirementRequest)
+            const localVarPath = `/api/v2/company/{companyUuid}/cms-transfer/retire-v1`
+                .replace('{companyUuid}', encodeURIComponent(String(companyUuid)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(retirementRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Restore v1 routing and the saved Page trait versions
          * @param {string} companyUuid 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -20888,7 +20934,21 @@ export const CMSV2TransferApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @summary Restore the live hostname to the stored v1 project
+         * @summary End rollback support and detach legacy CMS fields. Keeps both projects, records and values.
+         * @param {string} companyUuid 
+         * @param {RetirementRequest} retirementRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async retireV1(companyUuid: string, retirementRequest: RetirementRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ShowResponseBoolean>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.retireV1(companyUuid, retirementRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CMSV2TransferApi.retireV1']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Restore v1 routing and the saved Page trait versions
          * @param {string} companyUuid 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -20969,7 +21029,18 @@ export const CMSV2TransferApiFactory = function (configuration?: Configuration, 
         },
         /**
          * 
-         * @summary Restore the live hostname to the stored v1 project
+         * @summary End rollback support and detach legacy CMS fields. Keeps both projects, records and values.
+         * @param {string} companyUuid 
+         * @param {RetirementRequest} retirementRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        retireV1(companyUuid: string, retirementRequest: RetirementRequest, options?: RawAxiosRequestConfig): AxiosPromise<ShowResponseBoolean> {
+            return localVarFp.retireV1(companyUuid, retirementRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Restore v1 routing and the saved Page trait versions
          * @param {string} companyUuid 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -21042,7 +21113,19 @@ export class CMSV2TransferApi extends BaseAPI {
 
     /**
      * 
-     * @summary Restore the live hostname to the stored v1 project
+     * @summary End rollback support and detach legacy CMS fields. Keeps both projects, records and values.
+     * @param {string} companyUuid 
+     * @param {RetirementRequest} retirementRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public retireV1(companyUuid: string, retirementRequest: RetirementRequest, options?: RawAxiosRequestConfig) {
+        return CMSV2TransferApiFp(this.configuration).retireV1(companyUuid, retirementRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Restore v1 routing and the saved Page trait versions
      * @param {string} companyUuid 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
