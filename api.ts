@@ -3173,9 +3173,9 @@ export interface Exchange {
     'expiresIn'?: number;
 }
 export interface ExistingWidgetSummary {
-    'ymetric'?: string;
-    'yproperty'?: string;
     'xproperty'?: string;
+    'yproperty'?: string;
+    'ymetric'?: string;
     'title'?: string;
     'chartType'?: string;
     'xProperty'?: string;
@@ -4334,9 +4334,9 @@ export interface Page {
     'entries'?: Array<Entry>;
     'nextCursor'?: string;
     'captureStartedAt'?: number;
-    'sourceAttributionAvailable'?: boolean;
     'timelineAvailable'?: boolean;
     'formSubmissionsAvailable'?: boolean;
+    'sourceAttributionAvailable'?: boolean;
 }
 /**
  * Data transfer object representing a webpage content
