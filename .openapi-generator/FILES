@@ -141,6 +141,8 @@ docs/CurrencyRange.md
 docs/CursorLocation.md
 docs/CustomFontDTO.md
 docs/CutoverRequest.md
+docs/DashboardChoice.md
+docs/DashboardRequest.md
 docs/Date.md
 docs/DateRange.md
 docs/Decision.md
@@ -199,6 +201,7 @@ docs/GraphPathEvidence.md
 docs/GraphTraversalSpec.md
 docs/GridItemDTO.md
 docs/GridItemSettingsDTO.md
+docs/GridTile.md
 docs/HasAppDTO.md
 docs/InstallAppRequest.md
 docs/InstallerOAuthCredentials.md
@@ -317,6 +320,7 @@ docs/Reference.md
 docs/Refresh.md
 docs/RefreshTokenRequest.md
 docs/RegisterRequest.md
+docs/RelatedTarget.md
 docs/RelationCapabilities.md
 docs/RelationCapabilityEdge.md
 docs/RelationCapabilityEdges.md
@@ -379,6 +383,7 @@ docs/ShowResponseCaraerObjectDTO.md
 docs/ShowResponseCmsEnvironmentDTO.md
 docs/ShowResponseCmsPageDTO.md
 docs/ShowResponseCmsPageDocument.md
+docs/ShowResponseCmsReactPreviewDTO.md
 docs/ShowResponseCmsRecordModuleRenderContext.md
 docs/ShowResponseCompanyDTO.md
 docs/ShowResponseDeveloperProjectDTO.md
@@ -398,6 +403,7 @@ docs/ShowResponseListCmsEnvironmentDTO.md
 docs/ShowResponseListCmsModuleDTO.md
 docs/ShowResponseListCmsPageDTO.md
 docs/ShowResponseListCmsPublicMenuDTO.md
+docs/ShowResponseListDashboardChoice.md
 docs/ShowResponseListEntry.md
 docs/ShowResponseListEnvironmentDTO.md
 docs/ShowResponseListFormObjectSummaryDTO.md

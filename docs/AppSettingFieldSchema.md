@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **type** | **string** |  | [optional] [default to undefined]
 **required** | **boolean** |  | [optional] [default to undefined]
 **helpText** | **string** |  | [optional] [default to undefined]
+**relatedDisplay** | **string** |  | [optional] [default to undefined]
 **text** | **string** |  | [optional] [default to undefined]
 **paragraph** | **string** |  | [optional] [default to undefined]
 **_options** | [**Array&lt;SettingOption&gt;**](SettingOption.md) |  | [optional] [default to undefined]
@@ -51,6 +52,7 @@ const instance: AppSettingFieldSchema = {
     type,
     required,
     helpText,
+    relatedDisplay,
     text,
     paragraph,
     _options,

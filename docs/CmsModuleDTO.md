@@ -17,6 +17,7 @@ Name | Type | Description | Notes
 **tabs** | **Array&lt;string&gt;** |  | [optional] [default to undefined]
 **preview** | **string** |  | [optional] [default to undefined]
 **recordPreview** | [**CmsRecordPreviewPresentation**](CmsRecordPreviewPresentation.md) |  | [optional] [default to undefined]
+**previewRuntimeVersion** | **number** |  | [optional] [default to undefined]
 **appUuid** | **string** |  | [optional] [default to undefined]
 **appName** | **string** |  | [optional] [default to undefined]
 **appLabel** | **string** |  | [optional] [default to undefined]
@@ -44,6 +45,7 @@ const instance: CmsModuleDTO = {
     tabs,
     preview,
     recordPreview,
+    previewRuntimeVersion,
     appUuid,
     appName,
     appLabel,

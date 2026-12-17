@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **digest** | **string** |  | [optional] [default to undefined]
 **entry** | [**Download**](Download.md) |  | [optional] [default to undefined]
 **styles** | [**Array&lt;Download&gt;**](Download.md) |  | [optional] [default to undefined]
+**definition** | **{ [key: string]: any | null; }** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -24,6 +25,7 @@ const instance: Descriptor = {
     digest,
     entry,
     styles,
+    definition,
 };
 ```
 

@@ -9,6 +9,9 @@ Name | Type | Description | Notes
 **y** | **number** |  | [optional] [default to undefined]
 **w** | **number** |  | [optional] [default to undefined]
 **h** | **number** |  | [optional] [default to undefined]
+**preview** | **string** |  | [optional] [default to undefined]
+**widget** | [**AnalyticsWidgetConfig**](AnalyticsWidgetConfig.md) |  | [optional] [default to undefined]
+**recordModule** | [**CmsPreviewConfiguration**](CmsPreviewConfiguration.md) |  | [optional] [default to undefined]
 
 ## Example
 
@@ -20,6 +23,9 @@ const instance: Tile = {
     y,
     w,
     h,
+    preview,
+    widget,
+    recordModule,
 };
 ```
 

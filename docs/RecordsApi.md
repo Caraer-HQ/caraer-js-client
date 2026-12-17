@@ -444,7 +444,7 @@ const { status, data } = await apiInstance.capabilities(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **conditionalUpdate**
-> UpdateResponseObject conditionalUpdate(recordWriteRequest)
+> UpdateResponseObject conditionalUpdate(recordDTO)
 
 Checks expectedProperties under the record write lock and returns 409 without saving if any value changed. Existing record, row and property permissions remain mandatory.
 
@@ -454,7 +454,7 @@ Checks expectedProperties under the record write lock and returns 409 without sa
 import {
     RecordsApi,
     Configuration,
-    RecordWriteRequest
+    RecordDTO
 } from '@caraer/client';
 
 const configuration = new Configuration();
@@ -462,12 +462,12 @@ const apiInstance = new RecordsApi(configuration);
 
 let objectName: string; // (default to undefined)
 let uuid: string; // (default to undefined)
-let recordWriteRequest: RecordWriteRequest; //
+let recordDTO: RecordDTO; //Direct record body or {objectName, record} envelope to update
 
 const { status, data } = await apiInstance.conditionalUpdate(
     objectName,
     uuid,
-    recordWriteRequest
+    recordDTO
 );
 ```
 
@@ -475,7 +475,7 @@ const { status, data } = await apiInstance.conditionalUpdate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **recordWriteRequest** | **RecordWriteRequest**|  | |
+| **recordDTO** | **RecordDTO**| Direct record body or {objectName, record} envelope to update | |
 | **objectName** | [**string**] |  | defaults to undefined|
 | **uuid** | [**string**] |  | defaults to undefined|
 

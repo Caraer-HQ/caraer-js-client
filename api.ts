@@ -222,6 +222,7 @@ export interface AnalyticsTrendConfig {
 }
 export interface AnalyticsWidgetConfig {
     'id'?: string;
+    'dashboardModule'?: string;
     'title'?: string;
     'chartType'?: string;
     'mainObject'?: string;
@@ -347,6 +348,9 @@ export interface AppBarDTO {
      * URL for iframe-based locations (supports {recordUuid}, {object}, {viewId}, {trait}, {companyUuid} placeholders)
      */
     'iframeUrl'?: string;
+    'module'?: string;
+    'moduleObject'?: string;
+    'moduleProperty'?: string;
     /**
      * Optional icon name/key for this app bar
      */
@@ -1113,6 +1117,7 @@ export interface AppSettingFieldSchema {
     'type'?: string;
     'required'?: boolean;
     'helpText'?: string;
+    'relatedDisplay'?: string;
     'text'?: string;
     'paragraph'?: string;
     'options'?: Array<SettingOption>;
@@ -1659,6 +1664,7 @@ export interface CmsModuleDTO {
     'tabs'?: Array<string>;
     'preview'?: string;
     'recordPreview'?: CmsRecordPreviewPresentation;
+    'previewRuntimeVersion'?: number;
     'appUuid'?: string;
     'appName'?: string;
     'appLabel'?: string;
@@ -2474,6 +2480,20 @@ export interface CustomFontDTO {
 export interface CutoverRequest {
     'expectedDeploymentId'?: string;
 }
+export interface DashboardChoice {
+    'ref'?: string;
+    'label'?: string;
+}
+export interface DashboardRequest {
+    'module'?: string;
+    'object'?: string;
+    'property'?: string;
+    'filter'?: Filter;
+    'query'?: string;
+    'viewData'?: { [key: string]: any | null; };
+    'viewId'?: string;
+    'recordUuid'?: string;
+}
 export interface DateRange extends PropertyFormat {
 }
 export interface Decision {
@@ -2551,6 +2571,7 @@ export interface Descriptor {
     'digest'?: string;
     'entry'?: Download;
     'styles'?: Array<Download>;
+    'definition'?: { [key: string]: any | null; };
 }
 /**
  * Developer sandbox: a Neo4j DB clone of the owning company. Activate via X-Caraer-Sandbox-Uuid; company identity stays the owner.
@@ -3187,9 +3208,9 @@ export interface Exchange {
     'expiresIn'?: number;
 }
 export interface ExistingWidgetSummary {
+    'xproperty'?: string;
     'ymetric'?: string;
     'yproperty'?: string;
-    'xproperty'?: string;
     'title'?: string;
     'chartType'?: string;
     'xProperty'?: string;
@@ -3753,6 +3774,12 @@ export interface GridItemSettingsDTO {
      * The maximum value for the slider field
      */
     'rangeMax'?: number;
+}
+export interface GridTile {
+    'x'?: number;
+    'y'?: number;
+    'w'?: number;
+    'h'?: number;
 }
 /**
  * Installation link between a company and an app (per-installation settings and token)
@@ -5244,6 +5271,10 @@ export interface PreviewDTO {
      */
     'previewType'?: string;
     /**
+     * Schema entries intentionally omitted from the automatic Modal layout
+     */
+    'modalExclusions'?: Array<string>;
+    /**
      * Rendering mode. Omitted means the original grid renderer.
      */
     'renderer'?: PreviewDTORendererEnum;
@@ -5302,6 +5333,10 @@ export interface PreviewDTO {
      * Raw stored value of the sort property for this record
      */
     'sortValue'?: any;
+    /**
+     * Readable pin state when the list was sorted by pin
+     */
+    'pinned'?: boolean;
     /**
      * Unique identifier for the entity
      */
@@ -5433,6 +5468,26 @@ export interface PreviewItemSettingsDTO {
      */
     'editable'?: boolean;
     /**
+     * Rows covered by a vertical divider, including its starting row. Defaults to one.
+     */
+    'dividerRows'?: number;
+    /**
+     * Optional placement in the 12-column preview grid. Coordinates start at zero. Absent for automatic sizing.
+     */
+    'gridTile'?: GridTile;
+    /**
+     * Related record preview identifier. V2 defaults to detail.
+     */
+    'relatedPreview'?: string;
+    /**
+     * Layout for related records. Defaults to list.
+     */
+    'relatedDisplay'?: PreviewItemSettingsDTORelatedDisplayEnum;
+    /**
+     * Subsequent related objects in display order, after relatedObject.
+     */
+    'additionalRelatedObjects'?: Array<RelatedTarget>;
+    /**
      * The help text of the preview item.
      */
     'helpText'?: string;
@@ -5457,6 +5512,14 @@ export interface PreviewItemSettingsDTO {
      */
     'showFavicon'?: boolean;
 }
+
+export const PreviewItemSettingsDTORelatedDisplayEnum = {
+    List: 'list',
+    Timeline: 'timeline',
+} as const;
+
+export type PreviewItemSettingsDTORelatedDisplayEnum = typeof PreviewItemSettingsDTORelatedDisplayEnum[keyof typeof PreviewItemSettingsDTORelatedDisplayEnum];
+
 /**
  * Data transfer object representing a PreviewRelatedObject, constructed using related object and relation data.
  */
@@ -6142,6 +6205,11 @@ export interface RegisterRequest {
     'password': string;
     'firstname': string;
     'lastname': string;
+}
+export interface RelatedTarget {
+    'objectUuid'?: string;
+    'relationUuid'?: string;
+    'preview'?: string;
 }
 export interface RelationCapabilities {
     'unlinkMatch'?: string;
@@ -7084,6 +7152,19 @@ export interface ShowResponseCmsPageDocument {
 /**
  * Represents the response for viewing or showing a specific resource.
  */
+export interface ShowResponseCmsReactPreviewDTO {
+    /**
+     * A message detailing the result of the operation.
+     */
+    'message'?: string;
+    /**
+     * The data payload of the response, if any.
+     */
+    'data'?: CmsReactPreviewDTO;
+}
+/**
+ * Represents the response for viewing or showing a specific resource.
+ */
 export interface ShowResponseCmsRecordModuleRenderContext {
     /**
      * A message detailing the result of the operation.
@@ -7309,6 +7390,19 @@ export interface ShowResponseListCmsPublicMenuDTO {
      * The data payload of the response, if any.
      */
     'data'?: Array<CmsPublicMenuDTO>;
+}
+/**
+ * Represents the response for viewing or showing a specific resource.
+ */
+export interface ShowResponseListDashboardChoice {
+    /**
+     * A message detailing the result of the operation.
+     */
+    'message'?: string;
+    /**
+     * The data payload of the response, if any.
+     */
+    'data'?: Array<DashboardChoice>;
 }
 /**
  * Success response (ShowResponseListEntry).
@@ -9244,6 +9338,9 @@ export interface Tile {
     'y'?: number;
     'w'?: number;
     'h'?: number;
+    'preview'?: string;
+    'widget'?: AnalyticsWidgetConfig;
+    'recordModule'?: CmsPreviewConfiguration;
 }
 export interface Timeline {
     'from'?: number;
@@ -30360,17 +30457,17 @@ export const RecordsApiAxiosParamCreator = function (configuration?: Configurati
          * @summary Conditionally update a record
          * @param {string} objectName 
          * @param {string} uuid 
-         * @param {RecordWriteRequest} recordWriteRequest 
+         * @param {RecordDTO} recordDTO Direct record body or {objectName, record} envelope to update
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        conditionalUpdate: async (objectName: string, uuid: string, recordWriteRequest: RecordWriteRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        conditionalUpdate: async (objectName: string, uuid: string, recordDTO: RecordDTO, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'objectName' is not null or undefined
             assertParamExists('conditionalUpdate', 'objectName', objectName)
             // verify required parameter 'uuid' is not null or undefined
             assertParamExists('conditionalUpdate', 'uuid', uuid)
-            // verify required parameter 'recordWriteRequest' is not null or undefined
-            assertParamExists('conditionalUpdate', 'recordWriteRequest', recordWriteRequest)
+            // verify required parameter 'recordDTO' is not null or undefined
+            assertParamExists('conditionalUpdate', 'recordDTO', recordDTO)
             const localVarPath = `/api/v2/records/{objectName}/{uuid}/conditional`
                 .replace('{objectName}', encodeURIComponent(String(objectName)))
                 .replace('{uuid}', encodeURIComponent(String(uuid)));
@@ -30395,7 +30492,7 @@ export const RecordsApiAxiosParamCreator = function (configuration?: Configurati
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(recordWriteRequest, localVarRequestOptions, configuration)
+            localVarRequestOptions.data = serializeDataIfNeeded(recordDTO, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -31785,12 +31882,12 @@ export const RecordsApiFp = function(configuration?: Configuration) {
          * @summary Conditionally update a record
          * @param {string} objectName 
          * @param {string} uuid 
-         * @param {RecordWriteRequest} recordWriteRequest 
+         * @param {RecordDTO} recordDTO Direct record body or {objectName, record} envelope to update
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async conditionalUpdate(objectName: string, uuid: string, recordWriteRequest: RecordWriteRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<UpdateResponseObject>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.conditionalUpdate(objectName, uuid, recordWriteRequest, options);
+        async conditionalUpdate(objectName: string, uuid: string, recordDTO: RecordDTO, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<UpdateResponseObject>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.conditionalUpdate(objectName, uuid, recordDTO, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['RecordsApi.conditionalUpdate']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -32267,12 +32364,12 @@ export const RecordsApiFactory = function (configuration?: Configuration, basePa
          * @summary Conditionally update a record
          * @param {string} objectName 
          * @param {string} uuid 
-         * @param {RecordWriteRequest} recordWriteRequest 
+         * @param {RecordDTO} recordDTO Direct record body or {objectName, record} envelope to update
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        conditionalUpdate(objectName: string, uuid: string, recordWriteRequest: RecordWriteRequest, options?: RawAxiosRequestConfig): AxiosPromise<UpdateResponseObject> {
-            return localVarFp.conditionalUpdate(objectName, uuid, recordWriteRequest, options).then((request) => request(axios, basePath));
+        conditionalUpdate(objectName: string, uuid: string, recordDTO: RecordDTO, options?: RawAxiosRequestConfig): AxiosPromise<UpdateResponseObject> {
+            return localVarFp.conditionalUpdate(objectName, uuid, recordDTO, options).then((request) => request(axios, basePath));
         },
         /**
          * Creates a new record for the specified object using the provided RecordDTO data. Returns a CreateResponse with the newly created record. Validation: Record properties are validated according to the property rules defined for the object. Each property may have validation rules such as required, type constraints, character limits, uniqueness, etc.
@@ -32679,12 +32776,12 @@ export class RecordsApi extends BaseAPI {
      * @summary Conditionally update a record
      * @param {string} objectName 
      * @param {string} uuid 
-     * @param {RecordWriteRequest} recordWriteRequest 
+     * @param {RecordDTO} recordDTO Direct record body or {objectName, record} envelope to update
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public conditionalUpdate(objectName: string, uuid: string, recordWriteRequest: RecordWriteRequest, options?: RawAxiosRequestConfig) {
-        return RecordsApiFp(this.configuration).conditionalUpdate(objectName, uuid, recordWriteRequest, options).then((request) => request(this.axios, this.basePath));
+    public conditionalUpdate(objectName: string, uuid: string, recordDTO: RecordDTO, options?: RawAxiosRequestConfig) {
+        return RecordsApiFp(this.configuration).conditionalUpdate(objectName, uuid, recordDTO, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

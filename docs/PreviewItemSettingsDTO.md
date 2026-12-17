@@ -12,6 +12,11 @@ Name | Type | Description | Notes
 **iconSize** | **number** | The size of the icon. | [optional] [default to undefined]
 **defaultValue** | **string** | The default value of the preview item. | [optional] [default to undefined]
 **editable** | **boolean** | Whether this preview property is editable inline. | [optional] [default to undefined]
+**dividerRows** | **number** | Rows covered by a vertical divider, including its starting row. Defaults to one. | [optional] [default to undefined]
+**gridTile** | [**GridTile**](GridTile.md) | Optional placement in the 12-column preview grid. Coordinates start at zero. Absent for automatic sizing. | [optional] [default to undefined]
+**relatedPreview** | **string** | Related record preview identifier. V2 defaults to detail. | [optional] [default to undefined]
+**relatedDisplay** | **string** | Layout for related records. Defaults to list. | [optional] [default to undefined]
+**additionalRelatedObjects** | [**Array&lt;RelatedTarget&gt;**](RelatedTarget.md) | Subsequent related objects in display order, after relatedObject. | [optional] [default to undefined]
 **helpText** | **string** | The help text of the preview item. | [optional] [default to undefined]
 **paragraph** | **string** | The paragraph of the preview item p, h1, h2, h3, h4, h5, h6. | [optional] [default to undefined]
 **showColor** | **boolean** | Whether the preview item should show the color of the select option. | [optional] [default to undefined]
@@ -31,6 +36,11 @@ const instance: PreviewItemSettingsDTO = {
     iconSize,
     defaultValue,
     editable,
+    dividerRows,
+    gridTile,
+    relatedPreview,
+    relatedDisplay,
+    additionalRelatedObjects,
     helpText,
     paragraph,
     showColor,

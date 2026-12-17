@@ -6,6 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **string** |  | [optional] [default to undefined]
+**dashboardModule** | **string** |  | [optional] [default to undefined]
 **title** | **string** |  | [optional] [default to undefined]
 **chartType** | **string** |  | [optional] [default to undefined]
 **mainObject** | **string** |  | [optional] [default to undefined]
@@ -31,6 +32,7 @@ import { AnalyticsWidgetConfig } from '@caraer/client';
 
 const instance: AnalyticsWidgetConfig = {
     id,
+    dashboardModule,
     title,
     chartType,
     mainObject,

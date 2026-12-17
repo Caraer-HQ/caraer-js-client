@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **edgeProperties** | **{ [key: string]: any | null; }** | Values stored on the relation edge for properties declared on the relation schema. Only present when the preview was loaded through such a relation. | [optional] [default to undefined]
 **grid** | **Array&lt;Array&lt;PreviewItemDTO&gt;&gt;** | Rows of the preview grid | [optional] [default to undefined]
 **previewType** | **string** | Preview type | [optional] [default to undefined]
+**modalExclusions** | **Array&lt;string&gt;** | Schema entries intentionally omitted from the automatic Modal layout | [optional] [default to undefined]
 **renderer** | **string** | Rendering mode. Omitted means the original grid renderer. | [optional] [default to undefined]
 **cmsModule** | [**CmsPreviewConfiguration**](CmsPreviewConfiguration.md) |  | [optional] [default to undefined]
 **cmsPresentation** | [**CmsPreviewPresentationDTO**](CmsPreviewPresentationDTO.md) |  | [optional] [default to undefined]
@@ -30,6 +31,7 @@ Name | Type | Description | Notes
 **styling** | [**PageContentStylingDTO**](PageContentStylingDTO.md) | The styling of the preview | [optional] [default to undefined]
 **sortProperty** | **string** | Property name used for server-side list sorting | [optional] [default to undefined]
 **sortValue** | **any** | Raw stored value of the sort property for this record | [optional] [default to undefined]
+**pinned** | **boolean** | Readable pin state when the list was sorted by pin | [optional] [default to undefined]
 **uuid** | **string** | Unique identifier for the entity | [default to undefined]
 **name** | **string** | The name of the entity | [default to undefined]
 **label** | **string** | Display label for the entity, can be different from name | [optional] [default to undefined]
@@ -54,6 +56,7 @@ const instance: PreviewDTO = {
     edgeProperties,
     grid,
     previewType,
+    modalExclusions,
     renderer,
     cmsModule,
     cmsPresentation,
@@ -71,6 +74,7 @@ const instance: PreviewDTO = {
     styling,
     sortProperty,
     sortValue,
+    pinned,
     uuid,
     name,
     label,

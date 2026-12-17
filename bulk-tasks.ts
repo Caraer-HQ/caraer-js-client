@@ -95,7 +95,11 @@ export class BulkTasksApi extends BaseAPI {
     const auth: Record<string, string> = {};
     await setBearerAuthToObject(auth, this.configuration);
     const base = this.configuration?.baseOptions;
-    const headers = AxiosHeaders.concat(auth, base?.headers, options.headers);
+    const headers = AxiosHeaders.concat(auth, base?.headers);
+    // Optional request headers may be undefined. Preserve defaults in that case.
+    for (const [name, value] of Object.entries(options.headers ?? {})) {
+      if (value !== undefined) headers.set(name, value);
+    }
     headers.set("Accept", method === "PUT" ? taskMediaType : "application/json", true);
     if (method === "PUT") {
       headers.set("Content-Type", "application/json", true);
