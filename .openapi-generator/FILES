@@ -69,6 +69,7 @@ docs/BrowserVersionRequest.md
 docs/Bucket.md
 docs/BuildFailure.md
 docs/BuildPolicy.md
+docs/Bulk.md
 docs/BulkDeleteRecordsData.md
 docs/BulkDeleteRecordsRequest.md
 docs/BulkDeleteRecordsResponse.md
@@ -339,6 +340,7 @@ docs/RestoreResponseSavedFilterDTO.md
 docs/RestoreResponseTeamDTO.md
 docs/RestoreResponseViewDTO.md
 docs/RestoreResult.md
+docs/Results.md
 docs/RetirementRequest.md
 docs/ReviewRequest.md
 docs/Routing.md
@@ -388,6 +390,7 @@ docs/ShowResponseExchange.md
 docs/ShowResponseFeedDTO.md
 docs/ShowResponseFormDTO.md
 docs/ShowResponseInstallerOAuthCredentials.md
+docs/ShowResponseInteger.md
 docs/ShowResponseInventory.md
 docs/ShowResponseItem.md
 docs/ShowResponseListAppConnectionStatusDTO.md
@@ -427,6 +430,7 @@ docs/ShowResponseRedirect.md
 docs/ShowResponseRelationCapabilities.md
 docs/ShowResponseRelationDTO.md
 docs/ShowResponseRestoreResult.md
+docs/ShowResponseResults.md
 docs/ShowResponseSavedFilterDTO.md
 docs/ShowResponseServerlessFunctionDTO.md
 docs/ShowResponseSession.md
@@ -435,6 +439,7 @@ docs/ShowResponseSmartContentResolveResponse.md
 docs/ShowResponseSnapshot.md
 docs/ShowResponseString.md
 docs/ShowResponseSubscribeWebhookDTO.md
+docs/ShowResponseTargets.md
 docs/ShowResponseTemplateWebpageDTO.md
 docs/ShowResponseTimeline.md
 docs/ShowResponseTraitDTO.md
@@ -512,6 +517,7 @@ docs/SyncDTO.md
 docs/Tag.md
 docs/Target.md
 docs/TargetStatus.md
+docs/Targets.md
 docs/Team.md
 docs/TeamDTO.md
 docs/TeamSummary.md

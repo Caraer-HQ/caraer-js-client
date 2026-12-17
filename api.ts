@@ -1138,8 +1138,8 @@ export interface AppSettingFieldSchema {
     'clearValue'?: boolean;
     'mappingValue'?: AppSettingFieldMappingStructure;
     'valueScope'?: string;
-    'settingsGroup'?: boolean;
     'action'?: boolean;
+    'settingsGroup'?: boolean;
     'filterPropertyTypes'?: Array<string>;
     'filterPropertyFormats'?: Array<string>;
 }
@@ -1299,6 +1299,10 @@ export interface BuildFailure {
 }
 export interface BuildPolicy {
     'manual'?: boolean;
+}
+export interface Bulk {
+    'sources'?: Array<string>;
+    'enabled'?: boolean;
 }
 /**
  * Payload of a bulk delete records response.
@@ -6408,6 +6412,12 @@ export interface RestoreResponseViewDTO {
 export interface RestoreResult {
     'restoredFields'?: number;
 }
+export interface Results {
+    'pages'?: Array<Target>;
+    'entries'?: Array<Entry>;
+    'total'?: number;
+    'attention'?: number;
+}
 export interface RetirementRequest {
     'expectedV1ProjectId'?: string;
 }
@@ -7199,6 +7209,19 @@ export interface ShowResponseInstallerOAuthCredentials {
 /**
  * Represents the response for viewing or showing a specific resource.
  */
+export interface ShowResponseInteger {
+    /**
+     * A message detailing the result of the operation.
+     */
+    'message'?: string;
+    /**
+     * The data payload of the response, if any.
+     */
+    'data'?: number;
+}
+/**
+ * Represents the response for viewing or showing a specific resource.
+ */
 export interface ShowResponseInventory {
     /**
      * A message detailing the result of the operation.
@@ -7632,6 +7655,19 @@ export interface ShowResponseRestoreResult {
     'data'?: RestoreResult;
 }
 /**
+ * Represents the response for viewing or showing a specific resource.
+ */
+export interface ShowResponseResults {
+    /**
+     * A message detailing the result of the operation.
+     */
+    'message'?: string;
+    /**
+     * The data payload of the response, if any.
+     */
+    'data'?: Results;
+}
+/**
  * Success response (ShowResponseSavedFilterDTO).
  */
 export interface ShowResponseSavedFilterDTO {
@@ -7716,6 +7752,19 @@ export interface ShowResponseSubscribeWebhookDTO {
      * The data payload of the response, if any.
      */
     'data'?: SubscribeWebhookDTO;
+}
+/**
+ * Represents the response for viewing or showing a specific resource.
+ */
+export interface ShowResponseTargets {
+    /**
+     * A message detailing the result of the operation.
+     */
+    'message'?: string;
+    /**
+     * The data payload of the response, if any.
+     */
+    'data'?: Targets;
 }
 /**
  * Success response (ShowResponseTemplateWebpageDTO).
@@ -8967,6 +9016,10 @@ export interface TargetStatus {
     'deployment'?: WebsiteDeployment;
     'checkedAt'?: number;
     'unavailable'?: boolean;
+}
+export interface Targets {
+    'pages'?: Array<Target>;
+    'total'?: number;
 }
 export interface Team {
     'name': string;
