@@ -11,6 +11,8 @@ Name | Type | Description | Notes
 **seo** | **{ [key: string]: any | null; }** |  | [optional] [default to undefined]
 **title** | **string** |  | [optional] [default to undefined]
 **slug** | **string** |  | [optional] [default to undefined]
+**routing** | [**Routing**](Routing.md) |  | [optional] [default to undefined]
+**expiryNotice** | [**Notice**](Notice.md) |  | [optional] [default to undefined]
 **excerpt** | **string** |  | [optional] [default to undefined]
 **css** | **string** |  | [optional] [default to undefined]
 **headJs** | **string** |  | [optional] [default to undefined]
@@ -29,6 +31,8 @@ const instance: CmsPageDocument = {
     seo,
     title,
     slug,
+    routing,
+    expiryNotice,
     excerpt,
     css,
     headJs,

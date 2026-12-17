@@ -1138,8 +1138,8 @@ export interface AppSettingFieldSchema {
     'clearValue'?: boolean;
     'mappingValue'?: AppSettingFieldMappingStructure;
     'valueScope'?: string;
-    'settingsGroup'?: boolean;
     'action'?: boolean;
+    'settingsGroup'?: boolean;
     'filterPropertyTypes'?: Array<string>;
     'filterPropertyFormats'?: Array<string>;
 }
@@ -1618,6 +1618,12 @@ export interface CaraerObjectDTO {
      */
     'numberIdBackfillStatus'?: string;
 }
+export interface Change {
+    'kind'?: string;
+    'action'?: string;
+    'name'?: string;
+    'newName'?: string;
+}
 export interface CmsEnvironmentDTO {
     'uuid'?: string;
     'key'?: string;
@@ -1681,6 +1687,8 @@ export interface CmsPageDocument {
     'seo'?: { [key: string]: any | null; };
     'title'?: string;
     'slug'?: string;
+    'routing'?: Routing;
+    'expiryNotice'?: Notice;
     'excerpt'?: string;
     'css'?: string;
     'headJs'?: string;
@@ -3077,23 +3085,10 @@ export const EnsureRelationDTOOutcomeEnum = {
 export type EnsureRelationDTOOutcomeEnum = typeof EnsureRelationDTOOutcomeEnum[keyof typeof EnsureRelationDTOOutcomeEnum];
 
 export interface Entry {
-    'id'?: string;
-    'propertyUuid'?: string;
-    'propertyName'?: string;
-    'propertyLabel'?: string;
-    'format'?: string;
-    'formatSettings'?: any;
-    'options'?: any;
-    'previous'?: any;
-    'current'?: any;
-    'changedAt'?: number;
-    'source'?: string;
-    'actorLabel'?: string;
-    'mcpTool'?: string;
-    'restoredTo'?: number;
-    'submissionUuid'?: string;
-    'formLabel'?: string;
-    'submitted'?: any;
+    'rule'?: Rule;
+    'owner'?: string;
+    'manual'?: boolean;
+    'conflict'?: boolean;
 }
 export interface EnvelopePage {
     'data'?: Page;
@@ -3187,9 +3182,9 @@ export interface Exchange {
     'expiresIn'?: number;
 }
 export interface ExistingWidgetSummary {
-    'ymetric'?: string;
     'yproperty'?: string;
     'xproperty'?: string;
+    'ymetric'?: string;
     'title'?: string;
     'chartType'?: string;
     'xProperty'?: string;
@@ -3815,6 +3810,11 @@ export interface InstallAppRequest {
 export interface InstallerOAuthCredentials {
     'clientSecret'?: string;
 }
+export interface Inventory {
+    'pages'?: Array<Target>;
+    'entries'?: Array<Entry>;
+    'overview'?: Target;
+}
 export interface Item {
     'index'?: number;
     'outcome'?: string;
@@ -4251,6 +4251,11 @@ export interface NotFoundErrorCauseStackTraceInner {
     'lineNumber'?: number;
     'className'?: string;
     'nativeMethod'?: boolean;
+}
+export interface Notice {
+    'presentation'?: string;
+    'message'?: string;
+    'module'?: CmsPageModuleInstance;
 }
 export interface NotificationDeviceReceipt {
     'installationId'?: string;
@@ -6103,6 +6108,11 @@ export interface RecordWriteEnvelope {
  */
 export type RecordWriteRequest = RecordDTO | RecordWriteEnvelope;
 
+export interface Redirect {
+    'targetPath'?: string;
+    'externalUrl'?: string;
+    'status'?: number;
+}
 export interface Reference {
     'kind'?: string;
     'identifier'?: string;
@@ -6416,6 +6426,17 @@ export interface ReviewRequest {
      * Publish state after review: APPROVED, REJECTED, CHANGES_REQUESTED.
      */
     'publishState'?: string;
+}
+export interface Routing {
+    'onSlugChange'?: SlugChange;
+    'onUnpublish'?: Unpublish;
+}
+export interface Rule {
+    'source'?: string;
+    'targetPageUuid'?: string;
+    'externalUrl'?: string;
+    'status'?: number;
+    'enabled'?: boolean;
 }
 /**
  * Request body for generating a sample webhook payload from a record and event type.
@@ -7177,6 +7198,19 @@ export interface ShowResponseInstallerOAuthCredentials {
 /**
  * Represents the response for viewing or showing a specific resource.
  */
+export interface ShowResponseInventory {
+    /**
+     * A message detailing the result of the operation.
+     */
+    'message'?: string;
+    /**
+     * The data payload of the response, if any.
+     */
+    'data'?: Inventory;
+}
+/**
+ * Represents the response for viewing or showing a specific resource.
+ */
 export interface ShowResponseItem {
     /**
      * A message detailing the result of the operation.
@@ -7553,6 +7587,19 @@ export interface ShowResponseRecordPreviewSample {
 /**
  * Represents the response for viewing or showing a specific resource.
  */
+export interface ShowResponseRedirect {
+    /**
+     * A message detailing the result of the operation.
+     */
+    'message'?: string;
+    /**
+     * The data payload of the response, if any.
+     */
+    'data'?: Redirect;
+}
+/**
+ * Represents the response for viewing or showing a specific resource.
+ */
 export interface ShowResponseRelationCapabilities {
     /**
      * A message detailing the result of the operation.
@@ -7924,6 +7971,9 @@ export interface SingleCheckbox extends PropertyFormat {
 export interface SingleLine extends PropertyFormat {
 }
 export interface SingleSelect extends PropertyFormat {
+}
+export interface SlugChange {
+    'status'?: number;
 }
 /**
  * Optional matching-record identity and independent IANA timezone. Object and recordUuid must be supplied together.
@@ -8410,6 +8460,19 @@ export interface SuccessResponseAggregateResponse {
 /**
  * Represents a standard successful response with a message and optional data.
  */
+export interface SuccessResponseBoolean {
+    /**
+     * A message detailing the result of the operation.
+     */
+    'message'?: string;
+    /**
+     * The data payload of the response, if any.
+     */
+    'data'?: boolean;
+}
+/**
+ * Represents a standard successful response with a message and optional data.
+ */
 export interface SuccessResponseCalendarBootstrapDTO {
     /**
      * A message detailing the result of the operation.
@@ -8878,6 +8941,10 @@ export interface SyncDTO {
 }
 export interface Tag extends PropertyFormat {
 }
+export interface Target {
+    'uuid'?: string;
+    'path'?: string;
+}
 export interface TargetStatus {
     'deployment'?: WebsiteDeployment;
     'checkedAt'?: number;
@@ -9151,6 +9218,13 @@ export interface Tuple2LongLong {
     't1'?: number;
     't2'?: number;
 }
+export interface Unpublish {
+    'action'?: string;
+    'targetPageUuid'?: string;
+    'externalUrl'?: string;
+    'status'?: number;
+    'notice'?: Notice;
+}
 export interface Update {
     'expectedRevision'?: number;
     'layout'?: Layout;
@@ -9221,6 +9295,11 @@ export interface Url extends PropertyFormat {
 export interface Usage {
     'object'?: string;
     'uuid'?: string;
+    'title'?: string;
+    'slug'?: string;
+    'page'?: boolean;
+    'draft'?: boolean;
+    'published'?: boolean;
 }
 export interface UsedInResult {
     'recordUuids'?: Array<string>;
@@ -19765,7 +19844,7 @@ export const CMSV2PublicApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async redirect(xCaraerSubdomain: string, path: string, environment?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ShowResponseMapStringString>> {
+        async redirect(xCaraerSubdomain: string, path: string, environment?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ShowResponseRedirect>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.redirect(xCaraerSubdomain, path, environment, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['CMSV2PublicApi.redirect']?.[localVarOperationServerIndex]?.url;
@@ -19992,7 +20071,7 @@ export const CMSV2PublicApiFactory = function (configuration?: Configuration, ba
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        redirect(xCaraerSubdomain: string, path: string, environment?: string, options?: RawAxiosRequestConfig): AxiosPromise<ShowResponseMapStringString> {
+        redirect(xCaraerSubdomain: string, path: string, environment?: string, options?: RawAxiosRequestConfig): AxiosPromise<ShowResponseRedirect> {
             return localVarFp.redirect(xCaraerSubdomain, path, environment, options).then((request) => request(axios, basePath));
         },
         /**

@@ -832,7 +832,7 @@ const { status, data } = await apiInstance.redeemAppBarSignIn(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **redirect**
-> ShowResponseMapStringString redirect()
+> ShowResponseRedirect redirect()
 
 Tenant and environment scoped. Returns 404 for current paths, unknown aliases or ambiguous aliases. No page content or access grant is returned.
 
@@ -869,7 +869,7 @@ const { status, data } = await apiInstance.redirect(
 
 ### Return type
 
-**ShowResponseMapStringString**
+**ShowResponseRedirect**
 
 ### Authorization
 
