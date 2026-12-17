@@ -7,6 +7,7 @@ Request DTO for searching records across multiple objects.
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **query** | **string** | Free-text search query. | [optional] [default to undefined]
+**indexedOnly** | **boolean** | Only suggest prefix matches from online indexes on readable fields. First page only, at most 25 results. Total counts suggestions returned, not all possible matches. Omit or set false for complete substring search. | [optional] [default to false]
 **fromObjectUuid** | **string** | Event (or source) object UUID used with relationName to resolve target objects. | [optional] [default to undefined]
 **relationName** | **string** | Relation name whose connected target objects are searched (e.g. attendees). | [optional] [default to undefined]
 **objectUuids** | **Array&lt;string&gt;** | Object UUIDs to search. Used on their own when relationName is omitted; combined with relationName they narrow the relation\&#39;s target objects. | [optional] [default to undefined]
@@ -23,6 +24,7 @@ import { CrossObjectRecordSearchRequest } from '@caraer/client';
 
 const instance: CrossObjectRecordSearchRequest = {
     query,
+    indexedOnly,
     fromObjectUuid,
     relationName,
     objectUuids,

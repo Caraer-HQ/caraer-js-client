@@ -157,6 +157,7 @@ docs/DigitalIdentityDTO.md
 docs/Download.md
 docs/Draft.md
 docs/Duration.md
+docs/Edit.md
 docs/EffectiveAppearanceDTO.md
 docs/Email.md
 docs/EmailChange.md
@@ -479,11 +480,13 @@ docs/SuccessResponseListProjectDeployDTO.md
 docs/SuccessResponseListPropertyDTO.md
 docs/SuccessResponseListString.md
 docs/SuccessResponseListSummary.md
+docs/SuccessResponseListUsage.md
 docs/SuccessResponseMapStringBoolean.md
 docs/SuccessResponseMapStringInteger.md
 docs/SuccessResponseMapStringObject.md
 docs/SuccessResponseNavigationDTO.md
 docs/SuccessResponseObject.md
+docs/SuccessResponsePage.md
 docs/SuccessResponsePortalAppearanceDTO.md
 docs/SuccessResponseString.md
 docs/SuccessResponseSuggestAnalyticsWidgetsResponse.md
@@ -515,6 +518,7 @@ docs/UpdateResponseFeedDTO.md
 docs/UpdateResponseObject.md
 docs/UpdateResponsePropertyOption.md
 docs/Url.md
+docs/Usage.md
 docs/UsedInResult.md
 docs/UserDTO.md
 docs/UserRecordResponseDTO.md

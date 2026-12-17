@@ -2402,6 +2402,10 @@ export interface CrossObjectRecordSearchRequest {
      */
     'query'?: string;
     /**
+     * Only suggest prefix matches from online indexes on readable fields. First page only, at most 25 results. Total counts suggestions returned, not all possible matches. Omit or set false for complete substring search.
+     */
+    'indexedOnly'?: boolean;
+    /**
      * Event (or source) object UUID used with relationName to resolve target objects.
      */
     'fromObjectUuid'?: string;
@@ -3025,6 +3029,13 @@ export interface Draft {
 }
 export interface Duration extends PropertyFormat {
 }
+export interface Edit {
+    'key'?: string;
+    'name'?: string;
+    'folder'?: string;
+    'category'?: string;
+    'visibility'?: string;
+}
 export interface EffectiveAppearanceDTO {
     'appearance'?: PortalAppearanceDTO;
     'canManage'?: boolean;
@@ -3176,9 +3187,9 @@ export interface Exchange {
     'expiresIn'?: number;
 }
 export interface ExistingWidgetSummary {
-    'xproperty'?: string;
     'ymetric'?: string;
     'yproperty'?: string;
+    'xproperty'?: string;
     'title'?: string;
     'chartType'?: string;
     'xProperty'?: string;
@@ -8681,6 +8692,19 @@ export interface SuccessResponseListSummary {
 /**
  * Represents a standard successful response with a message and optional data.
  */
+export interface SuccessResponseListUsage {
+    /**
+     * A message detailing the result of the operation.
+     */
+    'message'?: string;
+    /**
+     * The data payload of the response, if any.
+     */
+    'data'?: Array<Usage>;
+}
+/**
+ * Represents a standard successful response with a message and optional data.
+ */
 export interface SuccessResponseMapStringBoolean {
     /**
      * A message detailing the result of the operation.
@@ -8730,6 +8754,19 @@ export interface SuccessResponseObject {
      * The data payload of the response, if any.
      */
     'data'?: any;
+}
+/**
+ * Represents a standard successful response with a message and optional data.
+ */
+export interface SuccessResponsePage {
+    /**
+     * A message detailing the result of the operation.
+     */
+    'message'?: string;
+    /**
+     * The data payload of the response, if any.
+     */
+    'data'?: Page;
 }
 /**
  * Represents a standard successful response with a message and optional data.
@@ -9180,6 +9217,10 @@ export interface UpdateResponsePropertyOption {
     'data'?: PropertyOption;
 }
 export interface Url extends PropertyFormat {
+}
+export interface Usage {
+    'object'?: string;
+    'uuid'?: string;
 }
 export interface UsedInResult {
     'recordUuids'?: Array<string>;
@@ -31112,7 +31153,7 @@ export const RecordsApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
-         * Searches records across multiple object types in one request. Use fromObjectUuid + relationName to limit to relation target objects (e.g. event attendees), or objectUuids for an explicit list, or omit both to search all company objects (capped). Returns preview-shaped results suitable for relation pickers.
+         * Searches records across multiple object types in one request. Use fromObjectUuid + relationName to limit to relation target objects (e.g. event attendees), or objectUuids for an explicit list, or omit both to search all company objects (capped). Set indexedOnly to true for a bounded page of prefix suggestions from online indexes. Returns preview-shaped results suitable for relation pickers.
          * @summary Search records across objects
          * @param {CrossObjectRecordSearchRequest} crossObjectRecordSearchRequest 
          * @param {boolean} [archived] When true, includes archived records.
@@ -31876,7 +31917,7 @@ export const RecordsApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Searches records across multiple object types in one request. Use fromObjectUuid + relationName to limit to relation target objects (e.g. event attendees), or objectUuids for an explicit list, or omit both to search all company objects (capped). Returns preview-shaped results suitable for relation pickers.
+         * Searches records across multiple object types in one request. Use fromObjectUuid + relationName to limit to relation target objects (e.g. event attendees), or objectUuids for an explicit list, or omit both to search all company objects (capped). Set indexedOnly to true for a bounded page of prefix suggestions from online indexes. Returns preview-shaped results suitable for relation pickers.
          * @summary Search records across objects
          * @param {CrossObjectRecordSearchRequest} crossObjectRecordSearchRequest 
          * @param {boolean} [archived] When true, includes archived records.
@@ -32304,7 +32345,7 @@ export const RecordsApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.search(searchRequest, archived, parse, recordReturnFormat, options).then((request) => request(axios, basePath));
         },
         /**
-         * Searches records across multiple object types in one request. Use fromObjectUuid + relationName to limit to relation target objects (e.g. event attendees), or objectUuids for an explicit list, or omit both to search all company objects (capped). Returns preview-shaped results suitable for relation pickers.
+         * Searches records across multiple object types in one request. Use fromObjectUuid + relationName to limit to relation target objects (e.g. event attendees), or objectUuids for an explicit list, or omit both to search all company objects (capped). Set indexedOnly to true for a bounded page of prefix suggestions from online indexes. Returns preview-shaped results suitable for relation pickers.
          * @summary Search records across objects
          * @param {CrossObjectRecordSearchRequest} crossObjectRecordSearchRequest 
          * @param {boolean} [archived] When true, includes archived records.
@@ -32734,7 +32775,7 @@ export class RecordsApi extends BaseAPI {
     }
 
     /**
-     * Searches records across multiple object types in one request. Use fromObjectUuid + relationName to limit to relation target objects (e.g. event attendees), or objectUuids for an explicit list, or omit both to search all company objects (capped). Returns preview-shaped results suitable for relation pickers.
+     * Searches records across multiple object types in one request. Use fromObjectUuid + relationName to limit to relation target objects (e.g. event attendees), or objectUuids for an explicit list, or omit both to search all company objects (capped). Set indexedOnly to true for a bounded page of prefix suggestions from online indexes. Returns preview-shaped results suitable for relation pickers.
      * @summary Search records across objects
      * @param {CrossObjectRecordSearchRequest} crossObjectRecordSearchRequest 
      * @param {boolean} [archived] When true, includes archived records.
