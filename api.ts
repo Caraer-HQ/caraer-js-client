@@ -1138,8 +1138,8 @@ export interface AppSettingFieldSchema {
     'clearValue'?: boolean;
     'mappingValue'?: AppSettingFieldMappingStructure;
     'valueScope'?: string;
-    'settingsGroup'?: boolean;
     'action'?: boolean;
+    'settingsGroup'?: boolean;
     'filterPropertyTypes'?: Array<string>;
     'filterPropertyFormats'?: Array<string>;
 }
@@ -3177,8 +3177,8 @@ export interface Exchange {
 }
 export interface ExistingWidgetSummary {
     'ymetric'?: string;
-    'yproperty'?: string;
     'xproperty'?: string;
+    'yproperty'?: string;
     'title'?: string;
     'chartType'?: string;
     'xProperty'?: string;
@@ -3501,7 +3501,7 @@ export interface FormItemDTO {
      */
     'description'?: string;
     /**
-     * The type of form section (e.g., \'grid\', \'section\', etc.)
+     * Normal forms save their grid as \'step\'. Wizards use \'step\' for fields and \'section\' to group steps.
      */
     'type'?: string;
     /**
@@ -4135,8 +4135,8 @@ export interface ModelRecord {
     'updatedByUuid'?: string;
     'deletedByUuid'?: string;
     'index'?: number;
-    'complete'?: boolean;
     'deleted'?: boolean;
+    'complete'?: boolean;
     'uuid': string;
     'properties'?: Array<FilledProperty>;
     'objects'?: { [key: string]: any | null; };
@@ -8861,8 +8861,8 @@ export interface Team {
     'filtersString'?: string;
     'filters'?: { [key: string]: Filter; };
     'memberCount'?: number;
-    'complete'?: boolean;
     'deleted'?: boolean;
+    'complete'?: boolean;
     'uuid': string;
 }
 export interface TeamDTO {
@@ -19289,6 +19289,76 @@ export const CMSV2PublicApiAxiosParamCreator = function (configuration?: Configu
         },
         /**
          * 
+         * @summary Download a pinned module archive for the authenticated website build
+         * @param {string} xCaraerSubdomain 
+         * @param {string} app 
+         * @param {string} _package 
+         * @param {string} version 
+         * @param {string} [xCaraerVercelOIDCToken] 
+         * @param {string} [channel] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        buildPackage: async (xCaraerSubdomain: string, app: string, _package: string, version: string, xCaraerVercelOIDCToken?: string, channel?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'xCaraerSubdomain' is not null or undefined
+            assertParamExists('buildPackage', 'xCaraerSubdomain', xCaraerSubdomain)
+            // verify required parameter 'app' is not null or undefined
+            assertParamExists('buildPackage', 'app', app)
+            // verify required parameter '_package' is not null or undefined
+            assertParamExists('buildPackage', '_package', _package)
+            // verify required parameter 'version' is not null or undefined
+            assertParamExists('buildPackage', 'version', version)
+            const localVarPath = `/api/v2/webpages/v2/build/package`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (channel !== undefined) {
+                localVarQueryParameter['channel'] = channel;
+            }
+
+            if (app !== undefined) {
+                localVarQueryParameter['app'] = app;
+            }
+
+            if (_package !== undefined) {
+                localVarQueryParameter['package'] = _package;
+            }
+
+            if (version !== undefined) {
+                localVarQueryParameter['version'] = version;
+            }
+
+            localVarHeaderParameter['Accept'] = 'application/octet-stream,application/json';
+
+            if (xCaraerSubdomain != null) {
+                localVarHeaderParameter['X-Caraer-Subdomain'] = String(xCaraerSubdomain);
+            }
+            if (xCaraerVercelOIDCToken != null) {
+                localVarHeaderParameter['X-Caraer-Vercel-OIDC-Token'] = String(xCaraerVercelOIDCToken);
+            }
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
          * @summary Render a draft snapshot using its signed preview grant
          * @param {string} xCaraerSubdomain 
          * @param {string} uuid 
@@ -19991,6 +20061,24 @@ export const CMSV2PublicApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
+         * @summary Download a pinned module archive for the authenticated website build
+         * @param {string} xCaraerSubdomain 
+         * @param {string} app 
+         * @param {string} _package 
+         * @param {string} version 
+         * @param {string} [xCaraerVercelOIDCToken] 
+         * @param {string} [channel] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async buildPackage(xCaraerSubdomain: string, app: string, _package: string, version: string, xCaraerVercelOIDCToken?: string, channel?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<string>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.buildPackage(xCaraerSubdomain, app, _package, version, xCaraerVercelOIDCToken, channel, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CMSV2PublicApi.buildPackage']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
          * @summary Render a draft snapshot using its signed preview grant
          * @param {string} xCaraerSubdomain 
          * @param {string} uuid 
@@ -20227,6 +20315,21 @@ export const CMSV2PublicApiFactory = function (configuration?: Configuration, ba
         },
         /**
          * 
+         * @summary Download a pinned module archive for the authenticated website build
+         * @param {string} xCaraerSubdomain 
+         * @param {string} app 
+         * @param {string} _package 
+         * @param {string} version 
+         * @param {string} [xCaraerVercelOIDCToken] 
+         * @param {string} [channel] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        buildPackage(xCaraerSubdomain: string, app: string, _package: string, version: string, xCaraerVercelOIDCToken?: string, channel?: string, options?: RawAxiosRequestConfig): AxiosPromise<string> {
+            return localVarFp.buildPackage(xCaraerSubdomain, app, _package, version, xCaraerVercelOIDCToken, channel, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @summary Render a draft snapshot using its signed preview grant
          * @param {string} xCaraerSubdomain 
          * @param {string} uuid 
@@ -20427,6 +20530,22 @@ export class CMSV2PublicApi extends BaseAPI {
      */
     public buildManifest(xCaraerSubdomain: string, channel?: string, xCaraerVercelDeployment?: string, options?: RawAxiosRequestConfig) {
         return CMSV2PublicApiFp(this.configuration).buildManifest(xCaraerSubdomain, channel, xCaraerVercelDeployment, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Download a pinned module archive for the authenticated website build
+     * @param {string} xCaraerSubdomain 
+     * @param {string} app 
+     * @param {string} _package 
+     * @param {string} version 
+     * @param {string} [xCaraerVercelOIDCToken] 
+     * @param {string} [channel] 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public buildPackage(xCaraerSubdomain: string, app: string, _package: string, version: string, xCaraerVercelOIDCToken?: string, channel?: string, options?: RawAxiosRequestConfig) {
+        return CMSV2PublicApiFp(this.configuration).buildPackage(xCaraerSubdomain, app, _package, version, xCaraerVercelOIDCToken, channel, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

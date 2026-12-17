@@ -7,6 +7,7 @@ All URIs are relative to *https://v2.api.caraer.com*
 |[**appSettings**](#appsettings) | **GET** /api/v2/webpages/v2/public/apps/{appName}/settings | Installed app settings with SECRET fields removed|
 |[**asset**](#asset) | **GET** /api/v2/webpages/v2/public/asset | Redirect to a company file for the website runtime|
 |[**buildManifest**](#buildmanifest) | **GET** /api/v2/webpages/v2/build/manifest | Installed apps and modules for a company\&#39;s website build|
+|[**buildPackage**](#buildpackage) | **GET** /api/v2/webpages/v2/build/package | Download a pinned module archive for the authenticated website build|
 |[**historyPreview**](#historypreview) | **GET** /api/v2/webpages/v2/public/page/{uuid}/history/{snapshotId} | Render a draft snapshot using its signed preview grant|
 |[**menus**](#menus) | **GET** /api/v2/webpages/v2/public/menus | Navigation menus for the header and footer|
 |[**pageByPath**](#pagebypath) | **GET** /api/v2/webpages/v2/public/page | A published page by URL path|
@@ -212,6 +213,75 @@ const { status, data } = await apiInstance.buildManifest(
 
  - **Content-Type**: Not defined
  - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
+|**401** | Authentication is required or the token is invalid. |  -  |
+|**403** | The caller is missing a required role or scope. |  -  |
+|**404** | The requested resource was not found. |  -  |
+|**500** | An internal server error occurred. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **buildPackage**
+> string buildPackage()
+
+
+### Example
+
+```typescript
+import {
+    CMSV2PublicApi,
+    Configuration
+} from '@caraer/client';
+
+const configuration = new Configuration();
+const apiInstance = new CMSV2PublicApi(configuration);
+
+let xCaraerSubdomain: string; // (default to undefined)
+let app: string; // (default to undefined)
+let _package: string; // (default to undefined)
+let version: string; // (default to undefined)
+let xCaraerVercelOIDCToken: string; // (optional) (default to undefined)
+let channel: string; // (optional) (default to undefined)
+
+const { status, data } = await apiInstance.buildPackage(
+    xCaraerSubdomain,
+    app,
+    _package,
+    version,
+    xCaraerVercelOIDCToken,
+    channel
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **xCaraerSubdomain** | [**string**] |  | defaults to undefined|
+| **app** | [**string**] |  | defaults to undefined|
+| **_package** | [**string**] |  | defaults to undefined|
+| **version** | [**string**] |  | defaults to undefined|
+| **xCaraerVercelOIDCToken** | [**string**] |  | (optional) defaults to undefined|
+| **channel** | [**string**] |  | (optional) defaults to undefined|
+
+
+### Return type
+
+**string**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/octet-stream, application/json
 
 
 ### HTTP response details
