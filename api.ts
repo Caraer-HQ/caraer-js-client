@@ -1138,8 +1138,8 @@ export interface AppSettingFieldSchema {
     'clearValue'?: boolean;
     'mappingValue'?: AppSettingFieldMappingStructure;
     'valueScope'?: string;
-    'action'?: boolean;
     'settingsGroup'?: boolean;
+    'action'?: boolean;
     'filterPropertyTypes'?: Array<string>;
     'filterPropertyFormats'?: Array<string>;
 }
@@ -3176,8 +3176,8 @@ export interface Exchange {
     'expiresIn'?: number;
 }
 export interface ExistingWidgetSummary {
-    'ymetric'?: string;
     'xproperty'?: string;
+    'ymetric'?: string;
     'yproperty'?: string;
     'title'?: string;
     'chartType'?: string;
@@ -4135,8 +4135,8 @@ export interface ModelRecord {
     'updatedByUuid'?: string;
     'deletedByUuid'?: string;
     'index'?: number;
-    'deleted'?: boolean;
     'complete'?: boolean;
+    'deleted'?: boolean;
     'uuid': string;
     'properties'?: Array<FilledProperty>;
     'objects'?: { [key: string]: any | null; };
@@ -8861,8 +8861,8 @@ export interface Team {
     'filtersString'?: string;
     'filters'?: { [key: string]: Filter; };
     'memberCount'?: number;
-    'deleted'?: boolean;
     'complete'?: boolean;
+    'deleted'?: boolean;
     'uuid': string;
 }
 export interface TeamDTO {
@@ -16575,49 +16575,6 @@ export class CMSV2EnvironmentsApi extends BaseAPI {
 export const CMSV2PagesApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
         /**
-         * Returns patches the editor applies through the same revision channel as a manual edit, so the change is undoable. Page scope may add, remove and reorder modules. A module\'s code lives in a shared npm package, so the AI rewrites field values and composition, never the component itself.
-         * @summary Rewrite a page or a module from a prompt
-         * @param {string} recordUuid 
-         * @param {{ [key: string]: any | null; }} requestBody 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        aiRewrite: async (recordUuid: string, requestBody: { [key: string]: any | null; }, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'recordUuid' is not null or undefined
-            assertParamExists('aiRewrite', 'recordUuid', recordUuid)
-            // verify required parameter 'requestBody' is not null or undefined
-            assertParamExists('aiRewrite', 'requestBody', requestBody)
-            const localVarPath = `/api/v2/webpages/v2/pages/{recordUuid}/ai/rewrite`
-                .replace('{recordUuid}', encodeURIComponent(String(recordUuid)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication bearerAuth required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(requestBody, localVarRequestOptions, configuration)
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
          * 
          * @summary Create a translated sibling page for an environment
          * @param {string} recordUuid 
@@ -16641,48 +16598,6 @@ export const CMSV2PagesApiAxiosParamCreator = function (configuration?: Configur
             }
 
             const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication bearerAuth required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * 
-         * @summary Discard a Modify-this-module playground session
-         * @param {string} recordUuid 
-         * @param {string} sessionId 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        discardModuleFork: async (recordUuid: string, sessionId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'recordUuid' is not null or undefined
-            assertParamExists('discardModuleFork', 'recordUuid', recordUuid)
-            // verify required parameter 'sessionId' is not null or undefined
-            assertParamExists('discardModuleFork', 'sessionId', sessionId)
-            const localVarPath = `/api/v2/webpages/v2/pages/{recordUuid}/ai/module-fork/sessions/{sessionId}`
-                .replace('{recordUuid}', encodeURIComponent(String(recordUuid)))
-                .replace('{sessionId}', encodeURIComponent(String(sessionId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -17256,53 +17171,6 @@ export const CMSV2PagesApiAxiosParamCreator = function (configuration?: Configur
             };
         },
         /**
-         * 
-         * @summary Rewrite forked module source from a prompt
-         * @param {string} recordUuid 
-         * @param {string} sessionId 
-         * @param {{ [key: string]: any | null; }} requestBody 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        promptModuleFork: async (recordUuid: string, sessionId: string, requestBody: { [key: string]: any | null; }, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'recordUuid' is not null or undefined
-            assertParamExists('promptModuleFork', 'recordUuid', recordUuid)
-            // verify required parameter 'sessionId' is not null or undefined
-            assertParamExists('promptModuleFork', 'sessionId', sessionId)
-            // verify required parameter 'requestBody' is not null or undefined
-            assertParamExists('promptModuleFork', 'requestBody', requestBody)
-            const localVarPath = `/api/v2/webpages/v2/pages/{recordUuid}/ai/module-fork/sessions/{sessionId}/prompt`
-                .replace('{recordUuid}', encodeURIComponent(String(recordUuid)))
-                .replace('{sessionId}', encodeURIComponent(String(sessionId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication bearerAuth required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(requestBody, localVarRequestOptions, configuration)
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
          * Copies the draft over the published document. Publishing is per locale so a translated page can ship without republishing the others.
          * @summary Publish one locale, or all of them
          * @param {string} recordUuid 
@@ -17598,53 +17466,6 @@ export const CMSV2PagesApiAxiosParamCreator = function (configuration?: Configur
             };
         },
         /**
-         * Merges the new module into the whole npm package so sibling modules are not retired, then swaps this placement with set_module.
-         * @summary Publish the forked module into a private app
-         * @param {string} recordUuid 
-         * @param {string} sessionId 
-         * @param {{ [key: string]: any | null; }} requestBody 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        saveModuleFork: async (recordUuid: string, sessionId: string, requestBody: { [key: string]: any | null; }, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'recordUuid' is not null or undefined
-            assertParamExists('saveModuleFork', 'recordUuid', recordUuid)
-            // verify required parameter 'sessionId' is not null or undefined
-            assertParamExists('saveModuleFork', 'sessionId', sessionId)
-            // verify required parameter 'requestBody' is not null or undefined
-            assertParamExists('saveModuleFork', 'requestBody', requestBody)
-            const localVarPath = `/api/v2/webpages/v2/pages/{recordUuid}/ai/module-fork/sessions/{sessionId}/save`
-                .replace('{recordUuid}', encodeURIComponent(String(recordUuid)))
-                .replace('{sessionId}', encodeURIComponent(String(sessionId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication bearerAuth required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(requestBody, localVarRequestOptions, configuration)
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
          * Requires page-write, and publish permission for published SEO. The body contains seo and expectedRevision from the selected state\'s document.
          * @summary Merge page SEO without publishing draft content
          * @param {string} recordUuid 
@@ -17746,49 +17567,6 @@ export const CMSV2PagesApiAxiosParamCreator = function (configuration?: Configur
             };
         },
         /**
-         * CMS v2 companies and pages only. Copies the installed module\'s published source into a playground session. Live code edits stay off the company site until save publishes a platform v2 private-app package and a rebuild compiles it.
-         * @summary Start a Modify-this-module playground session
-         * @param {string} recordUuid 
-         * @param {{ [key: string]: any | null; }} requestBody 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        startModuleFork: async (recordUuid: string, requestBody: { [key: string]: any | null; }, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'recordUuid' is not null or undefined
-            assertParamExists('startModuleFork', 'recordUuid', recordUuid)
-            // verify required parameter 'requestBody' is not null or undefined
-            assertParamExists('startModuleFork', 'requestBody', requestBody)
-            const localVarPath = `/api/v2/webpages/v2/pages/{recordUuid}/ai/module-fork/sessions`
-                .replace('{recordUuid}', encodeURIComponent(String(recordUuid)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication bearerAuth required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(requestBody, localVarRequestOptions, configuration)
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
          * 
          * @summary Take one locale offline
          * @param {string} recordUuid 
@@ -17873,53 +17651,6 @@ export const CMSV2PagesApiAxiosParamCreator = function (configuration?: Configur
                 options: localVarRequestOptions,
             };
         },
-        /**
-         * Writes test values into the playground session without changing the live page.
-         * @summary Preview field values on the forked module
-         * @param {string} recordUuid 
-         * @param {string} sessionId 
-         * @param {{ [key: string]: any | null; }} requestBody 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        updateModuleForkFields: async (recordUuid: string, sessionId: string, requestBody: { [key: string]: any | null; }, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'recordUuid' is not null or undefined
-            assertParamExists('updateModuleForkFields', 'recordUuid', recordUuid)
-            // verify required parameter 'sessionId' is not null or undefined
-            assertParamExists('updateModuleForkFields', 'sessionId', sessionId)
-            // verify required parameter 'requestBody' is not null or undefined
-            assertParamExists('updateModuleForkFields', 'requestBody', requestBody)
-            const localVarPath = `/api/v2/webpages/v2/pages/{recordUuid}/ai/module-fork/sessions/{sessionId}/fields`
-                .replace('{recordUuid}', encodeURIComponent(String(recordUuid)))
-                .replace('{sessionId}', encodeURIComponent(String(sessionId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication bearerAuth required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(requestBody, localVarRequestOptions, configuration)
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
     }
 };
 
@@ -17929,20 +17660,6 @@ export const CMSV2PagesApiAxiosParamCreator = function (configuration?: Configur
 export const CMSV2PagesApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = CMSV2PagesApiAxiosParamCreator(configuration)
     return {
-        /**
-         * Returns patches the editor applies through the same revision channel as a manual edit, so the change is undoable. Page scope may add, remove and reorder modules. A module\'s code lives in a shared npm package, so the AI rewrites field values and composition, never the component itself.
-         * @summary Rewrite a page or a module from a prompt
-         * @param {string} recordUuid 
-         * @param {{ [key: string]: any | null; }} requestBody 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async aiRewrite(recordUuid: string, requestBody: { [key: string]: any | null; }, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ShowResponseMapStringObject>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.aiRewrite(recordUuid, requestBody, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['CMSV2PagesApi.aiRewrite']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
         /**
          * 
          * @summary Create a translated sibling page for an environment
@@ -17955,20 +17672,6 @@ export const CMSV2PagesApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.createTranslation(recordUuid, key, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['CMSV2PagesApi.createTranslation']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * 
-         * @summary Discard a Modify-this-module playground session
-         * @param {string} recordUuid 
-         * @param {string} sessionId 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async discardModuleFork(recordUuid: string, sessionId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ShowResponseMapStringObject>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.discardModuleFork(recordUuid, sessionId, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['CMSV2PagesApi.discardModuleFork']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -18153,21 +17856,6 @@ export const CMSV2PagesApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * 
-         * @summary Rewrite forked module source from a prompt
-         * @param {string} recordUuid 
-         * @param {string} sessionId 
-         * @param {{ [key: string]: any | null; }} requestBody 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async promptModuleFork(recordUuid: string, sessionId: string, requestBody: { [key: string]: any | null; }, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ShowResponseMapStringObject>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.promptModuleFork(recordUuid, sessionId, requestBody, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['CMSV2PagesApi.promptModuleFork']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
          * Copies the draft over the published document. Publishing is per locale so a translated page can ship without republishing the others.
          * @summary Publish one locale, or all of them
          * @param {string} recordUuid 
@@ -18259,21 +17947,6 @@ export const CMSV2PagesApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Merges the new module into the whole npm package so sibling modules are not retired, then swaps this placement with set_module.
-         * @summary Publish the forked module into a private app
-         * @param {string} recordUuid 
-         * @param {string} sessionId 
-         * @param {{ [key: string]: any | null; }} requestBody 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async saveModuleFork(recordUuid: string, sessionId: string, requestBody: { [key: string]: any | null; }, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ShowResponseMapStringObject>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.saveModuleFork(recordUuid, sessionId, requestBody, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['CMSV2PagesApi.saveModuleFork']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
          * Requires page-write, and publish permission for published SEO. The body contains seo and expectedRevision from the selected state\'s document.
          * @summary Merge page SEO without publishing draft content
          * @param {string} recordUuid 
@@ -18305,20 +17978,6 @@ export const CMSV2PagesApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * CMS v2 companies and pages only. Copies the installed module\'s published source into a playground session. Live code edits stay off the company site until save publishes a platform v2 private-app package and a rebuild compiles it.
-         * @summary Start a Modify-this-module playground session
-         * @param {string} recordUuid 
-         * @param {{ [key: string]: any | null; }} requestBody 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async startModuleFork(recordUuid: string, requestBody: { [key: string]: any | null; }, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ShowResponseMapStringObject>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.startModuleFork(recordUuid, requestBody, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['CMSV2PagesApi.startModuleFork']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
          * 
          * @summary Take one locale offline
          * @param {string} recordUuid 
@@ -18346,21 +18005,6 @@ export const CMSV2PagesApiFp = function(configuration?: Configuration) {
             const localVarOperationServerBasePath = operationServerMap['CMSV2PagesApi.unselectEnvironment']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
-        /**
-         * Writes test values into the playground session without changing the live page.
-         * @summary Preview field values on the forked module
-         * @param {string} recordUuid 
-         * @param {string} sessionId 
-         * @param {{ [key: string]: any | null; }} requestBody 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async updateModuleForkFields(recordUuid: string, sessionId: string, requestBody: { [key: string]: any | null; }, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ShowResponseMapStringObject>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.updateModuleForkFields(recordUuid, sessionId, requestBody, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['CMSV2PagesApi.updateModuleForkFields']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
     }
 };
 
@@ -18371,17 +18015,6 @@ export const CMSV2PagesApiFactory = function (configuration?: Configuration, bas
     const localVarFp = CMSV2PagesApiFp(configuration)
     return {
         /**
-         * Returns patches the editor applies through the same revision channel as a manual edit, so the change is undoable. Page scope may add, remove and reorder modules. A module\'s code lives in a shared npm package, so the AI rewrites field values and composition, never the component itself.
-         * @summary Rewrite a page or a module from a prompt
-         * @param {string} recordUuid 
-         * @param {{ [key: string]: any | null; }} requestBody 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        aiRewrite(recordUuid: string, requestBody: { [key: string]: any | null; }, options?: RawAxiosRequestConfig): AxiosPromise<ShowResponseMapStringObject> {
-            return localVarFp.aiRewrite(recordUuid, requestBody, options).then((request) => request(axios, basePath));
-        },
-        /**
          * 
          * @summary Create a translated sibling page for an environment
          * @param {string} recordUuid 
@@ -18391,17 +18024,6 @@ export const CMSV2PagesApiFactory = function (configuration?: Configuration, bas
          */
         createTranslation(recordUuid: string, key: string, options?: RawAxiosRequestConfig): AxiosPromise<ShowResponseCmsPageDTO> {
             return localVarFp.createTranslation(recordUuid, key, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * 
-         * @summary Discard a Modify-this-module playground session
-         * @param {string} recordUuid 
-         * @param {string} sessionId 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        discardModuleFork(recordUuid: string, sessionId: string, options?: RawAxiosRequestConfig): AxiosPromise<ShowResponseMapStringObject> {
-            return localVarFp.discardModuleFork(recordUuid, sessionId, options).then((request) => request(axios, basePath));
         },
         /**
          * Finds the page at /404 on the root Webpage object, or creates an empty draft there, and stores it as the company custom 404 page.
@@ -18546,18 +18168,6 @@ export const CMSV2PagesApiFactory = function (configuration?: Configuration, bas
             return localVarFp.previewLink(recordUuid, locale, state, options).then((request) => request(axios, basePath));
         },
         /**
-         * 
-         * @summary Rewrite forked module source from a prompt
-         * @param {string} recordUuid 
-         * @param {string} sessionId 
-         * @param {{ [key: string]: any | null; }} requestBody 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        promptModuleFork(recordUuid: string, sessionId: string, requestBody: { [key: string]: any | null; }, options?: RawAxiosRequestConfig): AxiosPromise<ShowResponseMapStringObject> {
-            return localVarFp.promptModuleFork(recordUuid, sessionId, requestBody, options).then((request) => request(axios, basePath));
-        },
-        /**
          * Copies the draft over the published document. Publishing is per locale so a translated page can ship without republishing the others.
          * @summary Publish one locale, or all of them
          * @param {string} recordUuid 
@@ -18631,18 +18241,6 @@ export const CMSV2PagesApiFactory = function (configuration?: Configuration, bas
             return localVarFp.saveMeta(recordUuid, requestBody, locale, options).then((request) => request(axios, basePath));
         },
         /**
-         * Merges the new module into the whole npm package so sibling modules are not retired, then swaps this placement with set_module.
-         * @summary Publish the forked module into a private app
-         * @param {string} recordUuid 
-         * @param {string} sessionId 
-         * @param {{ [key: string]: any | null; }} requestBody 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        saveModuleFork(recordUuid: string, sessionId: string, requestBody: { [key: string]: any | null; }, options?: RawAxiosRequestConfig): AxiosPromise<ShowResponseMapStringObject> {
-            return localVarFp.saveModuleFork(recordUuid, sessionId, requestBody, options).then((request) => request(axios, basePath));
-        },
-        /**
          * Requires page-write, and publish permission for published SEO. The body contains seo and expectedRevision from the selected state\'s document.
          * @summary Merge page SEO without publishing draft content
          * @param {string} recordUuid 
@@ -18668,17 +18266,6 @@ export const CMSV2PagesApiFactory = function (configuration?: Configuration, bas
             return localVarFp.saveTemplate(objectUuid, cmsPageDocument, locale, options).then((request) => request(axios, basePath));
         },
         /**
-         * CMS v2 companies and pages only. Copies the installed module\'s published source into a playground session. Live code edits stay off the company site until save publishes a platform v2 private-app package and a rebuild compiles it.
-         * @summary Start a Modify-this-module playground session
-         * @param {string} recordUuid 
-         * @param {{ [key: string]: any | null; }} requestBody 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        startModuleFork(recordUuid: string, requestBody: { [key: string]: any | null; }, options?: RawAxiosRequestConfig): AxiosPromise<ShowResponseMapStringObject> {
-            return localVarFp.startModuleFork(recordUuid, requestBody, options).then((request) => request(axios, basePath));
-        },
-        /**
          * 
          * @summary Take one locale offline
          * @param {string} recordUuid 
@@ -18700,18 +18287,6 @@ export const CMSV2PagesApiFactory = function (configuration?: Configuration, bas
         unselectEnvironment(recordUuid: string, key: string, options?: RawAxiosRequestConfig): AxiosPromise<ShowResponseCmsPageDTO> {
             return localVarFp.unselectEnvironment(recordUuid, key, options).then((request) => request(axios, basePath));
         },
-        /**
-         * Writes test values into the playground session without changing the live page.
-         * @summary Preview field values on the forked module
-         * @param {string} recordUuid 
-         * @param {string} sessionId 
-         * @param {{ [key: string]: any | null; }} requestBody 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        updateModuleForkFields(recordUuid: string, sessionId: string, requestBody: { [key: string]: any | null; }, options?: RawAxiosRequestConfig): AxiosPromise<ShowResponseMapStringObject> {
-            return localVarFp.updateModuleForkFields(recordUuid, sessionId, requestBody, options).then((request) => request(axios, basePath));
-        },
     };
 };
 
@@ -18719,18 +18294,6 @@ export const CMSV2PagesApiFactory = function (configuration?: Configuration, bas
  * CMSV2PagesApi - object-oriented interface
  */
 export class CMSV2PagesApi extends BaseAPI {
-    /**
-     * Returns patches the editor applies through the same revision channel as a manual edit, so the change is undoable. Page scope may add, remove and reorder modules. A module\'s code lives in a shared npm package, so the AI rewrites field values and composition, never the component itself.
-     * @summary Rewrite a page or a module from a prompt
-     * @param {string} recordUuid 
-     * @param {{ [key: string]: any | null; }} requestBody 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public aiRewrite(recordUuid: string, requestBody: { [key: string]: any | null; }, options?: RawAxiosRequestConfig) {
-        return CMSV2PagesApiFp(this.configuration).aiRewrite(recordUuid, requestBody, options).then((request) => request(this.axios, this.basePath));
-    }
-
     /**
      * 
      * @summary Create a translated sibling page for an environment
@@ -18741,18 +18304,6 @@ export class CMSV2PagesApi extends BaseAPI {
      */
     public createTranslation(recordUuid: string, key: string, options?: RawAxiosRequestConfig) {
         return CMSV2PagesApiFp(this.configuration).createTranslation(recordUuid, key, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * 
-     * @summary Discard a Modify-this-module playground session
-     * @param {string} recordUuid 
-     * @param {string} sessionId 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public discardModuleFork(recordUuid: string, sessionId: string, options?: RawAxiosRequestConfig) {
-        return CMSV2PagesApiFp(this.configuration).discardModuleFork(recordUuid, sessionId, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -18911,19 +18462,6 @@ export class CMSV2PagesApi extends BaseAPI {
     }
 
     /**
-     * 
-     * @summary Rewrite forked module source from a prompt
-     * @param {string} recordUuid 
-     * @param {string} sessionId 
-     * @param {{ [key: string]: any | null; }} requestBody 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public promptModuleFork(recordUuid: string, sessionId: string, requestBody: { [key: string]: any | null; }, options?: RawAxiosRequestConfig) {
-        return CMSV2PagesApiFp(this.configuration).promptModuleFork(recordUuid, sessionId, requestBody, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
      * Copies the draft over the published document. Publishing is per locale so a translated page can ship without republishing the others.
      * @summary Publish one locale, or all of them
      * @param {string} recordUuid 
@@ -19003,19 +18541,6 @@ export class CMSV2PagesApi extends BaseAPI {
     }
 
     /**
-     * Merges the new module into the whole npm package so sibling modules are not retired, then swaps this placement with set_module.
-     * @summary Publish the forked module into a private app
-     * @param {string} recordUuid 
-     * @param {string} sessionId 
-     * @param {{ [key: string]: any | null; }} requestBody 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public saveModuleFork(recordUuid: string, sessionId: string, requestBody: { [key: string]: any | null; }, options?: RawAxiosRequestConfig) {
-        return CMSV2PagesApiFp(this.configuration).saveModuleFork(recordUuid, sessionId, requestBody, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
      * Requires page-write, and publish permission for published SEO. The body contains seo and expectedRevision from the selected state\'s document.
      * @summary Merge page SEO without publishing draft content
      * @param {string} recordUuid 
@@ -19043,18 +18568,6 @@ export class CMSV2PagesApi extends BaseAPI {
     }
 
     /**
-     * CMS v2 companies and pages only. Copies the installed module\'s published source into a playground session. Live code edits stay off the company site until save publishes a platform v2 private-app package and a rebuild compiles it.
-     * @summary Start a Modify-this-module playground session
-     * @param {string} recordUuid 
-     * @param {{ [key: string]: any | null; }} requestBody 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public startModuleFork(recordUuid: string, requestBody: { [key: string]: any | null; }, options?: RawAxiosRequestConfig) {
-        return CMSV2PagesApiFp(this.configuration).startModuleFork(recordUuid, requestBody, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
      * 
      * @summary Take one locale offline
      * @param {string} recordUuid 
@@ -19076,19 +18589,6 @@ export class CMSV2PagesApi extends BaseAPI {
      */
     public unselectEnvironment(recordUuid: string, key: string, options?: RawAxiosRequestConfig) {
         return CMSV2PagesApiFp(this.configuration).unselectEnvironment(recordUuid, key, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * Writes test values into the playground session without changing the live page.
-     * @summary Preview field values on the forked module
-     * @param {string} recordUuid 
-     * @param {string} sessionId 
-     * @param {{ [key: string]: any | null; }} requestBody 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public updateModuleForkFields(recordUuid: string, sessionId: string, requestBody: { [key: string]: any | null; }, options?: RawAxiosRequestConfig) {
-        return CMSV2PagesApiFp(this.configuration).updateModuleForkFields(recordUuid, sessionId, requestBody, options).then((request) => request(this.axios, this.basePath));
     }
 }
 
