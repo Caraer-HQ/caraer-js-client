@@ -1,6 +1,6 @@
 {
   "name": "@caraer/client",
-  "version": "2.0.910",
+  "version": "2.0.914",
   "description": "Generated TypeScript client for the Caraer API",
   "author": "OpenAPI-Generator Contributors",
   "repository": {

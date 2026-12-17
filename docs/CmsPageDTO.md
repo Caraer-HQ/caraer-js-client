@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **environment** | **string** |  | [optional] [default to undefined]
 **state** | **string** |  | [optional] [default to undefined]
 **published** | **boolean** |  | [optional] [default to undefined]
+**offlineWithNotice** | **boolean** |  | [optional] [default to undefined]
 **document** | [**CmsPageDocument**](CmsPageDocument.md) |  | [optional] [default to undefined]
 **record** | [**RecordSummary**](RecordSummary.md) |  | [optional] [default to undefined]
 **protection** | **{ [key: string]: any | null; }** |  | [optional] [default to undefined]
@@ -33,6 +34,7 @@ const instance: CmsPageDTO = {
     environment,
     state,
     published,
+    offlineWithNotice,
     document,
     record,
     protection,

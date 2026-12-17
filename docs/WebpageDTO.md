@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **environmentLabels** | **Array&lt;string&gt;** | Display labels of the CMS v2 environments hosting the page, when available in the page list. | [optional] [default to undefined]
 **editorEnvironment** | **string** |  | [optional] [default to undefined]
+**offlineWithNotice** | **boolean** |  | [optional] [default to undefined]
 **canonicalUrl** | **string** |  | [optional] [default to undefined]
 **lastModified** | **string** |  | [optional] [default to undefined]
 **environment** | **string** | The environment of the webpage. | [optional] [default to undefined]
@@ -46,6 +47,7 @@ import { WebpageDTO } from '@caraer/client';
 const instance: WebpageDTO = {
     environmentLabels,
     editorEnvironment,
+    offlineWithNotice,
     canonicalUrl,
     lastModified,
     environment,

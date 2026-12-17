@@ -1672,6 +1672,7 @@ export interface CmsPageDTO {
     'environment'?: string;
     'state'?: string;
     'published'?: boolean;
+    'offlineWithNotice'?: boolean;
     'document'?: CmsPageDocument;
     'record'?: RecordSummary;
     'protection'?: { [key: string]: any | null; };
@@ -3182,9 +3183,9 @@ export interface Exchange {
     'expiresIn'?: number;
 }
 export interface ExistingWidgetSummary {
-    'xproperty'?: string;
     'ymetric'?: string;
     'yproperty'?: string;
+    'xproperty'?: string;
     'title'?: string;
     'chartType'?: string;
     'xProperty'?: string;
@@ -3280,11 +3281,11 @@ export interface FileListItemDTO {
     'contentType'?: string;
 }
 export interface FilledProperty {
+    'icon'?: string;
     'name'?: string;
     'value'?: any;
     'type'?: string;
     'label'?: string;
-    'icon'?: string;
 }
 /**
  * DTO representing a filter composed of filter groups for querying records. The filter groups are combined using a logical OR operation. The filter items within each group are combined using a logical AND operation.
@@ -8037,6 +8038,10 @@ export type SortItemDirectionEnum = typeof SortItemDirectionEnum[keyof typeof So
 export interface SseEmitter {
     'timeout'?: number;
 }
+export interface State {
+    'access'?: string;
+    'publicUrl'?: string;
+}
 export interface Status {
     'site'?: string;
     'environment'?: string;
@@ -8843,6 +8848,19 @@ export interface SuccessResponsePortalAppearanceDTO {
      * The data payload of the response, if any.
      */
     'data'?: PortalAppearanceDTO;
+}
+/**
+ * Represents a standard successful response with a message and optional data.
+ */
+export interface SuccessResponseState {
+    /**
+     * A message detailing the result of the operation.
+     */
+    'message'?: string;
+    /**
+     * The data payload of the response, if any.
+     */
+    'data'?: State;
 }
 /**
  * Represents a standard successful response with a message and optional data.
@@ -9654,6 +9672,7 @@ export interface WebpageDTO {
      */
     'environmentLabels'?: Array<string>;
     'editorEnvironment'?: string;
+    'offlineWithNotice'?: boolean;
     'canonicalUrl'?: string;
     'lastModified'?: string;
     /**

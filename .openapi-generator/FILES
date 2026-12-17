@@ -460,6 +460,7 @@ docs/SmartContentResolveResponse.md
 docs/Snapshot.md
 docs/SortItem.md
 docs/SseEmitter.md
+docs/State.md
 docs/Status.md
 docs/Structure.md
 docs/StyleSetDTO.md
@@ -498,6 +499,7 @@ docs/SuccessResponseNavigationDTO.md
 docs/SuccessResponseObject.md
 docs/SuccessResponsePage.md
 docs/SuccessResponsePortalAppearanceDTO.md
+docs/SuccessResponseState.md
 docs/SuccessResponseString.md
 docs/SuccessResponseSuggestAnalyticsWidgetsResponse.md
 docs/SuccessResponseTable.md
