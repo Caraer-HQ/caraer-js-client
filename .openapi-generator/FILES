@@ -136,6 +136,8 @@ docs/CreateSignedUrlRequest.md
 docs/CriterionScore.md
 docs/CrossObjectRecordSearchRequest.md
 docs/CrudAccessContext.md
+docs/CssLength.md
+docs/CssLengthOneOf.md
 docs/Currency.md
 docs/CurrencyRange.md
 docs/CursorLocation.md

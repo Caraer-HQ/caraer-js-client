@@ -2461,6 +2461,29 @@ export interface CrudAccessContext {
     'audience'?: Audience;
     'permissions'?: Permissions;
 }
+/**
+ * @type CssLength
+ * A number means pixels. A CSS string accepts px, %, em, rem, vh, vw or no suffix (unitless). Examples include 16, 50%, 1.25rem and the string 1.5. An object with value and optional unit defaults to px. Pixel values read back as numbers.
+ */
+export type CssLength = CssLengthOneOf | number | string;
+
+export interface CssLengthOneOf {
+    'value': number;
+    'unit'?: CssLengthOneOfUnitEnum;
+}
+
+export const CssLengthOneOfUnitEnum = {
+    Px: 'px',
+    Percent: '%',
+    Em: 'em',
+    Rem: 'rem',
+    Vh: 'vh',
+    Vw: 'vw',
+    Empty: '',
+} as const;
+
+export type CssLengthOneOfUnitEnum = typeof CssLengthOneOfUnitEnum[keyof typeof CssLengthOneOfUnitEnum];
+
 export interface Currency extends PropertyFormat {
 }
 export interface CurrencyRange extends PropertyFormat {
@@ -4178,8 +4201,8 @@ export interface ModelRecord {
     'updatedByUuid'?: string;
     'deletedByUuid'?: string;
     'index'?: number;
-    'deleted'?: boolean;
     'complete'?: boolean;
+    'deleted'?: boolean;
     'uuid': string;
     'properties'?: Array<FilledProperty>;
     'objects'?: { [key: string]: any | null; };
@@ -8202,7 +8225,7 @@ export interface StyleSetDTO {
     'customID'?: string;
     'customClass'?: string;
     'customAnchor'?: string;
-    'spacing'?: any;
+    'spacing'?: CssLength;
     'directionLTR'?: boolean;
     'alignContent'?: string;
     'alignItems'?: string;
@@ -8211,32 +8234,32 @@ export interface StyleSetDTO {
     'flexWrap'?: string;
     'flexDirection'?: string;
     'overflow'?: string;
-    'transformX'?: any;
-    'transformY'?: any;
-    'topMargin'?: any;
-    'bottomMargin'?: any;
-    'leftMargin'?: any;
-    'rightMargin'?: any;
-    'topPadding'?: any;
-    'bottomPadding'?: any;
-    'leftPadding'?: any;
-    'rightPadding'?: any;
+    'transformX'?: CssLength;
+    'transformY'?: CssLength;
+    'topMargin'?: CssLength;
+    'bottomMargin'?: CssLength;
+    'leftMargin'?: CssLength;
+    'rightMargin'?: CssLength;
+    'topPadding'?: CssLength;
+    'bottomPadding'?: CssLength;
+    'leftPadding'?: CssLength;
+    'rightPadding'?: CssLength;
     'fullWidthEnabled'?: boolean;
-    'maxWidth'?: any;
-    'minWidth'?: any;
-    'width'?: any;
+    'maxWidth'?: CssLength;
+    'minWidth'?: CssLength;
+    'width'?: CssLength;
     'flex'?: number;
-    'minHeight'?: any;
-    'maxHeight'?: any;
-    'height'?: any;
-    'borderRadiusTopLeft'?: any;
-    'borderRadiusTopRight'?: any;
-    'borderRadiusBottomLeft'?: any;
-    'borderRadiusBottomRight'?: any;
-    'borderWidthTop'?: any;
-    'borderWidthBottom'?: any;
-    'borderWidthLeft'?: any;
-    'borderWidthRight'?: any;
+    'minHeight'?: CssLength;
+    'maxHeight'?: CssLength;
+    'height'?: CssLength;
+    'borderRadiusTopLeft'?: CssLength;
+    'borderRadiusTopRight'?: CssLength;
+    'borderRadiusBottomLeft'?: CssLength;
+    'borderRadiusBottomRight'?: CssLength;
+    'borderWidthTop'?: CssLength;
+    'borderWidthBottom'?: CssLength;
+    'borderWidthLeft'?: CssLength;
+    'borderWidthRight'?: CssLength;
     'borderColorTop'?: string;
     'borderColorBottom'?: string;
     'borderColorLeft'?: string;
@@ -8249,8 +8272,8 @@ export interface StyleSetDTO {
     'backgroundImage'?: string;
     'backgroundMediaRepeat'?: string;
     'backgroundMediaFit'?: string;
-    'backgroundMediaSizeWidth'?: any;
-    'backgroundMediaSizeHeight'?: any;
+    'backgroundMediaSizeWidth'?: CssLength;
+    'backgroundMediaSizeHeight'?: CssLength;
     'backgroundMediaPosition'?: string;
     'backgroundMediaScroll'?: string;
     'backgroundMediaParallax'?: boolean;
@@ -8263,10 +8286,10 @@ export interface StyleSetDTO {
     'backgroundGradientOverlayOpacity'?: number;
     'backgroundGradientOverlayDirection'?: string;
     'backgroundColor'?: string;
-    'backgroundColorOffsetBottom'?: any;
-    'backgroundColorOffsetLeft'?: any;
-    'backgroundColorOffsetRight'?: any;
-    'backgroundColorOffsetTop'?: any;
+    'backgroundColorOffsetBottom'?: CssLength;
+    'backgroundColorOffsetLeft'?: CssLength;
+    'backgroundColorOffsetRight'?: CssLength;
+    'backgroundColorOffsetTop'?: CssLength;
     'backgroundGradientColors'?: Array<string>;
     'backgroundGradientOpacity'?: number;
     'backgroundGradientDirection'?: string;
@@ -8282,14 +8305,14 @@ export interface StyleSetDTO {
     'mediaAlignment'?: string;
     'mediaFit'?: string;
     'mediaPosition'?: string;
-    'enlargeOnClickBorderRadiusTopLeft'?: any;
-    'enlargeOnClickBorderRadiusTopRight'?: any;
-    'enlargeOnClickBorderRadiusBottomLeft'?: any;
-    'enlargeOnClickBorderRadiusBottomRight'?: any;
-    'enlargeOnClickBorderWidthTop'?: any;
-    'enlargeOnClickBorderWidthBottom'?: any;
-    'enlargeOnClickBorderWidthLeft'?: any;
-    'enlargeOnClickBorderWidthRight'?: any;
+    'enlargeOnClickBorderRadiusTopLeft'?: CssLength;
+    'enlargeOnClickBorderRadiusTopRight'?: CssLength;
+    'enlargeOnClickBorderRadiusBottomLeft'?: CssLength;
+    'enlargeOnClickBorderRadiusBottomRight'?: CssLength;
+    'enlargeOnClickBorderWidthTop'?: CssLength;
+    'enlargeOnClickBorderWidthBottom'?: CssLength;
+    'enlargeOnClickBorderWidthLeft'?: CssLength;
+    'enlargeOnClickBorderWidthRight'?: CssLength;
     'enlargeOnClickBorderColorTop'?: string;
     'enlargeOnClickBorderColorBottom'?: string;
     'enlargeOnClickBorderColorLeft'?: string;
@@ -8298,23 +8321,23 @@ export interface StyleSetDTO {
     'enlargeOnClickBorderStyleBottom'?: string;
     'enlargeOnClickBorderStyleLeft'?: string;
     'enlargeOnClickBorderStyleRight'?: string;
-    'enlargeOnClickShadowOffsetX'?: any;
-    'enlargeOnClickShadowOffsetY'?: any;
-    'enlargeOnClickShadowBlur'?: any;
+    'enlargeOnClickShadowOffsetX'?: CssLength;
+    'enlargeOnClickShadowOffsetY'?: CssLength;
+    'enlargeOnClickShadowBlur'?: CssLength;
     'enlargeOnClickShadowColor'?: string;
-    'enlargeOnClickShadowSpread'?: any;
+    'enlargeOnClickShadowSpread'?: CssLength;
     'enlargeOnClickShadowInset'?: boolean;
     'enlargeOnClickShadowOpacity'?: number;
     'enlargeOnClickScale'?: number;
-    'shadowOffsetX'?: any;
-    'shadowOffsetY'?: any;
-    'shadowBlur'?: any;
-    'shadowBorderRadiusTopLeft'?: any;
-    'shadowBorderRadiusTopRight'?: any;
-    'shadowBorderRadiusBottomLeft'?: any;
-    'shadowBorderRadiusBottomRight'?: any;
+    'shadowOffsetX'?: CssLength;
+    'shadowOffsetY'?: CssLength;
+    'shadowBlur'?: CssLength;
+    'shadowBorderRadiusTopLeft'?: CssLength;
+    'shadowBorderRadiusTopRight'?: CssLength;
+    'shadowBorderRadiusBottomLeft'?: CssLength;
+    'shadowBorderRadiusBottomRight'?: CssLength;
     'shadowColor'?: string;
-    'shadowSpread'?: any;
+    'shadowSpread'?: CssLength;
     'shadowInset'?: boolean;
     'shadowOpacity'?: number;
     'textGradientOverlayColors'?: Array<string>;
@@ -8335,111 +8358,111 @@ export interface StyleSetDTO {
     'sidebarAnimationDuration'?: number;
     'sidebarAnimationTimingFunction'?: string;
     'fontFamily'?: string;
-    'fontSize'?: any;
+    'fontSize'?: CssLength;
     'fontWeight'?: string;
     'fontDecoration'?: string;
     'fontTextTransform'?: string;
-    'fontLineHeight'?: any;
-    'fontLetterSpacing'?: any;
+    'fontLineHeight'?: CssLength;
+    'fontLetterSpacing'?: CssLength;
     'fontColorLight'?: string;
     'fontColorDark'?: string;
-    'xxLargeFontSize'?: any;
-    'largeFontSize'?: any;
-    'mediumFontSize'?: any;
-    'smallFontSize'?: any;
+    'xxLargeFontSize'?: CssLength;
+    'largeFontSize'?: CssLength;
+    'mediumFontSize'?: CssLength;
+    'smallFontSize'?: CssLength;
     'h1FontFamily'?: string;
-    'h1FontSize'?: any;
+    'h1FontSize'?: CssLength;
     'h1FontWeight'?: string;
     'h1FontDecoration'?: string;
     'h1TextTransform'?: string;
-    'h1LineHeight'?: any;
-    'h1LetterSpacing'?: any;
+    'h1LineHeight'?: CssLength;
+    'h1LetterSpacing'?: CssLength;
     'h1ColorLight'?: string;
     'h1ColorDark'?: string;
     'h2FontFamily'?: string;
-    'h2FontSize'?: any;
+    'h2FontSize'?: CssLength;
     'h2FontWeight'?: string;
     'h2FontDecoration'?: string;
     'h2TextTransform'?: string;
-    'h2LineHeight'?: any;
-    'h2LetterSpacing'?: any;
+    'h2LineHeight'?: CssLength;
+    'h2LetterSpacing'?: CssLength;
     'h2ColorLight'?: string;
     'h2ColorDark'?: string;
     'h3FontFamily'?: string;
-    'h3FontSize'?: any;
+    'h3FontSize'?: CssLength;
     'h3FontWeight'?: string;
     'h3FontDecoration'?: string;
     'h3TextTransform'?: string;
-    'h3LineHeight'?: any;
-    'h3LetterSpacing'?: any;
+    'h3LineHeight'?: CssLength;
+    'h3LetterSpacing'?: CssLength;
     'h3ColorLight'?: string;
     'h3ColorDark'?: string;
     'h4FontFamily'?: string;
-    'h4FontSize'?: any;
+    'h4FontSize'?: CssLength;
     'h4FontWeight'?: string;
     'h4FontDecoration'?: string;
     'h4TextTransform'?: string;
-    'h4LineHeight'?: any;
-    'h4LetterSpacing'?: any;
+    'h4LineHeight'?: CssLength;
+    'h4LetterSpacing'?: CssLength;
     'h4ColorLight'?: string;
     'h4ColorDark'?: string;
     'h5FontFamily'?: string;
-    'h5FontSize'?: any;
+    'h5FontSize'?: CssLength;
     'h5FontWeight'?: string;
     'h5FontDecoration'?: string;
     'h5TextTransform'?: string;
-    'h5LineHeight'?: any;
-    'h5LetterSpacing'?: any;
+    'h5LineHeight'?: CssLength;
+    'h5LetterSpacing'?: CssLength;
     'h5ColorLight'?: string;
     'h5ColorDark'?: string;
     'h6FontFamily'?: string;
-    'h6FontSize'?: any;
+    'h6FontSize'?: CssLength;
     'h6FontWeight'?: string;
     'h6FontDecoration'?: string;
     'h6TextTransform'?: string;
-    'h6LineHeight'?: any;
-    'h6LetterSpacing'?: any;
+    'h6LineHeight'?: CssLength;
+    'h6LetterSpacing'?: CssLength;
     'h6ColorLight'?: string;
     'h6ColorDark'?: string;
     'navigationFontFamily'?: string;
-    'navigationFontSize'?: any;
+    'navigationFontSize'?: CssLength;
     'navigationFontWeight'?: string;
     'navigationFontDecoration'?: string;
     'navigationTextTransform'?: string;
-    'navigationLineHeight'?: any;
-    'navigationLetterSpacing'?: any;
+    'navigationLineHeight'?: CssLength;
+    'navigationLetterSpacing'?: CssLength;
     'navigationColorLight'?: string;
     'navigationColorDark'?: string;
     'subNavigationFontFamily'?: string;
-    'subNavigationFontSize'?: any;
+    'subNavigationFontSize'?: CssLength;
     'subNavigationFontWeight'?: string;
     'subNavigationFontDecoration'?: string;
     'subNavigationTextTransform'?: string;
-    'subNavigationLineHeight'?: any;
-    'subNavigationLetterSpacing'?: any;
+    'subNavigationLineHeight'?: CssLength;
+    'subNavigationLetterSpacing'?: CssLength;
     'subNavigationColorLight'?: string;
     'subNavigationColorDark'?: string;
     'bodyFontFamily'?: string;
-    'bodyFontSize'?: any;
+    'bodyFontSize'?: CssLength;
     'bodyFontWeight'?: string;
     'bodyFontDecoration'?: string;
     'bodyTextTransform'?: string;
-    'bodyLineHeight'?: any;
-    'bodyLetterSpacing'?: any;
+    'bodyLineHeight'?: CssLength;
+    'bodyLetterSpacing'?: CssLength;
     'bodyColorLight'?: string;
     'bodyColorDark'?: string;
     'hyperlinkFontFamily'?: string;
-    'hyperlinkFontSize'?: any;
+    'hyperlinkFontSize'?: CssLength;
     'hyperlinkFontWeight'?: string;
     'hyperlinkFontDecoration'?: string;
     'hyperlinkTextTransform'?: string;
-    'hyperlinkLineHeight'?: any;
-    'hyperlinkLetterSpacing'?: any;
+    'hyperlinkLineHeight'?: CssLength;
+    'hyperlinkLetterSpacing'?: CssLength;
     'hyperlinkColorLight'?: string;
     'hyperlinkColorDark'?: string;
     'zindex'?: number;
-    'xLargeFontSize'?: any;
-    'xSmallFontSize'?: any;
+    'xLargeFontSize'?: CssLength;
+    'xSmallFontSize'?: CssLength;
 }
 /**
  * Data Transfer Object for subscribing to a webhook. This DTO represents the details required to configure a webhook subscription.
@@ -9130,8 +9153,8 @@ export interface Team {
     'filtersString'?: string;
     'filters'?: { [key: string]: Filter; };
     'memberCount'?: number;
-    'deleted'?: boolean;
     'complete'?: boolean;
+    'deleted'?: boolean;
     'uuid': string;
 }
 export interface TeamDTO {
