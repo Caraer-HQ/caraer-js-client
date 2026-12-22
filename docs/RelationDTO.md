@@ -7,6 +7,8 @@ Data transfer object representing a relation between Caraer objects
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **recordLinkDirections** | **{ [key: string]: string; }** | Filter direction by related object name, relative to the related object | [optional] [default to undefined]
+**directionChanges** | [**Array&lt;DirectionChange&gt;**](DirectionChange.md) |  | [optional] [default to undefined]
+**edgePropertyDefinitions** | [**Array&lt;PropertyDTO&gt;**](PropertyDTO.md) | Ordered fields stored on each link, independent of either record. | [optional] [readonly] [default to undefined]
 **showInRecordRelations** | **boolean** | Explicitly show this system relation in record details for its connected objects | [optional] [default to undefined]
 **uuid** | **string** | Unique identifier for the entity | [default to undefined]
 **name** | **string** | Unique identifier name for the relation | [optional] [default to undefined]
@@ -30,6 +32,8 @@ import { RelationDTO } from '@caraer/client';
 
 const instance: RelationDTO = {
     recordLinkDirections,
+    directionChanges,
+    edgePropertyDefinitions,
     showInRecordRelations,
     uuid,
     name,

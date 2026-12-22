@@ -21,7 +21,7 @@ Name | Type | Description | Notes
 **index** | **number** | Index number for ordering entities | [optional] [default to undefined]
 **capability** | **string** |  | [optional] [default to undefined]
 **capabilityFunction** | **string** |  | [optional] [default to undefined]
-**location** | **string** | Bar location: RECORD_PREVIEW, RECORD_OVERVIEW, RECORD_DETAIL, TOOL_BAR, TRAIT_BAR, RECORD_TRAIT | [optional] [default to undefined]
+**location** | **string** | Bar location: RECORD_PREVIEW, RECORD_DETAIL_PREVIEW, RECORD_OVERVIEW, RECORD_DETAIL, TOOL_BAR, TRAIT_BAR, RECORD_TRAIT | [optional] [default to undefined]
 **iframeUrl** | **string** | URL for iframe-based locations (supports {recordUuid}, {object}, {viewId}, {trait}, {companyUuid} placeholders) | [optional] [default to undefined]
 **module** | **string** |  | [optional] [default to undefined]
 **moduleObject** | **string** |  | [optional] [default to undefined]

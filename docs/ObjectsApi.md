@@ -6,6 +6,7 @@ All URIs are relative to *https://v2.api.caraer.com*
 |------------- | ------------- | -------------|
 |[**createObject**](#createobject) | **POST** /api/v2/objects/ | Create new object|
 |[**deleteObject**](#deleteobject) | **DELETE** /api/v2/objects/{uuid} | Delete object by UUID|
+|[**enableSubtasks**](#enablesubtasks) | **POST** /api/v2/objects/{objectUuid}/subtasks | Enable subtasks and progress on a Task object|
 |[**getAccessGrantCandidates**](#getaccessgrantcandidates) | **GET** /api/v2/objects/access-grant/candidates | List access grant candidates|
 |[**getObject**](#getobject) | **GET** /api/v2/objects/{uuid} | Get object by UUID|
 |[**getObjects**](#getobjects) | **POST** /api/v2/objects/index | Fetch paginated objects|
@@ -138,6 +139,60 @@ const { status, data } = await apiInstance.deleteObject(
 |**500** | An internal server error occurred. |  -  |
 |**401** | Authentication is required or the token is invalid. |  -  |
 |**403** | The caller is missing a required role or scope. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **enableSubtasks**
+> SuccessResponseMapStringString enableSubtasks()
+
+
+### Example
+
+```typescript
+import {
+    ObjectsApi,
+    Configuration
+} from '@caraer/client';
+
+const configuration = new Configuration();
+const apiInstance = new ObjectsApi(configuration);
+
+let objectUuid: string; // (default to undefined)
+
+const { status, data } = await apiInstance.enableSubtasks(
+    objectUuid
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **objectUuid** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**SuccessResponseMapStringString**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: */*, application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
+|**401** | Authentication is required or the token is invalid. |  -  |
+|**403** | The caller is missing a required role or scope. |  -  |
+|**404** | The requested resource was not found. |  -  |
+|**500** | An internal server error occurred. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

@@ -116,6 +116,7 @@ docs/CompanyDTO.md
 docs/CompanyDetailsDTO.md
 docs/ConflictingRecord.md
 docs/ConnectionState.md
+docs/Contribution.md
 docs/CopyPropertiesToObjectRequest.md
 docs/CopyPropertyToEnvironmentsRequest.md
 docs/CreateCompanyRequest.md
@@ -131,6 +132,7 @@ docs/CreateResponseAppScheduleDTO.md
 docs/CreateResponseCalendarRecordDTO.md
 docs/CreateResponseFeedDTO.md
 docs/CreateResponseMapStringString.md
+docs/CreateResponsePropertyDTO.md
 docs/CreateResponseSignedUrlResultDTO.md
 docs/CreateSignedUrlRequest.md
 docs/CriterionScore.md
@@ -160,6 +162,7 @@ docs/DeveloperSandboxesApi.md
 docs/DeviceApproveRequest.md
 docs/DevicePollRequest.md
 docs/DigitalIdentityDTO.md
+docs/DirectionChange.md
 docs/Download.md
 docs/Draft.md
 docs/Duration.md
@@ -199,6 +202,7 @@ docs/FormItemDTO.md
 docs/FormRelationDTO.md
 docs/FormWithAiPromptDTO.md
 docs/FormsApi.md
+docs/Formula.md
 docs/GraphPathEvidence.md
 docs/GraphTraversalSpec.md
 docs/GridItemDTO.md
@@ -295,6 +299,7 @@ docs/ProjectBuildDTO.md
 docs/ProjectDeployDTO.md
 docs/Prompt.md
 docs/PropertyApi.md
+docs/PropertyChanges.md
 docs/PropertyDTO.md
 docs/PropertyDTOFormat.md
 docs/PropertyFormat.md
@@ -308,6 +313,7 @@ docs/ReactExamplesRequest.md
 docs/Receipt.md
 docs/ReceiptEnvelope.md
 docs/Record.md
+docs/RecordCreateResponse.md
 docs/RecordDTO.md
 docs/RecordPaginationRequest.md
 docs/RecordPreviewSample.md
@@ -323,6 +329,7 @@ docs/Refresh.md
 docs/RefreshTokenRequest.md
 docs/RegisterRequest.md
 docs/RelatedTarget.md
+docs/RelationBinding.md
 docs/RelationCapabilities.md
 docs/RelationCapabilityEdge.md
 docs/RelationCapabilityEdges.md
@@ -331,6 +338,7 @@ docs/RelationCapabilityPair.md
 docs/RelationCapabilityPairCapability.md
 docs/RelationCapabilityPrimary.md
 docs/RelationCapabilityRequest.md
+docs/RelationColumn.md
 docs/RelationDTO.md
 docs/RelationEdgeRequestDTO.md
 docs/RelationPillSort.md
@@ -346,6 +354,7 @@ docs/RestoreResponseSavedFilterDTO.md
 docs/RestoreResponseTeamDTO.md
 docs/RestoreResponseViewDTO.md
 docs/RestoreResult.md
+docs/Result.md
 docs/Results.md
 docs/RetirementRequest.md
 docs/ReviewRequest.md
@@ -438,6 +447,7 @@ docs/ShowResponseRedirect.md
 docs/ShowResponseRelationCapabilities.md
 docs/ShowResponseRelationDTO.md
 docs/ShowResponseRestoreResult.md
+docs/ShowResponseResult.md
 docs/ShowResponseResults.md
 docs/ShowResponseSavedFilterDTO.md
 docs/ShowResponseServerlessFunctionDTO.md
@@ -508,6 +518,7 @@ docs/SuccessResponseListUsage.md
 docs/SuccessResponseMapStringBoolean.md
 docs/SuccessResponseMapStringInteger.md
 docs/SuccessResponseMapStringObject.md
+docs/SuccessResponseMapStringString.md
 docs/SuccessResponseNavigationDTO.md
 docs/SuccessResponseObject.md
 docs/SuccessResponsePage.md
@@ -544,6 +555,7 @@ docs/UpdateLifecyclePropertiesDTO.md
 docs/UpdateResponse.md
 docs/UpdateResponseFeedDTO.md
 docs/UpdateResponseObject.md
+docs/UpdateResponsePropertyDTO.md
 docs/UpdateResponsePropertyOption.md
 docs/Url.md
 docs/Usage.md

@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **relation** | **string** | The relationship between objects. | [optional] [default to undefined]
 **relationDirection** | **string** | Optional relation direction: outgoing (related→main), incoming (main→related), or omit for undirected. | [optional] [default to undefined]
 **property** | **string** | The name of the property within the object. | [optional] [default to undefined]
+**relationAggregate** | **string** |  | [optional] [default to undefined]
 **direction** | **string** | The direction for sorting. Can be ASC (ascending) or DESC (descending). | [optional] [default to undefined]
 
 ## Example
@@ -22,6 +23,7 @@ const instance: SortItem = {
     relation,
     relationDirection,
     property,
+    relationAggregate,
     direction,
 };
 ```

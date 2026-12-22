@@ -18,6 +18,7 @@ All URIs are relative to *https://v2.api.caraer.com*
 |[**deleteRelation**](#deleterelation) | **DELETE** /api/v2/records/relations/{fromUuid}/{relationName}/{toUuid} | Delete a relation between records|
 |[**ensure**](#ensure) | **PUT** /api/v2/records/relations/{fromUuid}/{relationName}/{toUuid} | Ensure a relation without changing an existing edge|
 |[**extend**](#extend) | **POST** /api/v2/records/{uuid}/extend | Extend a record|
+|[**formulaPreview**](#formulapreview) | **POST** /api/v2/records/{objectName}/{uuid}/formula-preview | Evaluate an unsaved formula against one visible record|
 |[**index**](#index) | **POST** /api/v2/records/index | Fetch paginated records|
 |[**indexFlow**](#indexflow) | **POST** /api/v2/records/index/flow | Fetch records for flow view|
 |[**indexPage**](#indexpage) | **POST** /api/v2/records/index/page | Fetch records for page view|
@@ -506,7 +507,7 @@ const { status, data } = await apiInstance.conditionalUpdate(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **create**
-> CreateResponse create(recordDTO)
+> RecordCreateResponse create(recordDTO)
 
 Creates a new record for the specified object using the provided RecordDTO data. Returns a CreateResponse with the newly created record. Validation: Record properties are validated according to the property rules defined for the object. Each property may have validation rules such as required, type constraints, character limits, uniqueness, etc.
 
@@ -550,7 +551,7 @@ const { status, data } = await apiInstance.create(
 
 ### Return type
 
-**CreateResponse**
+**RecordCreateResponse**
 
 ### Authorization
 
@@ -900,6 +901,66 @@ const { status, data } = await apiInstance.extend(
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **formulaPreview**
+> ShowResponseResult formulaPreview(requestBody)
+
+
+### Example
+
+```typescript
+import {
+    RecordsApi,
+    Configuration
+} from '@caraer/client';
+
+const configuration = new Configuration();
+const apiInstance = new RecordsApi(configuration);
+
+let objectName: string; // (default to undefined)
+let uuid: string; // (default to undefined)
+let requestBody: { [key: string]: any | null; }; //
+
+const { status, data } = await apiInstance.formulaPreview(
+    objectName,
+    uuid,
+    requestBody
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **requestBody** | **{ [key: string]: any | null; }**|  | |
+| **objectName** | [**string**] |  | defaults to undefined|
+| **uuid** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**ShowResponseResult**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: */*, application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
+|**401** | Authentication is required or the token is invalid. |  -  |
+|**403** | The caller is missing a required role or scope. |  -  |
+|**404** | The requested resource was not found. |  -  |
+|**500** | An internal server error occurred. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **index**
 > PaginationResponseObject index(recordPaginationRequest)
 
@@ -1054,6 +1115,7 @@ let environment: string; //Target environment for resolving webpages (for exampl
 let relatedRecordUuid: string; //UUID of a record used for relation-aware filtering. If supplied and the request body contains a filter, that filter will be smartened based on this related record. If no filter is supplied, a default filter will be applied that returns all records related in any way (any relation) to this record. (optional) (default to undefined)
 let fields: string; //Comma-separated WebpageDTO fields to return (for example: uuid,title). When omitted, the full WebpageDTO is returned. (optional) (default to undefined)
 let publishedOnly: boolean; //When true, only returns pages published in the selected environment. (optional) (default to false)
+let fallbackToDraftTitle: boolean; //Display and search the readable draft title for untitled pages in the editor overview. (optional) (default to false)
 let excludeTemplateRelated: boolean; //When true, excludes pages whose options mark them as related to a template. (optional) (default to false)
 
 const { status, data } = await apiInstance.indexPage(
@@ -1062,6 +1124,7 @@ const { status, data } = await apiInstance.indexPage(
     relatedRecordUuid,
     fields,
     publishedOnly,
+    fallbackToDraftTitle,
     excludeTemplateRelated
 );
 ```
@@ -1075,6 +1138,7 @@ const { status, data } = await apiInstance.indexPage(
 | **relatedRecordUuid** | [**string**] | UUID of a record used for relation-aware filtering. If supplied and the request body contains a filter, that filter will be smartened based on this related record. If no filter is supplied, a default filter will be applied that returns all records related in any way (any relation) to this record. | (optional) defaults to undefined|
 | **fields** | [**string**] | Comma-separated WebpageDTO fields to return (for example: uuid,title). When omitted, the full WebpageDTO is returned. | (optional) defaults to undefined|
 | **publishedOnly** | [**boolean**] | When true, only returns pages published in the selected environment. | (optional) defaults to false|
+| **fallbackToDraftTitle** | [**boolean**] | Display and search the readable draft title for untitled pages in the editor overview. | (optional) defaults to false|
 | **excludeTemplateRelated** | [**boolean**] | When true, excludes pages whose options mark them as related to a template. | (optional) defaults to false|
 
 
@@ -2008,7 +2072,7 @@ const { status, data } = await apiInstance.updateByUuid(
 # **updateRelationEdge**
 > SuccessResponseString updateRelationEdge(relationEdgeRequestDTO)
 
-Patches values stored on an existing relation edge. Only keys present in edgeProperties are written; a null value clears a key.
+Patches values stored on an existing relation edge. Only keys present in edgeProperties are written. A null value clears a key. Send primary alone to change the primary flag on an existing link.
 
 ### Example
 

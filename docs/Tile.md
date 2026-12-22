@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **preview** | **string** |  | [optional] [default to undefined]
 **widget** | [**AnalyticsWidgetConfig**](AnalyticsWidgetConfig.md) |  | [optional] [default to undefined]
 **recordModule** | [**CmsPreviewConfiguration**](CmsPreviewConfiguration.md) |  | [optional] [default to undefined]
+**relationSelection** | **{ [key: string]: Array&lt;string&gt;; }** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -26,6 +27,7 @@ const instance: Tile = {
     preview,
     widget,
     recordModule,
+    relationSelection,
 };
 ```
 

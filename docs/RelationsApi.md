@@ -5,6 +5,9 @@ All URIs are relative to *https://v2.api.caraer.com*
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
 |[**addConnection**](#addconnection) | **PUT** /api/v2/relations/{relationUuid}/connection/{from}/{to} | Add a connection to a relation|
+|[**availableFields**](#availablefields) | **GET** /api/v2/relations/{relationUuid}/properties/available | List available workspace properties for this relation|
+|[**changeProperties**](#changeproperties) | **PATCH** /api/v2/relations/{relationUuid}/properties | Attach or detach existing property definitions on a relation|
+|[**createField**](#createfield) | **POST** /api/v2/relations/{relationUuid}/properties | Create a property and attach it to this relation|
 |[**createRelationOrUpdate**](#createrelationorupdate) | **POST** /api/v2/relations/{objectUuid} | Create or update a relation|
 |[**deleteConnection**](#deleteconnection) | **DELETE** /api/v2/relations/{relationUuid}/connection/{from}/{to} | Delete a connection from a relation|
 |[**deleteRelation1**](#deleterelation1) | **DELETE** /api/v2/relations/{relationUuid} | Delete a relation|
@@ -15,6 +18,7 @@ All URIs are relative to *https://v2.api.caraer.com*
 |[**getRelationsByObject**](#getrelationsbyobject) | **POST** /api/v2/relations/index/{objectUuid} | Fetch relations for a specific object|
 |[**permanentlyDeleteArchivedRelation**](#permanentlydeletearchivedrelation) | **DELETE** /api/v2/relations/{relationUuid}/permanent | Permanently delete archived relation|
 |[**restoreRelation**](#restorerelation) | **POST** /api/v2/relations/{relationUuid}/restore | Restore a deleted relation|
+|[**updateField**](#updatefield) | **PUT** /api/v2/relations/{relationUuid}/properties/{propertyUuid} | Update a field definition attached to a relation|
 |[**updateIndices**](#updateindices) | **PUT** /api/v2/relations/updateIndices | Update relation indices|
 
 # **addConnection**
@@ -75,6 +79,177 @@ const { status, data } = await apiInstance.addConnection(
 |**500** | An internal server error occurred. |  -  |
 |**401** | Authentication is required or the token is invalid. |  -  |
 |**403** | The caller is missing a required role or scope. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **availableFields**
+> ShowResponseListPropertyDTO availableFields()
+
+
+### Example
+
+```typescript
+import {
+    RelationsApi,
+    Configuration
+} from '@caraer/client';
+
+const configuration = new Configuration();
+const apiInstance = new RelationsApi(configuration);
+
+let relationUuid: string; // (default to undefined)
+
+const { status, data } = await apiInstance.availableFields(
+    relationUuid
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **relationUuid** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**ShowResponseListPropertyDTO**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: */*, application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
+|**401** | Authentication is required or the token is invalid. |  -  |
+|**403** | The caller is missing a required role or scope. |  -  |
+|**404** | The requested resource was not found. |  -  |
+|**500** | An internal server error occurred. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **changeProperties**
+> SuccessResponseString changeProperties(propertyChanges)
+
+Changes apply to all links of this relation. Detaching keeps stored values.
+
+### Example
+
+```typescript
+import {
+    RelationsApi,
+    Configuration,
+    PropertyChanges
+} from '@caraer/client';
+
+const configuration = new Configuration();
+const apiInstance = new RelationsApi(configuration);
+
+let relationUuid: string; // (default to undefined)
+let propertyChanges: PropertyChanges; //
+
+const { status, data } = await apiInstance.changeProperties(
+    relationUuid,
+    propertyChanges
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **propertyChanges** | **PropertyChanges**|  | |
+| **relationUuid** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**SuccessResponseString**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: */*, application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
+|**401** | Authentication is required or the token is invalid. |  -  |
+|**403** | The caller is missing a required role or scope. |  -  |
+|**404** | The requested resource was not found. |  -  |
+|**500** | An internal server error occurred. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **createField**
+> CreateResponsePropertyDTO createField(savePropertyDTO)
+
+
+### Example
+
+```typescript
+import {
+    RelationsApi,
+    Configuration,
+    SavePropertyDTO
+} from '@caraer/client';
+
+const configuration = new Configuration();
+const apiInstance = new RelationsApi(configuration);
+
+let relationUuid: string; // (default to undefined)
+let savePropertyDTO: SavePropertyDTO; //
+
+const { status, data } = await apiInstance.createField(
+    relationUuid,
+    savePropertyDTO
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **savePropertyDTO** | **SavePropertyDTO**|  | |
+| **relationUuid** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**CreateResponsePropertyDTO**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: */*, application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
+|**401** | Authentication is required or the token is invalid. |  -  |
+|**403** | The caller is missing a required role or scope. |  -  |
+|**404** | The requested resource was not found. |  -  |
+|**500** | An internal server error occurred. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -654,6 +829,67 @@ const { status, data } = await apiInstance.restoreRelation(
 |**500** | An internal server error occurred. |  -  |
 |**401** | Authentication is required or the token is invalid. |  -  |
 |**403** | The caller is missing a required role or scope. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **updateField**
+> UpdateResponsePropertyDTO updateField(savePropertyDTO)
+
+
+### Example
+
+```typescript
+import {
+    RelationsApi,
+    Configuration,
+    SavePropertyDTO
+} from '@caraer/client';
+
+const configuration = new Configuration();
+const apiInstance = new RelationsApi(configuration);
+
+let relationUuid: string; // (default to undefined)
+let propertyUuid: string; // (default to undefined)
+let savePropertyDTO: SavePropertyDTO; //
+
+const { status, data } = await apiInstance.updateField(
+    relationUuid,
+    propertyUuid,
+    savePropertyDTO
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **savePropertyDTO** | **SavePropertyDTO**|  | |
+| **relationUuid** | [**string**] |  | defaults to undefined|
+| **propertyUuid** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**UpdateResponsePropertyDTO**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: */*, application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
+|**401** | Authentication is required or the token is invalid. |  -  |
+|**403** | The caller is missing a required role or scope. |  -  |
+|**404** | The requested resource was not found. |  -  |
+|**500** | An internal server error occurred. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

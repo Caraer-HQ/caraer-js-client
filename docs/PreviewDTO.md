@@ -10,7 +10,10 @@ Name | Type | Description | Notes
 **object** | [**CaraerObjectDTO**](CaraerObjectDTO.md) | The Caraer object associated with this preview | [optional] [default to undefined]
 **recordUuid** | **string** | UUID of the associated record | [optional] [default to undefined]
 **primary** | **boolean** | Indicates whether this preview is the primary one | [optional] [default to undefined]
+**relationCreatedAt** | **number** | Creation time of the exact relation used to load this preview, in epoch milliseconds. | [optional] [default to undefined]
 **edgeProperties** | **{ [key: string]: any | null; }** | Values stored on the relation edge for properties declared on the relation schema. Only present when the preview was loaded through such a relation. | [optional] [default to undefined]
+**relationEdges** | **{ [key: string]: { [key: string]: any | null; }; }** | Actual links by relation name for an unfiltered related-record list. Empty maps are links without values. | [optional] [default to undefined]
+**relationPrimaries** | **{ [key: string]: boolean; }** | Primary flag for each confirmed link, keyed by relation name on an unfiltered related page. | [optional] [default to undefined]
 **grid** | **Array&lt;Array&lt;PreviewItemDTO&gt;&gt;** | Rows of the preview grid | [optional] [default to undefined]
 **previewType** | **string** | Preview type | [optional] [default to undefined]
 **modalExclusions** | **Array&lt;string&gt;** | Schema entries intentionally omitted from the automatic Modal layout | [optional] [default to undefined]
@@ -53,7 +56,10 @@ const instance: PreviewDTO = {
     object,
     recordUuid,
     primary,
+    relationCreatedAt,
     edgeProperties,
+    relationEdges,
+    relationPrimaries,
     grid,
     previewType,
     modalExclusions,

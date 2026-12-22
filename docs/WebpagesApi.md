@@ -12,6 +12,7 @@ All URIs are relative to *https://v2.api.caraer.com*
 |[**createEnvironments**](#createenvironments) | **POST** /api/v2/webpages/environments | Create an environment|
 |[**createOrUpdateTemplateWebpage**](#createorupdatetemplatewebpage) | **POST** /api/v2/webpages/template/{objectName}/{environment} | Create or update template webpage|
 |[**createSignedUrl**](#createsignedurl) | **POST** /api/v2/webpages/{uuid}/protection/signed-url | Generate signed URL for protected webpage|
+|[**createStagingPreview**](#createstagingpreview) | **POST** /api/v2/webpages/{uuid}/protection/staging-preview | Create a one-hour preview link for a staging webpage|
 |[**createWebpage**](#createwebpage) | **POST** /api/v2/webpages/ | Create a new webpage|
 |[**deleteEnvironment**](#deleteenvironment) | **DELETE** /api/v2/webpages/environments/{environment} | Delete an environment|
 |[**getAllSlugs**](#getallslugs) | **GET** /api/v2/webpages/public/getSlugs | Get all public webpage slugs|
@@ -519,6 +520,63 @@ const { status, data } = await apiInstance.createSignedUrl(
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **createStagingPreview**
+> CreateResponseSignedUrlResultDTO createStagingPreview()
+
+
+### Example
+
+```typescript
+import {
+    WebpagesApi,
+    Configuration
+} from '@caraer/client';
+
+const configuration = new Configuration();
+const apiInstance = new WebpagesApi(configuration);
+
+let uuid: string; // (default to undefined)
+let environment: string; // (default to undefined)
+
+const { status, data } = await apiInstance.createStagingPreview(
+    uuid,
+    environment
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **uuid** | [**string**] |  | defaults to undefined|
+| **environment** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**CreateResponseSignedUrlResultDTO**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
+|**401** | Authentication is required or the token is invalid. |  -  |
+|**403** | The caller is missing a required role or scope. |  -  |
+|**404** | The requested resource was not found. |  -  |
+|**500** | An internal server error occurred. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **createWebpage**
 > CreateResponse createWebpage(webpageDTO)
 
@@ -823,11 +881,19 @@ const apiInstance = new WebpagesApi(configuration);
 let xCaraerSubdomain: string; // (default to undefined)
 let xCaraerEnvironment: string; // (optional) (default to 'production')
 let xCaraerPrimaryEnvironment: string; // (optional) (default to 'production')
+let authorization: string; // (optional) (default to undefined)
+let pageUuid: string; // (optional) (default to undefined)
+let access: string; // (optional) (default to undefined)
+let token: string; // (optional) (default to undefined)
 
 const { status, data } = await apiInstance.getMenus(
     xCaraerSubdomain,
     xCaraerEnvironment,
-    xCaraerPrimaryEnvironment
+    xCaraerPrimaryEnvironment,
+    authorization,
+    pageUuid,
+    access,
+    token
 );
 ```
 
@@ -838,6 +904,10 @@ const { status, data } = await apiInstance.getMenus(
 | **xCaraerSubdomain** | [**string**] |  | defaults to undefined|
 | **xCaraerEnvironment** | [**string**] |  | (optional) defaults to 'production'|
 | **xCaraerPrimaryEnvironment** | [**string**] |  | (optional) defaults to 'production'|
+| **authorization** | [**string**] |  | (optional) defaults to undefined|
+| **pageUuid** | [**string**] |  | (optional) defaults to undefined|
+| **access** | [**string**] |  | (optional) defaults to undefined|
+| **token** | [**string**] |  | (optional) defaults to undefined|
 
 
 ### Return type

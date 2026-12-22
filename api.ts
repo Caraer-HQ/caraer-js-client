@@ -341,7 +341,7 @@ export interface AppBarDTO {
     'capability'?: string;
     'capabilityFunction'?: string;
     /**
-     * Bar location: RECORD_PREVIEW, RECORD_OVERVIEW, RECORD_DETAIL, TOOL_BAR, TRAIT_BAR, RECORD_TRAIT
+     * Bar location: RECORD_PREVIEW, RECORD_DETAIL_PREVIEW, RECORD_OVERVIEW, RECORD_DETAIL, TOOL_BAR, TRAIT_BAR, RECORD_TRAIT
      */
     'location'?: AppBarDTOLocationEnum;
     /**
@@ -385,6 +385,7 @@ export const AppBarDTONavigationPlacementEnum = {
 export type AppBarDTONavigationPlacementEnum = typeof AppBarDTONavigationPlacementEnum[keyof typeof AppBarDTONavigationPlacementEnum];
 export const AppBarDTOLocationEnum = {
     RecordPreview: 'RECORD_PREVIEW',
+    RecordDetailPreview: 'RECORD_DETAIL_PREVIEW',
     RecordOverview: 'RECORD_OVERVIEW',
     RecordDetail: 'RECORD_DETAIL',
     ToolBar: 'TOOL_BAR',
@@ -1143,8 +1144,8 @@ export interface AppSettingFieldSchema {
     'clearValue'?: boolean;
     'mappingValue'?: AppSettingFieldMappingStructure;
     'valueScope'?: string;
-    'settingsGroup'?: boolean;
     'action'?: boolean;
+    'settingsGroup'?: boolean;
     'filterPropertyTypes'?: Array<string>;
     'filterPropertyFormats'?: Array<string>;
 }
@@ -1594,6 +1595,7 @@ export interface CaraerObjectDTO {
      * List of trait names associated with this object
      */
     'traits'?: Array<string>;
+    'taskStatusProperty'?: string;
     /**
      * List of view configurations for displaying this object
      */
@@ -1973,6 +1975,13 @@ export interface ConflictingRecord {
 }
 export interface ConnectionState {
     'connected'?: boolean;
+}
+export interface Contribution {
+    'input'?: string;
+    'uuid'?: string;
+    'included'?: boolean;
+    'value'?: number;
+    'date'?: boolean;
 }
 export interface CopyPropertiesToObjectRequest {
     'propertyUuids'?: Array<string>;
@@ -2387,6 +2396,19 @@ export interface CreateResponseFeedDTO {
 export interface CreateResponseMapStringString {
     'message'?: string;
     'data'?: { [key: string]: any; };
+}
+/**
+ * Response for a successful resource creation operation.
+ */
+export interface CreateResponsePropertyDTO {
+    /**
+     * A message detailing the result of the operation.
+     */
+    'message'?: string;
+    /**
+     * The data payload of the response, if any.
+     */
+    'data'?: PropertyDTO;
 }
 /**
  * Response for a successful resource creation operation.
@@ -3072,6 +3094,27 @@ export interface DigitalIdentityDTO {
      */
     'darkDestructiveColor'?: string;
 }
+export interface DirectionChange {
+    'objectUuid'?: string;
+    'expected'?: DirectionChangeExpectedEnum;
+    'direction'?: DirectionChangeDirectionEnum;
+}
+
+export const DirectionChangeExpectedEnum = {
+    Incoming: 'incoming',
+    Outgoing: 'outgoing',
+    Absent: 'absent',
+} as const;
+
+export type DirectionChangeExpectedEnum = typeof DirectionChangeExpectedEnum[keyof typeof DirectionChangeExpectedEnum];
+export const DirectionChangeDirectionEnum = {
+    Incoming: 'incoming',
+    Outgoing: 'outgoing',
+    Absent: 'absent',
+} as const;
+
+export type DirectionChangeDirectionEnum = typeof DirectionChangeDirectionEnum[keyof typeof DirectionChangeDirectionEnum];
+
 export interface Download {
     'url'?: string;
     'integrity'?: string;
@@ -3207,7 +3250,6 @@ export interface EventRsvpRequest {
      * Series scope for recurring events. Defaults to this.
      */
     'scope'?: EventRsvpRequestScopeEnum;
-    'invitationToken'?: string;
 }
 
 export const EventRsvpRequestPartstatEnum = {
@@ -3687,6 +3729,8 @@ export interface FormWithAiPromptDTO {
      * AI prompt to be used for the form
      */
     'aiPrompt'?: string;
+}
+export interface Formula extends PropertyFormat {
 }
 export interface GraphPathEvidence {
     'path'?: Array<{ [key: string]: any | null; }>;
@@ -5282,9 +5326,21 @@ export interface PreviewDTO {
      */
     'primary'?: boolean;
     /**
+     * Creation time of the exact relation used to load this preview, in epoch milliseconds.
+     */
+    'relationCreatedAt'?: number;
+    /**
      * Values stored on the relation edge for properties declared on the relation schema. Only present when the preview was loaded through such a relation.
      */
     'edgeProperties'?: { [key: string]: any | null; };
+    /**
+     * Actual links by relation name for an unfiltered related-record list. Empty maps are links without values.
+     */
+    'relationEdges'?: { [key: string]: { [key: string]: any | null; }; };
+    /**
+     * Primary flag for each confirmed link, keyed by relation name on an unfiltered related page.
+     */
+    'relationPrimaries'?: { [key: string]: boolean; };
     /**
      * Rows of the preview grid
      */
@@ -5502,6 +5558,16 @@ export interface PreviewItemSettingsDTO {
      * Related record preview identifier. V2 defaults to pill.
      */
     'relatedPreview'?: string;
+    'relationFields'?: { [key: string]: Array<string>; };
+    'relationSelection'?: { [key: string]: Array<string>; };
+    /**
+     * Read-only value of one property on a linked record edge.
+     */
+    'relationProperty'?: RelationBinding;
+    /**
+     * One linked record label and a count of other records.
+     */
+    'relatedRecord'?: RelationBinding;
     /**
      * Layout for related records. Defaults to list.
      */
@@ -5729,6 +5795,10 @@ export interface Prompt {
     'recordUuid'?: string;
     'timezone'?: string;
 }
+export interface PropertyChanges {
+    'add'?: Array<string>;
+    'remove'?: Array<string>;
+}
 /**
  * Data transfer object representing a property with its configuration and metadata
  */
@@ -5864,7 +5934,7 @@ export interface PropertyDTO {
  * @type PropertyDTOFormat
  * Format configuration for the property\'s display and validation
  */
-export type PropertyDTOFormat = Currency | CurrencyRange | DateRange | Duration | Email | LinkedProperty | Location | ModelDate | ModelFile | MultiFile | MultiLine | MultiSelect | Number | NumberRange | Phone | Progress | SingleCheckbox | SingleLine | SingleSelect | Structure | Tag | Url;
+export type PropertyDTOFormat = Currency | CurrencyRange | DateRange | Duration | Email | Formula | LinkedProperty | Location | ModelDate | ModelFile | MultiFile | MultiLine | MultiSelect | Number | NumberRange | Phone | Progress | SingleCheckbox | SingleLine | SingleSelect | Structure | Tag | Url;
 
 export interface PropertyFormat {
     'label'?: string;
@@ -6023,6 +6093,29 @@ export type ReceiptStatusEnum = typeof ReceiptStatusEnum[keyof typeof ReceiptSta
 export interface ReceiptEnvelope {
     'data'?: Receipt;
 }
+export interface RecordCreateResponse {
+    /**
+     * A message detailing the result of the operation.
+     */
+    'message'?: string;
+    /**
+     * The data payload of the response, if any.
+     */
+    'data'?: any;
+    /**
+     * Automatic page operation failed after record creation. Do not retry record creation.
+     */
+    'pageGenerationWarning'?: RecordCreateResponsePageGenerationWarningEnum;
+}
+
+export const RecordCreateResponsePageGenerationWarningEnum = {
+    GenerationFailed: 'GENERATION_FAILED',
+    PublicationFailed: 'PUBLICATION_FAILED',
+    PublicationMissingSlug: 'PUBLICATION_MISSING_SLUG',
+} as const;
+
+export type RecordCreateResponsePageGenerationWarningEnum = typeof RecordCreateResponsePageGenerationWarningEnum[keyof typeof RecordCreateResponsePageGenerationWarningEnum];
+
 /**
  * Data Transfer Object for representing a record with dynamic properties.
  */
@@ -6234,6 +6327,15 @@ export interface RelatedTarget {
     'relationUuid'?: string;
     'preview'?: string;
 }
+export interface RelationBinding {
+    'relationUuid'?: string;
+    'objectUuid'?: string;
+    'propertyUuid'?: string;
+    'preferPrimary'?: boolean;
+    'sortProperty'?: string;
+    'sortDirection'?: string;
+    'sortOnRelation'?: boolean;
+}
 export interface RelationCapabilities {
     'unlinkMatch'?: string;
     'primaryReset'?: string;
@@ -6307,6 +6409,13 @@ export interface RelationCapabilityRequest {
     'sourceUuid'?: string;
     'pairs'?: Array<RelationCapabilityPair>;
 }
+export interface RelationColumn {
+    'property'?: string;
+    'width'?: number;
+    'relation'?: string;
+    'calculationFunction'?: string;
+    'calculationResult'?: any;
+}
 /**
  * Data transfer object representing a relation between Caraer objects
  */
@@ -6315,6 +6424,11 @@ export interface RelationDTO {
      * Filter direction by related object name, relative to the related object
      */
     'recordLinkDirections'?: { [key: string]: string; };
+    'directionChanges'?: Array<DirectionChange>;
+    /**
+     * Ordered fields stored on each link, independent of either record.
+     */
+    'edgePropertyDefinitions'?: Array<PropertyDTO>;
     /**
      * Explicitly show this system relation in record details for its connected objects
      */
@@ -6394,6 +6508,12 @@ export interface RelationPillSort {
      * Property of the related object used to order its pills.
      */
     'property'?: string;
+    /**
+     * Relation owning the sort field when the column includes all relations.
+     */
+    'relation'?: string;
+    'edgeProperty'?: boolean;
+    'preferPrimary'?: boolean;
     'direction'?: RelationPillSortDirectionEnum;
 }
 
@@ -6502,6 +6622,12 @@ export interface RestoreResponseViewDTO {
 }
 export interface RestoreResult {
     'restoredFields'?: number;
+}
+export interface Result {
+    'value'?: number;
+    'warning'?: string;
+    'totals'?: { [key: string]: number; };
+    'lines'?: Array<Contribution>;
 }
 export interface Results {
     'pages'?: Array<Target>;
@@ -6924,6 +7050,14 @@ export interface ShowItem {
      * Ordering of related-record pills within this column; does not sort the result rows.
      */
     'relationSort'?: RelationPillSort;
+    /**
+     * Ordered edge properties. Each property on an All column must name its relation.
+     */
+    'relationProperties'?: Array<RelationColumn>;
+    /**
+     * Render one full row per visible link on this column, preserving parent pagination.
+     */
+    'relationRows'?: boolean;
     /**
      * The name of the object to which this pagination item belongs.
      */
@@ -7469,11 +7603,17 @@ export interface ShowResponseListMapStringObject {
     'data'?: Array<{ [key: string]: any | null; }>;
 }
 /**
- * Success response (ShowResponseListPropertyDTO).
+ * Represents the response for viewing or showing a specific resource.
  */
 export interface ShowResponseListPropertyDTO {
+    /**
+     * A message detailing the result of the operation.
+     */
     'message'?: string;
-    'data'?: Array<object>;
+    /**
+     * The data payload of the response, if any.
+     */
+    'data'?: Array<PropertyDTO>;
 }
 /**
  * Represents the response for viewing or showing a specific resource.
@@ -7774,6 +7914,19 @@ export interface ShowResponseRestoreResult {
 /**
  * Represents the response for viewing or showing a specific resource.
  */
+export interface ShowResponseResult {
+    /**
+     * A message detailing the result of the operation.
+     */
+    'message'?: string;
+    /**
+     * The data payload of the response, if any.
+     */
+    'data'?: Result;
+}
+/**
+ * Represents the response for viewing or showing a specific resource.
+ */
 export interface ShowResponseResults {
     /**
      * A message detailing the result of the operation.
@@ -8019,6 +8172,7 @@ export interface ShowResponseWebsiteStatus {
  * Generated signed URL for a protected webpage
  */
 export interface SignedUrlResultDTO {
+    'pageUrl'?: string;
     'grantUuid'?: string;
     'token'?: string;
     'expiresAt'?: number;
@@ -8188,12 +8342,21 @@ export interface SortItem {
      * The name of the property within the object.
      */
     'property'?: string;
+    'relationAggregate'?: SortItemRelationAggregateEnum;
     /**
      * The direction for sorting. Can be ASC (ascending) or DESC (descending).
      */
     'direction'?: SortItemDirectionEnum;
 }
 
+export const SortItemRelationAggregateEnum = {
+    Min: 'MIN',
+    Max: 'MAX',
+    Avg: 'AVG',
+    Sum: 'SUM',
+} as const;
+
+export type SortItemRelationAggregateEnum = typeof SortItemRelationAggregateEnum[keyof typeof SortItemRelationAggregateEnum];
 export const SortItemDirectionEnum = {
     Asc: 'ASC',
     Desc: 'DESC',
@@ -8966,6 +9129,19 @@ export interface SuccessResponseMapStringObject {
 /**
  * Represents a standard successful response with a message and optional data.
  */
+export interface SuccessResponseMapStringString {
+    /**
+     * A message detailing the result of the operation.
+     */
+    'message'?: string;
+    /**
+     * The data payload of the response, if any.
+     */
+    'data'?: { [key: string]: string; };
+}
+/**
+ * Represents a standard successful response with a message and optional data.
+ */
 export interface SuccessResponseNavigationDTO {
     /**
      * A message detailing the result of the operation.
@@ -9364,6 +9540,7 @@ export interface Tile {
     'preview'?: string;
     'widget'?: AnalyticsWidgetConfig;
     'recordModule'?: CmsPreviewConfiguration;
+    'relationSelection'?: { [key: string]: Array<string>; };
 }
 export interface Timeline {
     'from'?: number;
@@ -9467,6 +9644,19 @@ export interface UpdateResponseObject {
      * The data payload of the response, if any.
      */
     'data'?: any;
+}
+/**
+ * Represents the response returned after a successful update operation.
+ */
+export interface UpdateResponsePropertyDTO {
+    /**
+     * A message detailing the result of the operation.
+     */
+    'message'?: string;
+    /**
+     * The data payload of the response, if any.
+     */
+    'data'?: PropertyDTO;
 }
 /**
  * Represents the response returned after a successful update operation.
@@ -10859,6 +11049,7 @@ export class AppBarsApi extends BaseAPI {
 
 export const ListAppBarsLocationEnum = {
     RecordPreview: 'RECORD_PREVIEW',
+    RecordDetailPreview: 'RECORD_DETAIL_PREVIEW',
     RecordOverview: 'RECORD_OVERVIEW',
     RecordDetail: 'RECORD_DETAIL',
     ToolBar: 'TOOL_BAR',
@@ -27524,6 +27715,44 @@ export const ObjectsApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
+         * 
+         * @summary Enable subtasks and progress on a Task object
+         * @param {string} objectUuid 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        enableSubtasks: async (objectUuid: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'objectUuid' is not null or undefined
+            assertParamExists('enableSubtasks', 'objectUuid', objectUuid)
+            const localVarPath = `/api/v2/objects/{objectUuid}/subtasks`
+                .replace('{objectUuid}', encodeURIComponent(String(objectUuid)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = '*/*,application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Returns all company users, teams, and installed apps that can receive record access on an object.
          * @summary List access grant candidates
          * @param {*} [options] Override http request option.
@@ -28153,6 +28382,19 @@ export const ObjectsApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * 
+         * @summary Enable subtasks and progress on a Task object
+         * @param {string} objectUuid 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async enableSubtasks(objectUuid: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SuccessResponseMapStringString>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.enableSubtasks(objectUuid, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ObjectsApi.enableSubtasks']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Returns all company users, teams, and installed apps that can receive record access on an object.
          * @summary List access grant candidates
          * @param {*} [options] Override http request option.
@@ -28373,6 +28615,16 @@ export const ObjectsApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.deleteObject(uuid, options).then((request) => request(axios, basePath));
         },
         /**
+         * 
+         * @summary Enable subtasks and progress on a Task object
+         * @param {string} objectUuid 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        enableSubtasks(objectUuid: string, options?: RawAxiosRequestConfig): AxiosPromise<SuccessResponseMapStringString> {
+            return localVarFp.enableSubtasks(objectUuid, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Returns all company users, teams, and installed apps that can receive record access on an object.
          * @summary List access grant candidates
          * @param {*} [options] Override http request option.
@@ -28551,6 +28803,17 @@ export class ObjectsApi extends BaseAPI {
      */
     public deleteObject(uuid: string, options?: RawAxiosRequestConfig) {
         return ObjectsApiFp(this.configuration).deleteObject(uuid, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Enable subtasks and progress on a Task object
+     * @param {string} objectUuid 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public enableSubtasks(objectUuid: string, options?: RawAxiosRequestConfig) {
+        return ObjectsApiFp(this.configuration).enableSubtasks(objectUuid, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -30844,6 +31107,53 @@ export const RecordsApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
+         * 
+         * @summary Evaluate an unsaved formula against one visible record
+         * @param {string} objectName 
+         * @param {string} uuid 
+         * @param {{ [key: string]: any | null; }} requestBody 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        formulaPreview: async (objectName: string, uuid: string, requestBody: { [key: string]: any | null; }, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'objectName' is not null or undefined
+            assertParamExists('formulaPreview', 'objectName', objectName)
+            // verify required parameter 'uuid' is not null or undefined
+            assertParamExists('formulaPreview', 'uuid', uuid)
+            // verify required parameter 'requestBody' is not null or undefined
+            assertParamExists('formulaPreview', 'requestBody', requestBody)
+            const localVarPath = `/api/v2/records/{objectName}/{uuid}/formula-preview`
+                .replace('{objectName}', encodeURIComponent(String(objectName)))
+                .replace('{uuid}', encodeURIComponent(String(uuid)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = '*/*,application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(requestBody, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Retrieves a paginated list of records. If a preview type is specified in the request, returns records formatted for preview; otherwise, returns full record details.
          * @summary Fetch paginated records
          * @param {RecordPaginationRequest} recordPaginationRequest Pagination request for records
@@ -30959,11 +31269,12 @@ export const RecordsApiAxiosParamCreator = function (configuration?: Configurati
          * @param {string} [relatedRecordUuid] UUID of a record used for relation-aware filtering. If supplied and the request body contains a filter, that filter will be smartened based on this related record. If no filter is supplied, a default filter will be applied that returns all records related in any way (any relation) to this record.
          * @param {string} [fields] Comma-separated WebpageDTO fields to return (for example: uuid,title). When omitted, the full WebpageDTO is returned.
          * @param {boolean} [publishedOnly] When true, only returns pages published in the selected environment.
+         * @param {boolean} [fallbackToDraftTitle] Display and search the readable draft title for untitled pages in the editor overview.
          * @param {boolean} [excludeTemplateRelated] When true, excludes pages whose options mark them as related to a template.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        indexPage: async (recordPaginationRequest: RecordPaginationRequest, environment?: string, relatedRecordUuid?: string, fields?: string, publishedOnly?: boolean, excludeTemplateRelated?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        indexPage: async (recordPaginationRequest: RecordPaginationRequest, environment?: string, relatedRecordUuid?: string, fields?: string, publishedOnly?: boolean, fallbackToDraftTitle?: boolean, excludeTemplateRelated?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'recordPaginationRequest' is not null or undefined
             assertParamExists('indexPage', 'recordPaginationRequest', recordPaginationRequest)
             const localVarPath = `/api/v2/records/index/page`;
@@ -30996,6 +31307,10 @@ export const RecordsApiAxiosParamCreator = function (configuration?: Configurati
 
             if (publishedOnly !== undefined) {
                 localVarQueryParameter['publishedOnly'] = publishedOnly;
+            }
+
+            if (fallbackToDraftTitle !== undefined) {
+                localVarQueryParameter['fallbackToDraftTitle'] = fallbackToDraftTitle;
             }
 
             if (excludeTemplateRelated !== undefined) {
@@ -31747,7 +32062,7 @@ export const RecordsApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
-         * Patches values stored on an existing relation edge. Only keys present in edgeProperties are written; a null value clears a key.
+         * Patches values stored on an existing relation edge. Only keys present in edgeProperties are written. A null value clears a key. Send primary alone to change the primary flag on an existing link.
          * @summary Update relation edge properties
          * @param {string} fromUuid 
          * @param {string} relationName 
@@ -31926,7 +32241,7 @@ export const RecordsApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async create(objectName: string, recordDTO: RecordDTO, parse?: CreateParseEnum, ignoreErrors?: boolean, recordReturnFormat?: CreateRecordReturnFormatEnum, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CreateResponse>> {
+        async create(objectName: string, recordDTO: RecordDTO, parse?: CreateParseEnum, ignoreErrors?: boolean, recordReturnFormat?: CreateRecordReturnFormatEnum, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<RecordCreateResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.create(objectName, recordDTO, parse, ignoreErrors, recordReturnFormat, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['RecordsApi.create']?.[localVarOperationServerIndex]?.url;
@@ -32013,6 +32328,21 @@ export const RecordsApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * 
+         * @summary Evaluate an unsaved formula against one visible record
+         * @param {string} objectName 
+         * @param {string} uuid 
+         * @param {{ [key: string]: any | null; }} requestBody 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async formulaPreview(objectName: string, uuid: string, requestBody: { [key: string]: any | null; }, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ShowResponseResult>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.formulaPreview(objectName, uuid, requestBody, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['RecordsApi.formulaPreview']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Retrieves a paginated list of records. If a preview type is specified in the request, returns records formatted for preview; otherwise, returns full record details.
          * @summary Fetch paginated records
          * @param {RecordPaginationRequest} recordPaginationRequest Pagination request for records
@@ -32052,12 +32382,13 @@ export const RecordsApiFp = function(configuration?: Configuration) {
          * @param {string} [relatedRecordUuid] UUID of a record used for relation-aware filtering. If supplied and the request body contains a filter, that filter will be smartened based on this related record. If no filter is supplied, a default filter will be applied that returns all records related in any way (any relation) to this record.
          * @param {string} [fields] Comma-separated WebpageDTO fields to return (for example: uuid,title). When omitted, the full WebpageDTO is returned.
          * @param {boolean} [publishedOnly] When true, only returns pages published in the selected environment.
+         * @param {boolean} [fallbackToDraftTitle] Display and search the readable draft title for untitled pages in the editor overview.
          * @param {boolean} [excludeTemplateRelated] When true, excludes pages whose options mark them as related to a template.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async indexPage(recordPaginationRequest: RecordPaginationRequest, environment?: string, relatedRecordUuid?: string, fields?: string, publishedOnly?: boolean, excludeTemplateRelated?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PaginationResponseObject>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.indexPage(recordPaginationRequest, environment, relatedRecordUuid, fields, publishedOnly, excludeTemplateRelated, options);
+        async indexPage(recordPaginationRequest: RecordPaginationRequest, environment?: string, relatedRecordUuid?: string, fields?: string, publishedOnly?: boolean, fallbackToDraftTitle?: boolean, excludeTemplateRelated?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PaginationResponseObject>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.indexPage(recordPaginationRequest, environment, relatedRecordUuid, fields, publishedOnly, fallbackToDraftTitle, excludeTemplateRelated, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['RecordsApi.indexPage']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -32285,7 +32616,7 @@ export const RecordsApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Patches values stored on an existing relation edge. Only keys present in edgeProperties are written; a null value clears a key.
+         * Patches values stored on an existing relation edge. Only keys present in edgeProperties are written. A null value clears a key. Send primary alone to change the primary flag on an existing link.
          * @summary Update relation edge properties
          * @param {string} fromUuid 
          * @param {string} relationName 
@@ -32405,7 +32736,7 @@ export const RecordsApiFactory = function (configuration?: Configuration, basePa
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        create(objectName: string, recordDTO: RecordDTO, parse?: CreateParseEnum, ignoreErrors?: boolean, recordReturnFormat?: CreateRecordReturnFormatEnum, options?: RawAxiosRequestConfig): AxiosPromise<CreateResponse> {
+        create(objectName: string, recordDTO: RecordDTO, parse?: CreateParseEnum, ignoreErrors?: boolean, recordReturnFormat?: CreateRecordReturnFormatEnum, options?: RawAxiosRequestConfig): AxiosPromise<RecordCreateResponse> {
             return localVarFp.create(objectName, recordDTO, parse, ignoreErrors, recordReturnFormat, options).then((request) => request(axios, basePath));
         },
         /**
@@ -32474,6 +32805,18 @@ export const RecordsApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.extend(uuid, extendRecordRequest, recordReturnFormat, parse, options).then((request) => request(axios, basePath));
         },
         /**
+         * 
+         * @summary Evaluate an unsaved formula against one visible record
+         * @param {string} objectName 
+         * @param {string} uuid 
+         * @param {{ [key: string]: any | null; }} requestBody 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        formulaPreview(objectName: string, uuid: string, requestBody: { [key: string]: any | null; }, options?: RawAxiosRequestConfig): AxiosPromise<ShowResponseResult> {
+            return localVarFp.formulaPreview(objectName, uuid, requestBody, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Retrieves a paginated list of records. If a preview type is specified in the request, returns records formatted for preview; otherwise, returns full record details.
          * @summary Fetch paginated records
          * @param {RecordPaginationRequest} recordPaginationRequest Pagination request for records
@@ -32507,12 +32850,13 @@ export const RecordsApiFactory = function (configuration?: Configuration, basePa
          * @param {string} [relatedRecordUuid] UUID of a record used for relation-aware filtering. If supplied and the request body contains a filter, that filter will be smartened based on this related record. If no filter is supplied, a default filter will be applied that returns all records related in any way (any relation) to this record.
          * @param {string} [fields] Comma-separated WebpageDTO fields to return (for example: uuid,title). When omitted, the full WebpageDTO is returned.
          * @param {boolean} [publishedOnly] When true, only returns pages published in the selected environment.
+         * @param {boolean} [fallbackToDraftTitle] Display and search the readable draft title for untitled pages in the editor overview.
          * @param {boolean} [excludeTemplateRelated] When true, excludes pages whose options mark them as related to a template.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        indexPage(recordPaginationRequest: RecordPaginationRequest, environment?: string, relatedRecordUuid?: string, fields?: string, publishedOnly?: boolean, excludeTemplateRelated?: boolean, options?: RawAxiosRequestConfig): AxiosPromise<PaginationResponseObject> {
-            return localVarFp.indexPage(recordPaginationRequest, environment, relatedRecordUuid, fields, publishedOnly, excludeTemplateRelated, options).then((request) => request(axios, basePath));
+        indexPage(recordPaginationRequest: RecordPaginationRequest, environment?: string, relatedRecordUuid?: string, fields?: string, publishedOnly?: boolean, fallbackToDraftTitle?: boolean, excludeTemplateRelated?: boolean, options?: RawAxiosRequestConfig): AxiosPromise<PaginationResponseObject> {
+            return localVarFp.indexPage(recordPaginationRequest, environment, relatedRecordUuid, fields, publishedOnly, fallbackToDraftTitle, excludeTemplateRelated, options).then((request) => request(axios, basePath));
         },
         /**
          * Retrieves records formatted for table display. Returns a PaginationResponse containing records formatted for table view.
@@ -32695,7 +33039,7 @@ export const RecordsApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.updateByUuid(uuid, recordDTO, object, parse, ignoreErrors, recordReturnFormat, options).then((request) => request(axios, basePath));
         },
         /**
-         * Patches values stored on an existing relation edge. Only keys present in edgeProperties are written; a null value clears a key.
+         * Patches values stored on an existing relation edge. Only keys present in edgeProperties are written. A null value clears a key. Send primary alone to change the primary flag on an existing link.
          * @summary Update relation edge properties
          * @param {string} fromUuid 
          * @param {string} relationName 
@@ -32893,6 +33237,19 @@ export class RecordsApi extends BaseAPI {
     }
 
     /**
+     * 
+     * @summary Evaluate an unsaved formula against one visible record
+     * @param {string} objectName 
+     * @param {string} uuid 
+     * @param {{ [key: string]: any | null; }} requestBody 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public formulaPreview(objectName: string, uuid: string, requestBody: { [key: string]: any | null; }, options?: RawAxiosRequestConfig) {
+        return RecordsApiFp(this.configuration).formulaPreview(objectName, uuid, requestBody, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Retrieves a paginated list of records. If a preview type is specified in the request, returns records formatted for preview; otherwise, returns full record details.
      * @summary Fetch paginated records
      * @param {RecordPaginationRequest} recordPaginationRequest Pagination request for records
@@ -32928,12 +33285,13 @@ export class RecordsApi extends BaseAPI {
      * @param {string} [relatedRecordUuid] UUID of a record used for relation-aware filtering. If supplied and the request body contains a filter, that filter will be smartened based on this related record. If no filter is supplied, a default filter will be applied that returns all records related in any way (any relation) to this record.
      * @param {string} [fields] Comma-separated WebpageDTO fields to return (for example: uuid,title). When omitted, the full WebpageDTO is returned.
      * @param {boolean} [publishedOnly] When true, only returns pages published in the selected environment.
+     * @param {boolean} [fallbackToDraftTitle] Display and search the readable draft title for untitled pages in the editor overview.
      * @param {boolean} [excludeTemplateRelated] When true, excludes pages whose options mark them as related to a template.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public indexPage(recordPaginationRequest: RecordPaginationRequest, environment?: string, relatedRecordUuid?: string, fields?: string, publishedOnly?: boolean, excludeTemplateRelated?: boolean, options?: RawAxiosRequestConfig) {
-        return RecordsApiFp(this.configuration).indexPage(recordPaginationRequest, environment, relatedRecordUuid, fields, publishedOnly, excludeTemplateRelated, options).then((request) => request(this.axios, this.basePath));
+    public indexPage(recordPaginationRequest: RecordPaginationRequest, environment?: string, relatedRecordUuid?: string, fields?: string, publishedOnly?: boolean, fallbackToDraftTitle?: boolean, excludeTemplateRelated?: boolean, options?: RawAxiosRequestConfig) {
+        return RecordsApiFp(this.configuration).indexPage(recordPaginationRequest, environment, relatedRecordUuid, fields, publishedOnly, fallbackToDraftTitle, excludeTemplateRelated, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -33131,7 +33489,7 @@ export class RecordsApi extends BaseAPI {
     }
 
     /**
-     * Patches values stored on an existing relation edge. Only keys present in edgeProperties are written; a null value clears a key.
+     * Patches values stored on an existing relation edge. Only keys present in edgeProperties are written. A null value clears a key. Send primary alone to change the primary flag on an existing link.
      * @summary Update relation edge properties
      * @param {string} fromUuid 
      * @param {string} relationName 
@@ -33327,6 +33685,130 @@ export const RelationsApiAxiosParamCreator = function (configuration?: Configura
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary List available workspace properties for this relation
+         * @param {string} relationUuid 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        availableFields: async (relationUuid: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'relationUuid' is not null or undefined
+            assertParamExists('availableFields', 'relationUuid', relationUuid)
+            const localVarPath = `/api/v2/relations/{relationUuid}/properties/available`
+                .replace('{relationUuid}', encodeURIComponent(String(relationUuid)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = '*/*,application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Changes apply to all links of this relation. Detaching keeps stored values.
+         * @summary Attach or detach existing property definitions on a relation
+         * @param {string} relationUuid 
+         * @param {PropertyChanges} propertyChanges 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        changeProperties: async (relationUuid: string, propertyChanges: PropertyChanges, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'relationUuid' is not null or undefined
+            assertParamExists('changeProperties', 'relationUuid', relationUuid)
+            // verify required parameter 'propertyChanges' is not null or undefined
+            assertParamExists('changeProperties', 'propertyChanges', propertyChanges)
+            const localVarPath = `/api/v2/relations/{relationUuid}/properties`
+                .replace('{relationUuid}', encodeURIComponent(String(relationUuid)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PATCH', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = '*/*,application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(propertyChanges, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Create a property and attach it to this relation
+         * @param {string} relationUuid 
+         * @param {SavePropertyDTO} savePropertyDTO 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        createField: async (relationUuid: string, savePropertyDTO: SavePropertyDTO, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'relationUuid' is not null or undefined
+            assertParamExists('createField', 'relationUuid', relationUuid)
+            // verify required parameter 'savePropertyDTO' is not null or undefined
+            assertParamExists('createField', 'savePropertyDTO', savePropertyDTO)
+            const localVarPath = `/api/v2/relations/{relationUuid}/properties`
+                .replace('{relationUuid}', encodeURIComponent(String(relationUuid)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = '*/*,application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(savePropertyDTO, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -33746,6 +34228,53 @@ export const RelationsApiAxiosParamCreator = function (configuration?: Configura
             };
         },
         /**
+         * 
+         * @summary Update a field definition attached to a relation
+         * @param {string} relationUuid 
+         * @param {string} propertyUuid 
+         * @param {SavePropertyDTO} savePropertyDTO 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        updateField: async (relationUuid: string, propertyUuid: string, savePropertyDTO: SavePropertyDTO, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'relationUuid' is not null or undefined
+            assertParamExists('updateField', 'relationUuid', relationUuid)
+            // verify required parameter 'propertyUuid' is not null or undefined
+            assertParamExists('updateField', 'propertyUuid', propertyUuid)
+            // verify required parameter 'savePropertyDTO' is not null or undefined
+            assertParamExists('updateField', 'savePropertyDTO', savePropertyDTO)
+            const localVarPath = `/api/v2/relations/{relationUuid}/properties/{propertyUuid}`
+                .replace('{relationUuid}', encodeURIComponent(String(relationUuid)))
+                .replace('{propertyUuid}', encodeURIComponent(String(propertyUuid)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = '*/*,application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(savePropertyDTO, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Updates the indices for relations. The request body should contain a mapping of relation UUIDs to their new index values. Returns a SuccessResponse containing the updated relation objects.
          * @summary Update relation indices
          * @param {{ [key: string]: number; }} requestBody Mapping of relation UUIDs to new index values
@@ -33806,6 +34335,47 @@ export const RelationsApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.addConnection(relationUuid, from, to, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['RelationsApi.addConnection']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary List available workspace properties for this relation
+         * @param {string} relationUuid 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async availableFields(relationUuid: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ShowResponseListPropertyDTO>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.availableFields(relationUuid, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['RelationsApi.availableFields']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Changes apply to all links of this relation. Detaching keeps stored values.
+         * @summary Attach or detach existing property definitions on a relation
+         * @param {string} relationUuid 
+         * @param {PropertyChanges} propertyChanges 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async changeProperties(relationUuid: string, propertyChanges: PropertyChanges, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SuccessResponseString>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.changeProperties(relationUuid, propertyChanges, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['RelationsApi.changeProperties']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Create a property and attach it to this relation
+         * @param {string} relationUuid 
+         * @param {SavePropertyDTO} savePropertyDTO 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async createField(relationUuid: string, savePropertyDTO: SavePropertyDTO, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CreateResponsePropertyDTO>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.createField(relationUuid, savePropertyDTO, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['RelationsApi.createField']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -33946,6 +34516,21 @@ export const RelationsApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * 
+         * @summary Update a field definition attached to a relation
+         * @param {string} relationUuid 
+         * @param {string} propertyUuid 
+         * @param {SavePropertyDTO} savePropertyDTO 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async updateField(relationUuid: string, propertyUuid: string, savePropertyDTO: SavePropertyDTO, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<UpdateResponsePropertyDTO>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.updateField(relationUuid, propertyUuid, savePropertyDTO, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['RelationsApi.updateField']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Updates the indices for relations. The request body should contain a mapping of relation UUIDs to their new index values. Returns a SuccessResponse containing the updated relation objects.
          * @summary Update relation indices
          * @param {{ [key: string]: number; }} requestBody Mapping of relation UUIDs to new index values
@@ -33978,6 +34563,38 @@ export const RelationsApiFactory = function (configuration?: Configuration, base
          */
         addConnection(relationUuid: string, from: string, to: string, options?: RawAxiosRequestConfig): AxiosPromise<SuccessResponseString> {
             return localVarFp.addConnection(relationUuid, from, to, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary List available workspace properties for this relation
+         * @param {string} relationUuid 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        availableFields(relationUuid: string, options?: RawAxiosRequestConfig): AxiosPromise<ShowResponseListPropertyDTO> {
+            return localVarFp.availableFields(relationUuid, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Changes apply to all links of this relation. Detaching keeps stored values.
+         * @summary Attach or detach existing property definitions on a relation
+         * @param {string} relationUuid 
+         * @param {PropertyChanges} propertyChanges 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        changeProperties(relationUuid: string, propertyChanges: PropertyChanges, options?: RawAxiosRequestConfig): AxiosPromise<SuccessResponseString> {
+            return localVarFp.changeProperties(relationUuid, propertyChanges, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Create a property and attach it to this relation
+         * @param {string} relationUuid 
+         * @param {SavePropertyDTO} savePropertyDTO 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        createField(relationUuid: string, savePropertyDTO: SavePropertyDTO, options?: RawAxiosRequestConfig): AxiosPromise<CreateResponsePropertyDTO> {
+            return localVarFp.createField(relationUuid, savePropertyDTO, options).then((request) => request(axios, basePath));
         },
         /**
          * Creates a new relation or updates an existing one for the specified object. If a relation with the same name exists, it is updated; otherwise, a new relation is created. Returns an UpdateResponse if updated or a CreateResponse if created.
@@ -34087,6 +34704,18 @@ export const RelationsApiFactory = function (configuration?: Configuration, base
             return localVarFp.restoreRelation(relationUuid, options).then((request) => request(axios, basePath));
         },
         /**
+         * 
+         * @summary Update a field definition attached to a relation
+         * @param {string} relationUuid 
+         * @param {string} propertyUuid 
+         * @param {SavePropertyDTO} savePropertyDTO 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        updateField(relationUuid: string, propertyUuid: string, savePropertyDTO: SavePropertyDTO, options?: RawAxiosRequestConfig): AxiosPromise<UpdateResponsePropertyDTO> {
+            return localVarFp.updateField(relationUuid, propertyUuid, savePropertyDTO, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Updates the indices for relations. The request body should contain a mapping of relation UUIDs to their new index values. Returns a SuccessResponse containing the updated relation objects.
          * @summary Update relation indices
          * @param {{ [key: string]: number; }} requestBody Mapping of relation UUIDs to new index values
@@ -34114,6 +34743,41 @@ export class RelationsApi extends BaseAPI {
      */
     public addConnection(relationUuid: string, from: string, to: string, options?: RawAxiosRequestConfig) {
         return RelationsApiFp(this.configuration).addConnection(relationUuid, from, to, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary List available workspace properties for this relation
+     * @param {string} relationUuid 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public availableFields(relationUuid: string, options?: RawAxiosRequestConfig) {
+        return RelationsApiFp(this.configuration).availableFields(relationUuid, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Changes apply to all links of this relation. Detaching keeps stored values.
+     * @summary Attach or detach existing property definitions on a relation
+     * @param {string} relationUuid 
+     * @param {PropertyChanges} propertyChanges 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public changeProperties(relationUuid: string, propertyChanges: PropertyChanges, options?: RawAxiosRequestConfig) {
+        return RelationsApiFp(this.configuration).changeProperties(relationUuid, propertyChanges, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Create a property and attach it to this relation
+     * @param {string} relationUuid 
+     * @param {SavePropertyDTO} savePropertyDTO 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public createField(relationUuid: string, savePropertyDTO: SavePropertyDTO, options?: RawAxiosRequestConfig) {
+        return RelationsApiFp(this.configuration).createField(relationUuid, savePropertyDTO, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -34231,6 +34895,19 @@ export class RelationsApi extends BaseAPI {
      */
     public restoreRelation(relationUuid: string, options?: RawAxiosRequestConfig) {
         return RelationsApiFp(this.configuration).restoreRelation(relationUuid, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Update a field definition attached to a relation
+     * @param {string} relationUuid 
+     * @param {string} propertyUuid 
+     * @param {SavePropertyDTO} savePropertyDTO 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public updateField(relationUuid: string, propertyUuid: string, savePropertyDTO: SavePropertyDTO, options?: RawAxiosRequestConfig) {
+        return RelationsApiFp(this.configuration).updateField(relationUuid, propertyUuid, savePropertyDTO, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -35613,206 +36290,7 @@ export const TraitsApiAxiosParamCreator = function (configuration?: Configuratio
             };
         },
         /**
-         * Public browser RSVP. Without partstat shows a choice page; with partstat applies after login when the attendee has a user trait. Non-user-trait attendees need no login.
-         * @summary Respond to an event invitation (email link)
-         * @param {string} companyUuid 
-         * @param {string} eventUuid 
-         * @param {string} attendeeUuid 
-         * @param {string} [partstat] 
-         * @param {string} [scope] 
-         * @param {string} [switchAccount] 
-         * @param {string} [token] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        rsvpBrowserGet: async (companyUuid: string, eventUuid: string, attendeeUuid: string, partstat?: string, scope?: string, switchAccount?: string, token?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'companyUuid' is not null or undefined
-            assertParamExists('rsvpBrowserGet', 'companyUuid', companyUuid)
-            // verify required parameter 'eventUuid' is not null or undefined
-            assertParamExists('rsvpBrowserGet', 'eventUuid', eventUuid)
-            // verify required parameter 'attendeeUuid' is not null or undefined
-            assertParamExists('rsvpBrowserGet', 'attendeeUuid', attendeeUuid)
-            const localVarPath = `/api/v2/traits/event/{companyUuid}/{eventUuid}/rsvp/{attendeeUuid}`
-                .replace('{companyUuid}', encodeURIComponent(String(companyUuid)))
-                .replace('{eventUuid}', encodeURIComponent(String(eventUuid)))
-                .replace('{attendeeUuid}', encodeURIComponent(String(attendeeUuid)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication bearerAuth required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
-            if (partstat !== undefined) {
-                localVarQueryParameter['partstat'] = partstat;
-            }
-
-            if (scope !== undefined) {
-                localVarQueryParameter['scope'] = scope;
-            }
-
-            if (switchAccount !== undefined) {
-                localVarQueryParameter['switchAccount'] = switchAccount;
-            }
-
-            if (token !== undefined) {
-                localVarQueryParameter['token'] = token;
-            }
-
-            localVarHeaderParameter['Accept'] = 'text/html,application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * 
-         * @summary Email/password login for RSVP
-         * @param {string} companyUuid 
-         * @param {string} eventUuid 
-         * @param {string} attendeeUuid 
-         * @param {string} email 
-         * @param {string} password 
-         * @param {string} [partstat] 
-         * @param {string} [scope] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        rsvpBrowserLogin: async (companyUuid: string, eventUuid: string, attendeeUuid: string, email: string, password: string, partstat?: string, scope?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'companyUuid' is not null or undefined
-            assertParamExists('rsvpBrowserLogin', 'companyUuid', companyUuid)
-            // verify required parameter 'eventUuid' is not null or undefined
-            assertParamExists('rsvpBrowserLogin', 'eventUuid', eventUuid)
-            // verify required parameter 'attendeeUuid' is not null or undefined
-            assertParamExists('rsvpBrowserLogin', 'attendeeUuid', attendeeUuid)
-            // verify required parameter 'email' is not null or undefined
-            assertParamExists('rsvpBrowserLogin', 'email', email)
-            // verify required parameter 'password' is not null or undefined
-            assertParamExists('rsvpBrowserLogin', 'password', password)
-            const localVarPath = `/api/v2/traits/event/{companyUuid}/{eventUuid}/rsvp/{attendeeUuid}/login`
-                .replace('{companyUuid}', encodeURIComponent(String(companyUuid)))
-                .replace('{eventUuid}', encodeURIComponent(String(eventUuid)))
-                .replace('{attendeeUuid}', encodeURIComponent(String(attendeeUuid)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-            const localVarFormParams = new URLSearchParams();
-
-            // authentication bearerAuth required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
-
-            if (email !== undefined) { 
-                localVarFormParams.set('email', email as any);
-            }
-
-            if (password !== undefined) { 
-                localVarFormParams.set('password', password as any);
-            }
-
-            if (partstat !== undefined) { 
-                localVarFormParams.set('partstat', partstat as any);
-            }
-
-            if (scope !== undefined) { 
-                localVarFormParams.set('scope', scope as any);
-            }
-            localVarHeaderParameter['Content-Type'] = 'application/x-www-form-urlencoded';
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = localVarFormParams.toString();
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * 
-         * @summary Start social login for RSVP
-         * @param {string} companyUuid 
-         * @param {string} eventUuid 
-         * @param {string} attendeeUuid 
-         * @param {string} provider 
-         * @param {string} [partstat] 
-         * @param {string} [scope] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        rsvpBrowserSocial: async (companyUuid: string, eventUuid: string, attendeeUuid: string, provider: string, partstat?: string, scope?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'companyUuid' is not null or undefined
-            assertParamExists('rsvpBrowserSocial', 'companyUuid', companyUuid)
-            // verify required parameter 'eventUuid' is not null or undefined
-            assertParamExists('rsvpBrowserSocial', 'eventUuid', eventUuid)
-            // verify required parameter 'attendeeUuid' is not null or undefined
-            assertParamExists('rsvpBrowserSocial', 'attendeeUuid', attendeeUuid)
-            // verify required parameter 'provider' is not null or undefined
-            assertParamExists('rsvpBrowserSocial', 'provider', provider)
-            const localVarPath = `/api/v2/traits/event/{companyUuid}/{eventUuid}/rsvp/{attendeeUuid}/social/{provider}`
-                .replace('{companyUuid}', encodeURIComponent(String(companyUuid)))
-                .replace('{eventUuid}', encodeURIComponent(String(eventUuid)))
-                .replace('{attendeeUuid}', encodeURIComponent(String(attendeeUuid)))
-                .replace('{provider}', encodeURIComponent(String(provider)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication bearerAuth required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
-            if (partstat !== undefined) {
-                localVarQueryParameter['partstat'] = partstat;
-            }
-
-            if (scope !== undefined) {
-                localVarQueryParameter['scope'] = scope;
-            }
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Patches partstat on the attendees edge. No tools @AccessControl — auth is bearer/session + self-only / partner login rules.
+         * Updates the signed-in attendee\'s response in the selected workspace.
          * @summary Update event RSVP (JSON)
          * @param {string} companyUuid 
          * @param {string} eventUuid 
@@ -35928,63 +36406,7 @@ export const TraitsApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Public browser RSVP. Without partstat shows a choice page; with partstat applies after login when the attendee has a user trait. Non-user-trait attendees need no login.
-         * @summary Respond to an event invitation (email link)
-         * @param {string} companyUuid 
-         * @param {string} eventUuid 
-         * @param {string} attendeeUuid 
-         * @param {string} [partstat] 
-         * @param {string} [scope] 
-         * @param {string} [switchAccount] 
-         * @param {string} [token] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async rsvpBrowserGet(companyUuid: string, eventUuid: string, attendeeUuid: string, partstat?: string, scope?: string, switchAccount?: string, token?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.rsvpBrowserGet(companyUuid, eventUuid, attendeeUuid, partstat, scope, switchAccount, token, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TraitsApi.rsvpBrowserGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * 
-         * @summary Email/password login for RSVP
-         * @param {string} companyUuid 
-         * @param {string} eventUuid 
-         * @param {string} attendeeUuid 
-         * @param {string} email 
-         * @param {string} password 
-         * @param {string} [partstat] 
-         * @param {string} [scope] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async rsvpBrowserLogin(companyUuid: string, eventUuid: string, attendeeUuid: string, email: string, password: string, partstat?: string, scope?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.rsvpBrowserLogin(companyUuid, eventUuid, attendeeUuid, email, password, partstat, scope, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TraitsApi.rsvpBrowserLogin']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * 
-         * @summary Start social login for RSVP
-         * @param {string} companyUuid 
-         * @param {string} eventUuid 
-         * @param {string} attendeeUuid 
-         * @param {string} provider 
-         * @param {string} [partstat] 
-         * @param {string} [scope] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async rsvpBrowserSocial(companyUuid: string, eventUuid: string, attendeeUuid: string, provider: string, partstat?: string, scope?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.rsvpBrowserSocial(companyUuid, eventUuid, attendeeUuid, provider, partstat, scope, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TraitsApi.rsvpBrowserSocial']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * Patches partstat on the attendees edge. No tools @AccessControl — auth is bearer/session + self-only / partner login rules.
+         * Updates the signed-in attendee\'s response in the selected workspace.
          * @summary Update event RSVP (JSON)
          * @param {string} companyUuid 
          * @param {string} eventUuid 
@@ -36053,54 +36475,7 @@ export const TraitsApiFactory = function (configuration?: Configuration, basePat
             return localVarFp.getTraits(objectUuid, options).then((request) => request(axios, basePath));
         },
         /**
-         * Public browser RSVP. Without partstat shows a choice page; with partstat applies after login when the attendee has a user trait. Non-user-trait attendees need no login.
-         * @summary Respond to an event invitation (email link)
-         * @param {string} companyUuid 
-         * @param {string} eventUuid 
-         * @param {string} attendeeUuid 
-         * @param {string} [partstat] 
-         * @param {string} [scope] 
-         * @param {string} [switchAccount] 
-         * @param {string} [token] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        rsvpBrowserGet(companyUuid: string, eventUuid: string, attendeeUuid: string, partstat?: string, scope?: string, switchAccount?: string, token?: string, options?: RawAxiosRequestConfig): AxiosPromise<void> {
-            return localVarFp.rsvpBrowserGet(companyUuid, eventUuid, attendeeUuid, partstat, scope, switchAccount, token, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * 
-         * @summary Email/password login for RSVP
-         * @param {string} companyUuid 
-         * @param {string} eventUuid 
-         * @param {string} attendeeUuid 
-         * @param {string} email 
-         * @param {string} password 
-         * @param {string} [partstat] 
-         * @param {string} [scope] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        rsvpBrowserLogin(companyUuid: string, eventUuid: string, attendeeUuid: string, email: string, password: string, partstat?: string, scope?: string, options?: RawAxiosRequestConfig): AxiosPromise<void> {
-            return localVarFp.rsvpBrowserLogin(companyUuid, eventUuid, attendeeUuid, email, password, partstat, scope, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * 
-         * @summary Start social login for RSVP
-         * @param {string} companyUuid 
-         * @param {string} eventUuid 
-         * @param {string} attendeeUuid 
-         * @param {string} provider 
-         * @param {string} [partstat] 
-         * @param {string} [scope] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        rsvpBrowserSocial(companyUuid: string, eventUuid: string, attendeeUuid: string, provider: string, partstat?: string, scope?: string, options?: RawAxiosRequestConfig): AxiosPromise<void> {
-            return localVarFp.rsvpBrowserSocial(companyUuid, eventUuid, attendeeUuid, provider, partstat, scope, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * Patches partstat on the attendees edge. No tools @AccessControl — auth is bearer/session + self-only / partner login rules.
+         * Updates the signed-in attendee\'s response in the selected workspace.
          * @summary Update event RSVP (JSON)
          * @param {string} companyUuid 
          * @param {string} eventUuid 
@@ -36168,57 +36543,7 @@ export class TraitsApi extends BaseAPI {
     }
 
     /**
-     * Public browser RSVP. Without partstat shows a choice page; with partstat applies after login when the attendee has a user trait. Non-user-trait attendees need no login.
-     * @summary Respond to an event invitation (email link)
-     * @param {string} companyUuid 
-     * @param {string} eventUuid 
-     * @param {string} attendeeUuid 
-     * @param {string} [partstat] 
-     * @param {string} [scope] 
-     * @param {string} [switchAccount] 
-     * @param {string} [token] 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public rsvpBrowserGet(companyUuid: string, eventUuid: string, attendeeUuid: string, partstat?: string, scope?: string, switchAccount?: string, token?: string, options?: RawAxiosRequestConfig) {
-        return TraitsApiFp(this.configuration).rsvpBrowserGet(companyUuid, eventUuid, attendeeUuid, partstat, scope, switchAccount, token, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * 
-     * @summary Email/password login for RSVP
-     * @param {string} companyUuid 
-     * @param {string} eventUuid 
-     * @param {string} attendeeUuid 
-     * @param {string} email 
-     * @param {string} password 
-     * @param {string} [partstat] 
-     * @param {string} [scope] 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public rsvpBrowserLogin(companyUuid: string, eventUuid: string, attendeeUuid: string, email: string, password: string, partstat?: string, scope?: string, options?: RawAxiosRequestConfig) {
-        return TraitsApiFp(this.configuration).rsvpBrowserLogin(companyUuid, eventUuid, attendeeUuid, email, password, partstat, scope, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * 
-     * @summary Start social login for RSVP
-     * @param {string} companyUuid 
-     * @param {string} eventUuid 
-     * @param {string} attendeeUuid 
-     * @param {string} provider 
-     * @param {string} [partstat] 
-     * @param {string} [scope] 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public rsvpBrowserSocial(companyUuid: string, eventUuid: string, attendeeUuid: string, provider: string, partstat?: string, scope?: string, options?: RawAxiosRequestConfig) {
-        return TraitsApiFp(this.configuration).rsvpBrowserSocial(companyUuid, eventUuid, attendeeUuid, provider, partstat, scope, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * Patches partstat on the attendees edge. No tools @AccessControl — auth is bearer/session + self-only / partner login rules.
+     * Updates the signed-in attendee\'s response in the selected workspace.
      * @summary Update event RSVP (JSON)
      * @param {string} companyUuid 
      * @param {string} eventUuid 
@@ -37845,6 +38170,51 @@ export const WebpagesApiAxiosParamCreator = function (configuration?: Configurat
             };
         },
         /**
+         * 
+         * @summary Create a one-hour preview link for a staging webpage
+         * @param {string} uuid 
+         * @param {string} environment 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        createStagingPreview: async (uuid: string, environment: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'uuid' is not null or undefined
+            assertParamExists('createStagingPreview', 'uuid', uuid)
+            // verify required parameter 'environment' is not null or undefined
+            assertParamExists('createStagingPreview', 'environment', environment)
+            const localVarPath = `/api/v2/webpages/{uuid}/protection/staging-preview`
+                .replace('{uuid}', encodeURIComponent(String(uuid)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (environment !== undefined) {
+                localVarQueryParameter['environment'] = environment;
+            }
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Creates a new webpage using the provided webpage details. Returns a CreateResponse containing the newly created webpage as a WebpageDTO. Validation: Webpage fields are validated according to the Webpage validation rules. Required fields and format constraints are enforced.
          * @summary Create a new webpage
          * @param {WebpageDTO} webpageDTO Webpage details
@@ -38062,10 +38432,14 @@ export const WebpagesApiAxiosParamCreator = function (configuration?: Configurat
          * @param {string} xCaraerSubdomain 
          * @param {string} [xCaraerEnvironment] 
          * @param {string} [xCaraerPrimaryEnvironment] 
+         * @param {string} [authorization] 
+         * @param {string} [pageUuid] 
+         * @param {string} [access] 
+         * @param {string} [token] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getMenus: async (xCaraerSubdomain: string, xCaraerEnvironment?: string, xCaraerPrimaryEnvironment?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getMenus: async (xCaraerSubdomain: string, xCaraerEnvironment?: string, xCaraerPrimaryEnvironment?: string, authorization?: string, pageUuid?: string, access?: string, token?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'xCaraerSubdomain' is not null or undefined
             assertParamExists('getMenus', 'xCaraerSubdomain', xCaraerSubdomain)
             const localVarPath = `/api/v2/webpages/public/getMenus`;
@@ -38084,6 +38458,18 @@ export const WebpagesApiAxiosParamCreator = function (configuration?: Configurat
             // http bearer authentication required
             await setBearerAuthToObject(localVarHeaderParameter, configuration)
 
+            if (pageUuid !== undefined) {
+                localVarQueryParameter['pageUuid'] = pageUuid;
+            }
+
+            if (access !== undefined) {
+                localVarQueryParameter['access'] = access;
+            }
+
+            if (token !== undefined) {
+                localVarQueryParameter['token'] = token;
+            }
+
             localVarHeaderParameter['Accept'] = 'application/json';
 
             if (xCaraerSubdomain != null) {
@@ -38094,6 +38480,9 @@ export const WebpagesApiAxiosParamCreator = function (configuration?: Configurat
             }
             if (xCaraerPrimaryEnvironment != null) {
                 localVarHeaderParameter['X-Caraer-Primary-Environment'] = String(xCaraerPrimaryEnvironment);
+            }
+            if (authorization != null) {
+                localVarHeaderParameter['Authorization'] = String(authorization);
             }
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
@@ -39507,6 +39896,20 @@ export const WebpagesApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * 
+         * @summary Create a one-hour preview link for a staging webpage
+         * @param {string} uuid 
+         * @param {string} environment 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async createStagingPreview(uuid: string, environment: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CreateResponseSignedUrlResultDTO>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.createStagingPreview(uuid, environment, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['WebpagesApi.createStagingPreview']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Creates a new webpage using the provided webpage details. Returns a CreateResponse containing the newly created webpage as a WebpageDTO. Validation: Webpage fields are validated according to the Webpage validation rules. Required fields and format constraints are enforced.
          * @summary Create a new webpage
          * @param {WebpageDTO} webpageDTO Webpage details
@@ -39581,11 +39984,15 @@ export const WebpagesApiFp = function(configuration?: Configuration) {
          * @param {string} xCaraerSubdomain 
          * @param {string} [xCaraerEnvironment] 
          * @param {string} [xCaraerPrimaryEnvironment] 
+         * @param {string} [authorization] 
+         * @param {string} [pageUuid] 
+         * @param {string} [access] 
+         * @param {string} [token] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getMenus(xCaraerSubdomain: string, xCaraerEnvironment?: string, xCaraerPrimaryEnvironment?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PaginationResponseWebMenuDTO>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getMenus(xCaraerSubdomain, xCaraerEnvironment, xCaraerPrimaryEnvironment, options);
+        async getMenus(xCaraerSubdomain: string, xCaraerEnvironment?: string, xCaraerPrimaryEnvironment?: string, authorization?: string, pageUuid?: string, access?: string, token?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PaginationResponseWebMenuDTO>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getMenus(xCaraerSubdomain, xCaraerEnvironment, xCaraerPrimaryEnvironment, authorization, pageUuid, access, token, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['WebpagesApi.getMenus']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -40084,6 +40491,17 @@ export const WebpagesApiFactory = function (configuration?: Configuration, baseP
             return localVarFp.createSignedUrl(uuid, environment, createSignedUrlRequest, options).then((request) => request(axios, basePath));
         },
         /**
+         * 
+         * @summary Create a one-hour preview link for a staging webpage
+         * @param {string} uuid 
+         * @param {string} environment 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        createStagingPreview(uuid: string, environment: string, options?: RawAxiosRequestConfig): AxiosPromise<CreateResponseSignedUrlResultDTO> {
+            return localVarFp.createStagingPreview(uuid, environment, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Creates a new webpage using the provided webpage details. Returns a CreateResponse containing the newly created webpage as a WebpageDTO. Validation: Webpage fields are validated according to the Webpage validation rules. Required fields and format constraints are enforced.
          * @summary Create a new webpage
          * @param {WebpageDTO} webpageDTO Webpage details
@@ -40143,11 +40561,15 @@ export const WebpagesApiFactory = function (configuration?: Configuration, baseP
          * @param {string} xCaraerSubdomain 
          * @param {string} [xCaraerEnvironment] 
          * @param {string} [xCaraerPrimaryEnvironment] 
+         * @param {string} [authorization] 
+         * @param {string} [pageUuid] 
+         * @param {string} [access] 
+         * @param {string} [token] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getMenus(xCaraerSubdomain: string, xCaraerEnvironment?: string, xCaraerPrimaryEnvironment?: string, options?: RawAxiosRequestConfig): AxiosPromise<PaginationResponseWebMenuDTO> {
-            return localVarFp.getMenus(xCaraerSubdomain, xCaraerEnvironment, xCaraerPrimaryEnvironment, options).then((request) => request(axios, basePath));
+        getMenus(xCaraerSubdomain: string, xCaraerEnvironment?: string, xCaraerPrimaryEnvironment?: string, authorization?: string, pageUuid?: string, access?: string, token?: string, options?: RawAxiosRequestConfig): AxiosPromise<PaginationResponseWebMenuDTO> {
+            return localVarFp.getMenus(xCaraerSubdomain, xCaraerEnvironment, xCaraerPrimaryEnvironment, authorization, pageUuid, access, token, options).then((request) => request(axios, basePath));
         },
         /**
          * Resolves map markers for a public map component. Object-bound sources are filtered in Cypher before the 500-marker cap.
@@ -40574,6 +40996,18 @@ export class WebpagesApi extends BaseAPI {
     }
 
     /**
+     * 
+     * @summary Create a one-hour preview link for a staging webpage
+     * @param {string} uuid 
+     * @param {string} environment 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public createStagingPreview(uuid: string, environment: string, options?: RawAxiosRequestConfig) {
+        return WebpagesApiFp(this.configuration).createStagingPreview(uuid, environment, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Creates a new webpage using the provided webpage details. Returns a CreateResponse containing the newly created webpage as a WebpageDTO. Validation: Webpage fields are validated according to the Webpage validation rules. Required fields and format constraints are enforced.
      * @summary Create a new webpage
      * @param {WebpageDTO} webpageDTO Webpage details
@@ -40638,11 +41072,15 @@ export class WebpagesApi extends BaseAPI {
      * @param {string} xCaraerSubdomain 
      * @param {string} [xCaraerEnvironment] 
      * @param {string} [xCaraerPrimaryEnvironment] 
+     * @param {string} [authorization] 
+     * @param {string} [pageUuid] 
+     * @param {string} [access] 
+     * @param {string} [token] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public getMenus(xCaraerSubdomain: string, xCaraerEnvironment?: string, xCaraerPrimaryEnvironment?: string, options?: RawAxiosRequestConfig) {
-        return WebpagesApiFp(this.configuration).getMenus(xCaraerSubdomain, xCaraerEnvironment, xCaraerPrimaryEnvironment, options).then((request) => request(this.axios, this.basePath));
+    public getMenus(xCaraerSubdomain: string, xCaraerEnvironment?: string, xCaraerPrimaryEnvironment?: string, authorization?: string, pageUuid?: string, access?: string, token?: string, options?: RawAxiosRequestConfig) {
+        return WebpagesApiFp(this.configuration).getMenus(xCaraerSubdomain, xCaraerEnvironment, xCaraerPrimaryEnvironment, authorization, pageUuid, access, token, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

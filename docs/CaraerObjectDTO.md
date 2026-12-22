@@ -22,6 +22,7 @@ Name | Type | Description | Notes
 **icon** | **string** | Icon identifier for visual representation of the object | [optional] [default to undefined]
 **defaultTrait** | **string** | Name of the default trait applied to this object | [optional] [default to undefined]
 **traits** | **Array&lt;string&gt;** | List of trait names associated with this object | [optional] [default to undefined]
+**taskStatusProperty** | **string** |  | [optional] [default to undefined]
 **views** | [**Array&lt;ViewDTO&gt;**](ViewDTO.md) | List of view configurations for displaying this object | [optional] [default to undefined]
 **properties** | [**Array&lt;PropertyDTO&gt;**](PropertyDTO.md) | List of properties defined for this object | [optional] [default to undefined]
 **relations** | [**Array&lt;RelationDTO&gt;**](RelationDTO.md) | List of relations this object has with other objects | [optional] [default to undefined]
@@ -53,6 +54,7 @@ const instance: CaraerObjectDTO = {
     icon,
     defaultTrait,
     traits,
+    taskStatusProperty,
     views,
     properties,
     relations,

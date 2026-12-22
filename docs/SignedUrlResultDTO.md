@@ -6,6 +6,7 @@ Generated signed URL for a protected webpage
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**pageUrl** | **string** |  | [optional] [default to undefined]
 **grantUuid** | **string** |  | [optional] [default to undefined]
 **token** | **string** |  | [optional] [default to undefined]
 **expiresAt** | **number** |  | [optional] [default to undefined]
@@ -17,6 +18,7 @@ Name | Type | Description | Notes
 import { SignedUrlResultDTO } from '@caraer/client';
 
 const instance: SignedUrlResultDTO = {
+    pageUrl,
     grantUuid,
     token,
     expiresAt,
