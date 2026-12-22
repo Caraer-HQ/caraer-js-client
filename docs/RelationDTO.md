@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **recordLinkDirections** | **{ [key: string]: string; }** | Filter direction by related object name, relative to the related object | [optional] [default to undefined]
 **directionChanges** | [**Array&lt;DirectionChange&gt;**](DirectionChange.md) |  | [optional] [default to undefined]
 **edgePropertyDefinitions** | [**Array&lt;PropertyDTO&gt;**](PropertyDTO.md) | Ordered fields stored on each link, independent of either record. | [optional] [readonly] [default to undefined]
+**immutableAfterCreateRequired** | **boolean** | The trait requires this creation lock. It cannot be turned off. | [optional] [readonly] [default to undefined]
 **showInRecordRelations** | **boolean** | Explicitly show this system relation in record details for its connected objects | [optional] [default to undefined]
 **uuid** | **string** | Unique identifier for the entity | [default to undefined]
 **name** | **string** | Unique identifier name for the relation | [optional] [default to undefined]
@@ -23,6 +24,7 @@ Name | Type | Description | Notes
 **description** | **string** | Detailed description of the relation\&#39;s purpose and usage | [optional] [default to undefined]
 **objects** | [**Set&lt;CaraerObjectDTO&gt;**](CaraerObjectDTO.md) | Set of Caraer objects that are part of this relation | [optional] [default to undefined]
 **immutable** | **boolean** | Whether the relation is immutable | [optional] [default to undefined]
+**immutableAfterCreate** | **boolean** | Allow links only during creation of the source record. Later changes are blocked from both ends. | [optional] [default to undefined]
 **editable** | **boolean** | Whether the relation is editable | [optional] [default to undefined]
 
 ## Example
@@ -34,6 +36,7 @@ const instance: RelationDTO = {
     recordLinkDirections,
     directionChanges,
     edgePropertyDefinitions,
+    immutableAfterCreateRequired,
     showInRecordRelations,
     uuid,
     name,
@@ -48,6 +51,7 @@ const instance: RelationDTO = {
     description,
     objects,
     immutable,
+    immutableAfterCreate,
     editable,
 };
 ```

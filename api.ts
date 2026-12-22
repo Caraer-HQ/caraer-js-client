@@ -4245,8 +4245,8 @@ export interface ModelRecord {
     'updatedByUuid'?: string;
     'deletedByUuid'?: string;
     'index'?: number;
-    'complete'?: boolean;
     'deleted'?: boolean;
+    'complete'?: boolean;
     'uuid': string;
     'properties'?: Array<FilledProperty>;
     'objects'?: { [key: string]: any | null; };
@@ -6430,6 +6430,10 @@ export interface RelationDTO {
      */
     'edgePropertyDefinitions'?: Array<PropertyDTO>;
     /**
+     * The trait requires this creation lock. It cannot be turned off.
+     */
+    'immutableAfterCreateRequired'?: boolean;
+    /**
      * Explicitly show this system relation in record details for its connected objects
      */
     'showInRecordRelations'?: boolean;
@@ -6485,6 +6489,10 @@ export interface RelationDTO {
      * Whether the relation is immutable
      */
     'immutable'?: boolean;
+    /**
+     * Allow links only during creation of the source record. Later changes are blocked from both ends.
+     */
+    'immutableAfterCreate'?: boolean;
     /**
      * Whether the relation is editable
      */
@@ -9329,8 +9337,8 @@ export interface Team {
     'filtersString'?: string;
     'filters'?: { [key: string]: Filter; };
     'memberCount'?: number;
-    'complete'?: boolean;
     'deleted'?: boolean;
+    'complete'?: boolean;
     'uuid': string;
 }
 export interface TeamDTO {
