@@ -38,6 +38,7 @@ Name | Type | Description | Notes
 **valueScope** | **string** |  | [optional] [default to undefined]
 **settingsGroup** | **boolean** |  | [optional] [default to undefined]
 **action** | **boolean** |  | [optional] [default to undefined]
+**targetObjectField** | **string** | Name of the object setting that scopes this relation or property. | [optional]
 **filterPropertyTypes** | **Array&lt;string&gt;** |  | [optional] [default to undefined]
 **filterPropertyFormats** | **Array&lt;string&gt;** |  | [optional] [default to undefined]
 

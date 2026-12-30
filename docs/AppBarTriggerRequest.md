@@ -6,6 +6,7 @@ Request body for triggering an action-based app bar
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**recordUuids** | **Array&lt;string&gt;** | Selected identifiers for RECORD_BULK_ACTIONS | [optional]
 **recordUuid** | **string** | UUID of the record in context | [optional] [default to undefined]
 **object** | **string** | Object name in context | [optional] [default to undefined]
 **viewId** | **string** | View ID in context | [optional] [default to undefined]

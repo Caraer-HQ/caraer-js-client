@@ -120,3 +120,77 @@ export interface ApiSuccess<T = unknown> {
   message?: string;
   data?: T;
 }
+
+
+/** Scoped request adapter for an installation. Only a missing resource resolves to null. */
+export type InstallationPreviewRequest = (
+  path: string, payload?: Record<string, unknown>,
+) => Promise<Record<string, unknown> | null>;
+
+export interface DefaultModulePreview {
+  objectUuid: string;
+  module: string;
+  fields: Record<string, unknown>;
+}
+
+/** Use an installation's authenticated API. Preserve saved and intentionally empty previews. */
+export async function bindDefaultDetailPreview(
+  request: InstallationPreviewRequest, binding: DefaultModulePreview,
+): Promise<"preserved" | "installed"> {
+  if (!/^[a-zA-Z0-9_-]{1,160}$/.test(binding.objectUuid) ||
+      !/^[a-zA-Z][a-zA-Z0-9_]{0,127}\/[a-zA-Z][a-zA-Z0-9_]{0,127}$/.test(binding.module))
+    throw new Error("Invalid preview target");
+  const path = "objects/" + encodeURIComponent(binding.objectUuid) + "/previews/detail";
+  const current = await request(path);
+  if (current && (current.uuid || current.renderer || current.cmsModule ||
+      (current.grid != null && (!Array.isArray(current.grid) || current.grid.length))))
+    return "preserved";
+  const result = await request(path, {
+    name: "detail", label: "Detail", previewType: "detail", renderer: "cms-v2", grid: [],
+    cmsModule: { module: binding.module, fields: binding.fields },
+  });
+  if (!result) throw new Error("Could not install preview");
+  return "installed";
+}
+
+/** Restrict normal record properties using a personal connection execution. */
+export interface ConnectionPropertyPolicy {
+  record: string;
+  fields: string[];
+  writable: boolean;
+  version: string;
+  reason?: string;
+  route?: string;
+  action?: "range" | "open";
+  label?: string;
+  choices?: string[];
+  start?: number;
+  end?: number;
+  url?: string;
+}
+
+export interface ConnectionPropertyRequest {
+  id: string;
+  record: string;
+  version: string;
+  route?: string;
+  start: number;
+  end: number;
+  choice: string;
+  message: string;
+}
+
+export function connectionPropertyPolicies(
+  post: (path: string, payload: Record<string, unknown>) =>
+    Promise<{ count?: number; request?: ConnectionPropertyRequest }>,
+  object: string,
+) {
+  const sync = (payload: Record<string, unknown>) =>
+    post("property-policies/sync", { object, claim: false, ...payload });
+  return {
+    publish: (policies: ConnectionPropertyPolicy[]) => sync({ policies }),
+    claim: async () => (await sync({ claim: true })).request,
+    acknowledge: (ack: string, result: "done" | "failed" | "uncertain") =>
+      sync({ ack, result }),
+  };
+}

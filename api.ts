@@ -341,7 +341,7 @@ export interface AppBarDTO {
     'capability'?: string;
     'capabilityFunction'?: string;
     /**
-     * Bar location: RECORD_PREVIEW, RECORD_DETAIL_PREVIEW, RECORD_OVERVIEW, RECORD_DETAIL, TOOL_BAR, TRAIT_BAR, RECORD_TRAIT
+     * Bar location: RECORD_PREVIEW, RECORD_DETAIL_PREVIEW, RECORD_OVERVIEW, RECORD_BULK_ACTIONS, RECORD_DETAIL, TOOL_BAR, TRAIT_BAR, RECORD_TRAIT
      */
     'location'?: AppBarDTOLocationEnum;
     /**
@@ -351,6 +351,8 @@ export interface AppBarDTO {
     'module'?: string;
     'moduleObject'?: string;
     'moduleProperty'?: string;
+    'autoInstall'?: boolean;
+    'bindingGroup'?: string;
     /**
      * Optional icon name/key for this app bar
      */
@@ -387,6 +389,7 @@ export const AppBarDTOLocationEnum = {
     RecordPreview: 'RECORD_PREVIEW',
     RecordDetailPreview: 'RECORD_DETAIL_PREVIEW',
     RecordOverview: 'RECORD_OVERVIEW',
+    RecordBulkActions: 'RECORD_BULK_ACTIONS',
     RecordDetail: 'RECORD_DETAIL',
     ToolBar: 'TOOL_BAR',
     TraitBar: 'TRAIT_BAR',
@@ -415,6 +418,8 @@ export interface AppBarIframeSessionRequest {
      * UUID of the record in context
      */
     'recordUuid'?: string;
+    /** Selected identifiers for RECORD_BULK_ACTIONS. */
+    'recordUuids'?: Array<string>;
     /**
      * View ID in context
      */
@@ -453,6 +458,8 @@ export interface AppBarTriggerRequest {
      * UUID of the record in context
      */
     'recordUuid'?: string;
+    /** Selected identifiers for RECORD_BULK_ACTIONS. */
+    'recordUuids'?: Array<string>;
     /**
      * Object name in context
      */
@@ -475,6 +482,8 @@ export interface AppBarTriggerRequest {
     'settingsValues'?: { [key: string]: any | null; };
 }
 export interface AppBarVisibilityEntry {
+    /** Source object name to setting name to the selected schema identifier. */
+    'bindings'?: { [objectName: string]: { [settingName: string]: string } };
     'objects'?: Array<string>;
     'suites'?: Array<string>;
     'traits'?: Array<string>;
@@ -1146,6 +1155,7 @@ export interface AppSettingFieldSchema {
     'valueScope'?: string;
     'settingsGroup'?: boolean;
     'action'?: boolean;
+    'targetObjectField'?: string;
     'filterPropertyTypes'?: Array<string>;
     'filterPropertyFormats'?: Array<string>;
 }
@@ -4017,6 +4027,8 @@ export interface LoadAppSettingOptionsRequest {
      * Record in context when the options field is on an action dialog.
      */
     'recordUuid'?: string;
+    /** Selected identifiers for RECORD_BULK_ACTIONS. */
+    'recordUuids'?: Array<string>;
     /**
      * Object name in context when the options field is on an action dialog.
      */
@@ -11059,6 +11071,7 @@ export const ListAppBarsLocationEnum = {
     RecordPreview: 'RECORD_PREVIEW',
     RecordDetailPreview: 'RECORD_DETAIL_PREVIEW',
     RecordOverview: 'RECORD_OVERVIEW',
+    RecordBulkActions: 'RECORD_BULK_ACTIONS',
     RecordDetail: 'RECORD_DETAIL',
     ToolBar: 'TOOL_BAR',
     TraitBar: 'TRAIT_BAR',
